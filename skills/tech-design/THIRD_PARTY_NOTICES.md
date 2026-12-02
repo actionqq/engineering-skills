@@ -482,3 +482,33 @@ license source, and local-change record, see `resources/source-notes.md`.
 ## Prototype decision fragments — 2026-11-17
 
 The already-pinned Matt Pocock to-spec (`c55ee46073ed923f86ce59a5eb3b6d895095d1b7`) also informs preserving a prototype fragment when it expresses a decision more precisely than prose. Existing Matt Pocock MIT terms apply. Local guidance keeps the source, assumptions and decision status explicit, without importing the issue-tracker workflow, mandatory testing-seam approval, or treating a runnable demo as production acceptance.
+
+## Lifecycle states — 2026-12-01
+
+The export example applies state-specific data to the domain model and preserves independent attributes and valid partial results. [Model the Domain](https://github.com/cursor/plugins/blob/43fc4fd50d73f4f32cca95cf8563a4c7b24b80c9/pstack/skills/principle-model-the-domain/SKILL.md) [TypeScript variant example](https://github.com/cursor/plugins/blob/43fc4fd50d73f4f32cca95cf8563a4c7b24b80c9/pstack/skills/typescript-best-practices/references/patterns.md)
+
+The following MIT notice applies to this revision. [Source license](https://github.com/cursor/plugins/blob/43fc4fd50d73f4f32cca95cf8563a4c7b24b80c9/pstack/LICENSE)
+
+```text
+MIT License
+
+Copyright (c) 2026 Lauren Tan
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+```

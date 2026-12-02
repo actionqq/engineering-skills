@@ -447,3 +447,36 @@ SOFTWARE.
 ## Explanations and examples — 2026-11-17
 
 The already-pinned Anthropic skill-creator (`34040c9c568585f6929bedeaad110ad08f079624`, this follow-up reads lines 115-139 and 296-304) informs explaining consequential choices and using transferable examples. The existing Apache-2.0 notice remains applicable. Local synthesis adds applicability, useful outcomes, and preservation checks without requiring an example count or a model run; it makes no general reliability claim about rationale-based prompting. Positive-value upstream selection is a local integration rule.
+
+## Scope of the December 2 adaptations
+
+The authoring example compares validation at an established input boundary with a distinct path around a known repair.
+
+- [Boundary discipline](https://github.com/cursor/plugins/blob/398a4386fc824cb5e5aa538b156fccc93c73857a/pstack/skills/principle-boundary-discipline/SKILL.md)
+- [Defense in depth for a diagnosed failure](https://github.com/obra/superpowers/blob/5bf4e78011075bcfc0dc295f0724994cd123ee71/skills/systematic-debugging/defense-in-depth.md)
+
+[Upstream license](https://github.com/cursor/plugins/blob/398a4386fc824cb5e5aa538b156fccc93c73857a/pstack/LICENSE)
+
+```text
+MIT License
+
+Copyright (c) 2026 Lauren Tan
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+```

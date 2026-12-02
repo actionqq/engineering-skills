@@ -1,47 +1,39 @@
 # Enforcement and Proof
 
-Use this to convert a repeated failure into the smallest durable mechanism that addresses its root class rather than its latest wording.
+Use once recurrence evidence confirms an active failure class, to calibrate the search, trace existing checks, pick the strongest proportionate layer, and prove the guardrail on real past mistakes.
 
-## Build the failure class from evidence
+## Calibrate the class search
 
-Collect concrete examples from available repository history: reverts, review comments, CI failures, incidents, repeated user corrections, agent transcripts, or workarounds. Preserve enough context to distinguish one root cause from several unrelated symptoms.
+- Calibrate queries against a confirmed historical mistake, then vary one dimension at a time (identifier, operation, import path) along the real propagation route.
+- Inspect harmless lookalikes to define what enforcement must allow, and record the search boundary so unexamined paths are not mistaken for covered.
 
-Cluster by the violated contract. Similar wording is not evidence of a shared cause. Verify the class against the current repository before changing anything; architecture, tooling, or ownership may already have made an old failure impossible.
+## Choose the strongest proportionate surface
 
-Use the confirmed examples to calibrate the search for the rest of the class. Check that a query or candidate rule detects a faithful known mistake, then vary one relevant identifier, operation, or dependency path at a time and inspect the new matches. Follow the actual propagation mechanism within scope, such as copied code or callers of a misused API. Verify each candidate's guards and valid uses before including it; a harmless lookalike helps define what enforcement must allow. Refine a noisy query rather than turning all its matches into violations. Record the search boundary so the resulting guardrail is not mistaken for coverage of unexamined paths.
+Pick the highest layer whose cost and blast radius fit the recurrence, without relying on human or agent memory:
 
-## Choose the owning surface
-
-Ask which surface could have prevented the failure without requiring every contributor to remember a warning.
-
-| Owning problem | Prefer |
+| Root problem | Strongest owning layer |
 |---|---|
-| Multiple valid-looking paths or duplicate owners | architecture, API shape, visibility, or removal of an obsolete internal path |
-| Invalid combinations or states | types, constructors, schema, or explicit domain model |
-| Mechanically recognizable forbidden change | lint, dependency rule, static check, or CI |
-| Repetitive transformation or setup | canonical helper, generator, migration script, or tool |
-| Observable behavioral regression | focused behavior or contract test |
-| Context-dependent judgment | maintained guidance, Agent Skill, or review criterion |
+| Multiple valid-looking paths or duplicate owners | Architecture, API shape, visibility, or deleting the obsolete internal path |
+| Invalid state combinations | Types, constructors, schemas, or explicit domain models |
+| Mechanically detectable forbidden change | Lint, dependency boundary rule, static check, or CI gate (error message names the supported alternative) |
+| Repetitive error-prone setup or transform | Canonical helper, generator, codemod, or script |
+| Observable behavioral regression | Focused behavior or contract test |
+| True context-dependent judgment | Concise maintained guidance, Agent Skill, or review criterion |
 
-Choose the strongest useful layer whose cost and blast radius fit the recurrence. A prose rule is appropriate for irreducible judgment; it is weak enforcement for a mechanically detectable mistake.
+- **Trace existing checks end to end before adding new ones.** Run a known mistake through the standard local command *and* the PR/CI workflow that invokes it. If a local rule already catches the mistake while CI skips that package or ignores exit codes, fix the wiring and replay both invalid and valid cases. Local detection is not merge prevention without CI enforcement proof.
+- **Stop at the owning closure.** If deleting an obsolete entry point closes the faulty route and supported callers work, stop there; add a second gate only for remaining bypasses.
 
-Before editing instructions, ask whether a competent agent following the current instruction should already have behaved correctly. If yes, investigate visibility, context, model variance, harness behavior, tooling, or another owning layer instead of duplicating the sentence.
+## Prove the guardrail on the real mistake
 
-When enforcement requires a test, API cleanup, architecture change, or migration, use that owner's normal method rather than reproducing its whole procedure here. Hardening chooses the surface and the proof obligation; it does not replace implementation or design guidance.
+For proposals, name the replay cases; for applied guardrails, run them where feasible:
 
-## Prove the guardrail on the historical mistake
+1. Reproduce or construct a faithful form of the real past mistake.
+2. Prove the guardrail rejects the mistake *and* plausible bypasses (e.g., switching SDK or import path on an import boundary—blocking one package name does not enforce dependency direction).
+3. Prove valid paths near the boundary still pass.
+4. Exercise the check where contributors actually hit it (including CI when CI is the gate).
 
-For a proposal, identify a historical mistake, plausible variants or bypasses of the same contract, and supported paths the guardrail should allow. For an implemented guardrail, verify these where feasible, choosing cases by the mechanism rather than a fixed count.
+Toy regex checks with no real policy contract or unexecuted warnings do not prove prevention; state limits explicitly if faithful replay is unavailable.
 
-1. reproduce or construct a faithful form of a real past mistake;
-2. show the new guardrail rejects or detects the mistake and relevant variants or bypasses for the intended reason;
-3. show supported paths still work, including valid cases near the boundary being enforced;
-4. exercise the mechanism where future contributors will encounter it, such as CI when CI is the enforcement point.
+## Delete obsolete compensating prose
 
-The proof concerns this failure class. For an import boundary, changing the provider package or import path may expose a bypass; blocking one known SDK does not establish dependency direction. A synthetic toy case that misses the historical mechanism, a source-text check with no real policy contract, or a warning that nobody executed is insufficient evidence of prevention. If faithful replay is unavailable, state the limit.
-
-## Remove obsolete compensating prose
-
-When a structural mechanism now owns a rule, remove or shorten instructions that existed only to compensate for the old weakness. Keep concise navigation or rationale when a maintainer still needs it.
-
-The goal is not more guardrails. The goal is fewer ways to repeat the same consequential mistake.
+Once structure, types, lint, or CI owns the invariant, delete or trim old warnings that only compensated for the weak boundary. Keep only concise rationale or navigation maintainers still need.

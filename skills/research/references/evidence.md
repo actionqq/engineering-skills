@@ -1,52 +1,31 @@
 # Evidence, Disagreement, and Confidence
 
-Use for research whose result depends on source quality, currentness, or conflicting observations.
+Use when answers depend on source quality, exact versions, historical rationale, or conflicting observations.
 
-## Keep an evidence ledger when it helps
+## Track evidence strength and exact versions
 
-Record the claim, original source and locator, exact revision/version/tier, date observed, relevant environment, finding, and limitation. A short answer may carry these inline; a consequential comparison benefits from a compact ledger.
+Record claim, primary source/locator, version/revision/tier, date, environment, observation, and limit (inline for short answers; compact ledger for consequential comparisons).
 
-Classify claims by what supports them:
+- **Official docs:** support guarantee only within documented config/tier; vendor assertions establish promises, not independent confirmation.
+- **Source code:** implementation at that revision, not an eternal API contract.
+- **Experiment:** observation under recorded inputs and environment.
+- **Inference:** evidence + explicit assumptions.
+- Absence of a warning or documented limit is not proof of safety or unlimited capacity; multiple derivative blog posts count as one origin.
+- **Match the actual running build.** Manifest range ≠ lockfile resolution ≠ deployed image (e.g., `2.x` manifest with `2.3` locked means a `2.4` feature is an upgrade option, not current support). Verify against the closest environment artifact and label unknown production versions explicitly.
 
-- A documented guarantee applies only within the documented configuration and support scope.
-- Source code establishes implementation at the inspected revision, not an everlasting supported API.
-- An experiment establishes an observation under its recorded inputs and environment.
-- An inference combines evidence and assumptions; make the assumptions visible.
+## Separate mechanism, historical motive, and present judgment
 
-An absence is different from a guarantee. Not finding an advisory does not prove safety. Not finding a documented limit does not prove there is no limit. Several derivative articles do not provide independent confirmation of their shared origin.
-
-## Distinguish mechanism, recorded motive, and present judgment
-
-Identify what the question asks before selecting evidence. A question phrased as "why" can concern a mechanism, an original decision, or whether that decision still makes sense today.
-
-| Claim | Evidence that can support it |
+| Question type | Valid evidence |
 |---|---|
-| How the system behaves at a revision | The relevant code and configuration, plus execution when the claim needs it |
-| Why a design or threshold was chosen | The introducing decision record, commit or PR discussion, issue, or other attributable account of the choice |
-| Whether the choice is appropriate now | Current requirements, alternatives, constraints, and observed behavior, with the assessment identified as present judgment |
+| How it works at a revision | Code, config, and execution when needed |
+| Why it was originally chosen | Introducing commit, PR discussion, ADR, or issue |
+| Whether it is still right today | Current requirements, constraints, alternatives, and behavior (labeled as present judgment) |
 
-For a historical-motive question, locate the change that introduced the behavior and read its rationale in context. Inspect later changes when they affect the explanation. A line's most recent editor may only have formatted or moved it; a comment may describe a later interpretation. Connect the record to the actual decision, and distinguish a proposed rationale from the accepted choice. One adequate record can settle a bounded question; an exhaustive repository history is not required.
+- For historical motives, trace the **introducing** change (the latest editor may have only moved/formatted code) and any later substantive revisions.
+- Never present inferred engineering benefits as the original author's motive. *Example:* code caching provider responses for 10 minutes proves the mechanism; only the introducing PR/ADR proves it was chosen for a provider quota, and neither proves 10 minutes fits today's quota/freshness needs. Preserve conflicting dated accounts rather than smoothing them into one story.
 
-State separately what the implementation shows, what the record attributes to the authors, and what you infer. Code can support or contradict a proposed mechanism without establishing an author's motive. A missing record leaves that motive unknown; a plausible engineering benefit remains an inference. Conflicting accounts should retain their dates and scope instead of being merged into a tidy retrospective story.
+## Challenge provisional answers and diagnose conflicts
 
-Illustrative example: current code caches a provider response for ten minutes. That establishes a reuse mechanism, and measurement could establish fewer provider calls. If the introducing PR explicitly chose ten minutes to remain within a provider quota, that record supports the original reason. It does not establish that ten minutes remains appropriate under today's quota and freshness requirements. If the rationale is unavailable, explain the mechanism and label quota reduction as a possible reason rather than writing that it was the reason.
-
-## Search to challenge the provisional answer
-
-Use terminology from different communities, older and current versions where relevant, and failure-oriented queries. Look for the strongest plausible objection, such as an unsupported deployment mode, a migration incident, or an unrepresentative benchmark. Do not insist on locating a dissenting source if none is available; state the search limit.
-
-Prefer sources close to the actual claim. Official technical material is appropriate for supported behavior; reproducible independent measurements are useful for performance. Record incentives and limitations without dismissing a source solely because it has an interest.
-
-## Diagnose conflicts
-
-Compare definitions, version, mode, workload, hardware, scale, measurement window, and success criteria before deciding that sources disagree. Identify whether a conflict is explained, one source is obsolete or mistaken, or the evidence remains insufficient.
-
-Example: a new version may permit concurrent server-side batches while its offline mode still requires serialization. “Version 2 supports concurrency” cannot settle a question about the offline project. Similarly, warm-cache throughput does not rebut a cold-start latency observation.
-
-When performance matters, seek representative reproduction and expose what a measurement excludes. Avoid combining incompatible numbers into a synthetic ranking.
-
-## State confidence usefully
-
-Explain which important claims are directly supported, which rely on inference, and what remains missing. Use a qualitative confidence description when helpful; do not invent probabilities. A recommendation can be useful with limited confidence if its conditions and reversibility are explicit.
-
-Stop when additional evidence no longer changes a material decision. If one unresolved fact could reverse the conclusion, state the smallest next check and its consequence instead of accumulating peripheral sources. Preserve enough source identity for another investigator to verify the argument later.
+- Actively look for disconfirming evidence (unsupported modes, edge versions, independent workload benchmarks) when it could flip the decision.
+- Before declaring sources contradictory, compare definitions, version, mode, workload, hardware, scale, warm-up, and success criteria. *Example:* "v2 supports concurrent server-side batches" does not answer an offline-mode project if offline mode stays serialized; warm-cache throughput does not rebut cold-start latency.
+- Use qualitative confidence (no invented probabilities). Stop once additional sources cannot change a material decision; if one missing fact could flip it, name the smallest check to resolve it.

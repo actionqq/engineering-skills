@@ -1,19 +1,14 @@
 # Review Reports
 
-Use this to format findings that a review has already established. It does not perform the review, invent defects, upgrade evidence, or change the review's readiness conclusion.
+Use to format findings from an already-completed review. Never invent defects, re-review silently, upgrade missing evidence, or alter the review's verdict.
 
-## Preserve the source review
+## Keep source accuracy and evidence states intact
 
-Follow the repository's review format when one exists. Keep materially different review axes separate when the supplied findings distinguish them. Do not force every review into a universal issue/impact/recommendation template.
+- Follow the repo's review format when one exists; preserve separate review axes if supplied findings distinguish them.
+- Make the report self-contained for a cold reader: reviewed target + exact snapshot/revision, requirements/standards used, validation actually run, material evidence limits, findings, and supplied conclusion.
+- Keep `Not verified` (or equivalent missing-evidence states) visibly unverified—never soften them into a pass or invent checks to fill a heading.
 
-A cold reader should be able to identify the reviewed target and snapshot, the requirements or standards used, validation that actually ran, material evidence limits, findings, and the supplied conclusion when one exists.
+## Keep findings actionable
 
-Preserve the review's evidence meanings and uncertainty exactly. `Not verified` or an equivalent missing-evidence state is not a softer pass; formatting does not authorize changing it to verified. Do not invent a new check merely to fill a section.
-
-## Keep each supplied finding actionable
-
-Retain the location or target, trigger or scenario, evidence or violated requirement, impact, and correction direction that the review established. These are information requirements, not mandatory headings. Group duplicate symptoms only when doing so preserves the original meaning and severity.
-
-When the supplied review has no findings, keep its scope, validation, and limits rather than inflating the report with generic advice. For multi-review material, preserve stated independence limits and synthesize already-established duplicate findings without treating votes as proof.
-
-Use concrete project vocabulary and current locations. The finished report should be readable without the reviewer conversation while remaining faithful to the review that produced it.
+- Preserve every supplied finding's location/target, trigger/scenario, evidence or violated requirement, concrete impact, and correction direction (as content, not mandatory boilerplate headings). Group duplicates only when original meaning and severity stay intact.
+- For clean reviews with no findings, keep the scope, validation, and limits without padding generic advice. For multi-review inputs, preserve stated independence limits and synthesize duplicate evidence rather than counting votes.

@@ -1,8 +1,8 @@
-# Engineering Skills v0.3
+# Engineering Skills v0.4
 
-一套根据上游原始材料研究、融合和改写的工程 Skills。包含 12 个不带统一品牌前缀的入口，覆盖 18 项能力。指令与方法参考使用英文，交流和交付语言跟随用户。
+一套根据上游原始材料研究、融合和提纯的工程 Skills。包含 10 个不带统一品牌前缀的常用入口，覆盖 16 项能力。指令与方法参考使用英文，交流和交付语言跟随用户。
 
-这是 v0.3 的合并候选源码，尚未部署为整套本地安装。v0.3 在 v0.2 前端方法家族的基础上，合入 2026-10-08 的 `tech-writing`、`repo-hardening` 及各工程方法增强，并补入基于证据的完成验证、条件式安全评审 lens、上游全包审查与来源记录流程。源码、正式来源增量、方法映射和准备型行为／路由用例已合并；**尚未完成独立模型行为评估或跨宿主运行验收**。v0.3 增量评估依据见 [v0.3 upstream assessment](provenance/v0.3-upstream-assessment.md)。
+这是 `v0.4` 轻盈化重构分支：移除合成题库 `evals/`，暂时移出较少使用的 `handover` 与 `doc-archive`（历史版本保留在 `v0.3`），按“轻盈高密度 + 保留各家高价值方法 + 适配交互/无人值守/多 Agent 协作”的标准重写全部 10 个 Skill 及条件参考。**尚未完成独立模型行为评估或跨宿主运行验收**，后续直接结合真实工程任务实测迭代。
 
 ## 入口如何划分
 
@@ -19,9 +19,7 @@
 | [diagnose](skills/diagnose/SKILL.md) | debugging | 原因不明的故障调查与已授权修复，形成症状到原因的证据链 |
 | [tech-review](skills/tech-review/SKILL.md) | architecture-review、design-review、code-review | 架构、设计、代码评审；不同对象采用不同检查方法，默认只读 |
 | [repo-hardening](skills/repo-hardening/SKILL.md) | repository-hardening | 从重复 review 纠正、revert、CI 失败或 agent 错误中归因反复失败类，并优先用架构、类型、CI、工具或测试做防复发；不是安全加固，也不接管单次 bug |
-| [handover](skills/handover/SKILL.md) | handoff | 为继续任务整理必要上下文，或核实交接后恢复工作 |
-| [doc-archive](skills/doc-archive/SKILL.md) | document-archival | 判断积累资料的去留，执行归档、查找历史或恢复；不绑定日常任务收尾 |
-| [skill-dev](skills/skill-dev/SKILL.md) | skill-development | 新建、修改和审查可复用 Skills；交付实际文件或只读审查结论，来源融合及模型评估按需开展 |
+| [skill-dev](skills/skill-dev/SKILL.md) | skill-development | 新建、修改、瘦身和审查可复用 Skills；交付实际文件或只读审查结论，来源同步按需开展 |
 
 `tech-design` 负责形成业务与技术决策，`tech-writing` 负责在技术结论已经确定或可核实时交付可维护文档，`research` 负责事实证据，`work-plan` 负责工作安排，`frontend-prototype` 负责用最少实现让用户判断具体界面方案。`tech-design` 和 `tech-review` 仍然自己写好设计与评审结果，不把 `tech-writing` 变成运行时后置步骤。`repo-hardening` 只在目标是防止已经出现过的失败类再次发生时接管；第一次出现且原因不明的故障仍由 `diagnose` 处理，当前变更的缺陷发现仍由 `tech-review` 处理，已经批准的 guardrail 实现仍由 `implement` 处理。独立原型优先 HTML/CSS/少量 JavaScript，复用项目以是否省事或影响判断为准。技术 spike 不再由单独的通用 prototype 入口拥有；独立实验取证由 `research` 的实验参考承接，设计、实现与诊断中的局部实验留在原任务内。
 
@@ -35,7 +33,6 @@
 | `plan` | `work-plan` | 避开宿主计划模式入口，同时覆盖待决问题与实施任务安排 |
 | `debug` | `diagnose` | 区分代码故障诊断与宿主日志、报告上传功能 |
 | `review` | `tech-review` | 避开内置评审命令及别名，保留架构、设计、代码三种模式 |
-| `handoff` | `handover` | 区分工程上下文交接与宿主会话迁移 |
 | `prototype` | `frontend-prototype` | v0.1 的通用原型同时覆盖业务状态、工程实验和 UI，职责与设计/研究重叠；v0.2 收窄为前端交互与视觉原型 |
 
 不注册旧名别名，避免重新引入冲突。若已经安装过旧草稿，先确认旧目录的来源和用户修改，再用完整的新目录替换对应的旧入口，并按宿主要求刷新；不要只改 frontmatter，也不要把新旧两套同时放入发现范围。`manifest.json` 的 `renamed_entries` 是迁移记录，不是运行时别名。
@@ -69,7 +66,7 @@ Skill 的指令、触发边界和资源组织由 `skill-dev` 承接创建、修�
 
 保留的具体方法包括：完整调用方负担与模块深度、同题不同接口设计、指定技术尽调、前后端目录边界、决策依赖与渐进迁移、真实依赖保真度、独立测试预期、复现与逆向追踪、失败语义回归、WIP 全范围评审、交接状态核实、隔离评估与公平基线，以及基于真实重复失败的结构化防复发。
 
-上游规则不是照单全收。例如：固定两个评审代理、固定假设数量、无法复现便禁止继续分析、三次修复失败便认定架构错误、自动提交、强制 tracker、每次纠正都自动修改 Skill、固定 controlled-English 词数，都被改为有条件的方法或明确拒绝。精确取舍见 [方法融合记录](provenance/method-map.md)和 [2026-10-08 upstream sweep](provenance/upstream-sweep-2026-10-08.md)。v0.1 来源核对及取舍见 [历史来源复核记录](provenance/source-audit.md)；v0.2 修正与实测结果见 [验证状态](evals/status.md)。
+上游规则不是照单全收。例如：固定两个评审代理、固定假设数量、无法复现便禁止继续分析、三次修复失败便认定架构错误、自动提交、强制 tracker、每次纠正都自动修改 Skill、固定 controlled-English 词数，都被改为有条件的方法或明确拒绝。精确取舍见 [方法融合记录](provenance/method-map.md)和 [2026-10-08 upstream sweep](provenance/upstream-sweep-2026-10-08.md)，历史来源核对及取舍见 [历史来源复核记录](provenance/source-audit.md)。
 
 ## 设计组织与实施拆解
 
@@ -77,13 +74,13 @@ Skill 的指令、触发边界和资源组织由 `skill-dev` 承接创建、修�
 
 `work-plan` 根据结果边界、依赖、上下文负担、验证及独立接续需要选择执行方式：简单修改直接做，相关多步骤使用简短清单，需要独立执行的单元准备 task spec。它是任务执行说明，可放在计划章节、已有 issue 或独立文件中；不要求每个编码步骤再建文件。高风险任务补充必要的兼容、恢复和集成条件。
 
-`implement` 在入口应用这一判断，复杂工作先完成必要的局部规划，不依赖另一个 Skill 的安装。执行当前单元时读取其说明与必要来源，发现设计或前置成果变化就修正受影响说明。单元完成后继续已授权的后续任务；整体完成仍需整体验收。`handover` 保留当前单元与接续依据，不复制所有任务或重新拆票。
+`implement` 在入口应用这一判断，复杂工作先完成必要的局部规划，不依赖另一个 Skill 的安装。执行当前单元时读取其说明与必要来源，发现设计或前置成果变化就修正受影响说明。单元完成后继续已授权的后续任务；整体完成仍需整体验收。
 
 设计描述行为与决策，计划安排结果和依赖，task spec 给出任务边界、依据和验收；共享事实引用其维护位置。仅在消除关键歧义时保留简短接口或数据示例，不在三层材料中重复预写完整实现与测试。执行材料按需要逐步细化，关键约束不能因追求简短而遗漏。
 
 ## 项目文档如何维护
 
-日常文档维护仍纳入各工作入口：开始时读取相关材料，事实或决策确定时及时记录，完成前检查本次工作是否使维护中的文档失真；文档仍准确就不修改。`doc-archive` 处理资料积累后的去留、历史组织与恢复，不替代这些日常责任。
+日常文档维护仍纳入各工作入口：开始时读取相关材料，事实或决策确定时及时记录，完成前检查本次工作是否使维护中的文档失真；文档仍准确就不修改。
 
 | 入口 | 维护责任 |
 |---|---|
@@ -95,8 +92,6 @@ Skill 的指令、触发边界和资源组织由 `skill-dev` 承接创建、修�
 | `diagnose` | 依据文档判断预期行为；授权修复时维护受影响资料，纯调查保持只读 |
 | `tech-review` | 检查代码与当前设计、决策和上下文的一致性；未经修订授权不修改 |
 | `repo-hardening` | 记录已证实的重复失败类、当前 owning surface、采用的 enforcement 与验证证据；结构化约束已经接管规则后，不继续堆重复提醒 |
-| `handover` | 链接正式资料，明确待同步位置与后续动作，不替代正式文档 |
-| `doc-archive` | 区分当前资料与历史资料，保留有效信息和未决义务，维护归档引用、检索入口及恢复依据 |
 | `skill-dev` | 交付实际 Skill 修改，按需同步既有来源、许可和受影响的验证记录；不把单项目约定推广成通用规则 |
 
 设计承载行为与方案，ADR 保留重要取舍及历史理由，计划和交接承载临时进度。`CONTEXT.md` 的职责以项目约定为准，不默认等于术语表或任意内容的记录本。沿用现有位置，有实质内容和读者才创建新材料。
@@ -117,21 +112,13 @@ ADR 可以维护状态、追加注明日期的结果和证据；推翻核心决�
 
 旧约定不自动等于合理规范。可保留语义明确的中文或自定义标签；如果只有含义混杂的“完成”“通过”，则依据实际证据在本次授权文档范围内拆分。无法确认的状态明确标注未知并保留旧记录，不虚构审批人、历史日期或验证。调整时保护历史理由、稳定引用和工具兼容，不借机批量迁移无关文档。
 
-已授权任务内的必要同步不重复请求批准；明确的只读、指定文件范围仍然有效。无法在范围内修正的矛盾应指出具体位置与所需变更。相关行为用例已准备，尚未完成独立模型执行验证。
-
-## 积累资料如何归档
-
-`doc-archive` 支持只评估、实际归档、历史查找和恢复。阶段结束、方案替代或目录积压都是盘点的触发因素，不能据此自动退休文档。工作结果、文档权威和归档状态分别判断：已实现设计可能仍是当前规范，取消方案可以保留为历史，暂停计划不自动归档。
-
-根据现有约定、引用成本和资料是否继续演进，选择移动文件、原位更新状态与索引，或保存历史快照。不预设年份／主题目录、不安装上游 CLI，也不自动提交、打标签或删除。授权执行按具体处置清单推进，处理冲突、中断恢复、链接和索引；已授权范围不逐文件重复确认。
-
-可直接提出“评估这些文档哪些适合归档，先不修改”“按已确定的清单归档并修复引用”或“找回这份归档方案，核对是否仍适用”。归档结果应让读者找到当前入口和历史入口；恢复文件位置不代表恢复决策权威或验证有效性。此入口按需使用，不成为每次任务完成后的强制步骤。
+已授权任务内的必要同步不重复请求批准；明确的只读、指定文件范围仍然有效。无法在范围内修正的矛盾应指出具体位置与所需变更。尚未完成独立模型执行验证。
 
 ## 来源与可追溯性
 
-主要研究了 Matt Pocock、citypaul、Anthropic、obra/superpowers、arjunprabhulal、klittle32 的相关 Skills，以及 Vercel ADR、Warp review-spec、OpenSpec、Spec Kit 的相关材料。v0.2 前端方法家族另外对照了 Anthropic `frontend-design`、Impeccable、UI/UX Pro Max、Taste Skill 与 Vercel Web Interface Guidelines；2026-10-08 的技术写作／风险／基准补强直接锁定 Cursor pstack。本轮 upstream sweep 又直接锁定 Warp `common-skills` 的 Skill Doctor 改进规则，并对照 Anthropic eval family、Superpowers、Clarity、SimpleEnglish、Web Quality Skills 与 Spec Kit bug-fix 方法。研究范围只覆盖记录中列出的材料，不代表完整评估各项目。前端取舍见 [v0.2 frontend method family](provenance/v0.2-frontend-method-family.md)，本轮文档方法见 [technical writing method family](provenance/technical-writing-method-family-2026-10-08.md)，pstack 能力取舍见 [pstack capability assessment](provenance/pstack-capability-assessment-2026-10-08.md)，本次重新扫上游的结论见 [upstream sweep](provenance/upstream-sweep-2026-10-08.md)。
+主要研究了 Matt Pocock、citypaul、Anthropic、obra/superpowers、arjunprabhulal、klittle32 的相关 Skills，以及 Vercel ADR、Warp review-spec、OpenSpec、Spec Kit 的相关材料。v0.2 前端方法家族另外对照了 Anthropic `frontend-design`、Impeccable、UI/UX Pro Max、Taste Skill 与 Vercel Web Interface Guidelines。2026-10-08 的技术写作、风险与基准补强直接锁定 Cursor pstack 和 Warp `common-skills` 的 Skill Doctor，并对照 Anthropic eval family、Superpowers、Clarity、SimpleEnglish、Web Quality Skills 与 Spec Kit bug-fix 方法。各轮阅读范围和取舍见 [v0.2 前端方法](provenance/v0.2-frontend-method-family.md)、[技术写作方法](provenance/technical-writing-method-family-2026-10-08.md)、[pstack 能力评估](provenance/pstack-capability-assessment-2026-10-08.md)和 [10 月上游复核](provenance/upstream-sweep-2026-10-08.md)。
 
-- [来源锁定文件](provenance/sources.lock.json)及同目录 `sources.lock.*.json` 正式增量：合并后共 131 个锁定文件，记录仓库、固定 commit、原始链接、SHA-256 和阅读范围。基础记录与 2026-10-08 正式增量由 `tooling/validate.py --full` 合并检查；同一上游文件的不同固定版本使用修订后缀区分，分别保留阅读证据。
+- [来源锁定文件](provenance/sources.lock.json)及同目录 `sources.lock.*.json` 正式增量合计 162 条文件记录，包含仓库、固定 commit、原始链接、SHA-256 和阅读范围。`tooling/validate.py --full` 合并检查这些记录。同一上游文件的不同固定版本使用修订后缀区分，分别保留阅读证据。
 - [方法映射](provenance/method-map.json)及同目录 `method-map.*.json` 正式增量：合并后共 46 组方法，其中基础 v0.3 记录 38 组，2026-10-08 正式增量 8 组；人类可读摘要见 [方法融合记录](provenance/method-map.md)、[2026-10-08 method additions](provenance/method-map.2026-10-08.md)和 [upstream sweep](provenance/upstream-sweep-2026-10-08.md)。
 - 各 Skill 的 `THIRD_PARTY_NOTICES.md`：独立复制时保留的来源、修改声明和适用许可文本。没有为整个新集合擅自选定统一发布许可证。
 
@@ -141,13 +128,11 @@ ADR 可以维护状态、追加注明日期的结果和证据；推翻核心决�
 
 ## 验证到什么程度
 
-v0.3 当前是合并候选版本。源码、manifest、正式 provenance 增量、技术写作／repo-hardening 行为题和相邻路由题已经合并；`tooling/validate.py --full` 会同时检查基础记录与正式增量。当前准备型题库包含 62 个行为用例和 91 个路由请求；这些是静态判别材料，不是模型运行结果。**frontend-prototype 仍暂无独立行为基线**；`tech-writing`、`repo-hardening`、新增 frontend evidence lens、blast-radius、benchmark、v0.3 验证／安全／上游集成方法及本轮设计／诊断方法也尚未完成独立模型执行验证。
-
-历史检查记录见 [验证状态](evals/status.md)，前一轮合并候选的检查与未决项见 [2026-10-08 promotion status](evals/promotion-2026-10-08.md)。日常结构校验检查入口/manifest 一致性、元数据和引用闭包；用例声明、来源映射和宿主名称场景通过 `--full` 按需检查。这些检查不证明方法效果。独立模型评估在问题、执行机制与授权具备时开展，不作为源码修订的强制前置。
+v0.3 当前是合并候选版本。源码、manifest 和正式 provenance 增量已经合并；日常结构校验检查入口/manifest 一致性、元数据和引用闭包，`tooling/validate.py --full` 额外检查基础来源记录与正式增量。这些静态校验不证明方法效果。原 `evals/` 下的合成题库已移除；**本集合尚未完成独立模型行为评估或跨宿主运行验收**，后续仅按实际问题与真实场景开展验证。
 
 ## 本地复核
 
-以下命令在本目录执行。Skills 本身没有 Python 运行依赖；PyYAML 仅用于维护校验。日常修改 Skill 时运行结构检查，不需要评估题库和来源总表。
+以下命令在本目录执行。Skills 本身没有 Python 运行依赖；PyYAML 仅用于维护校验。日常修改 Skill 时运行结构检查，不需要来源总表。
 
 ```bash
 python3 -m venv /tmp/engineering-skills-check
@@ -155,14 +140,11 @@ python3 -m venv /tmp/engineering-skills-check
 /tmp/engineering-skills-check/bin/python tooling/validate.py
 ```
 
-修改题库或来源记录时，按需检查其一致性；实际开展行为评估时，可导出单个用例：
+修改来源记录时，按需检查其一致性：
 
 ```bash
 /tmp/engineering-skills-check/bin/python tooling/validate.py --full
-python3 -B tooling/materialize.py debug-wrong-theory /tmp/cart-case
 ```
-
-导出目标必须是新目录，已有目录会被拒绝。导出工具只产生请求和原始工作文件，不附评分标准；真正的模型隔离还要由评估环境限制可读目录和上下文，临时目录本身不是安全沙箱。
 
 修改维护脚本时运行相关工具回归；检查全部工具可使用：
 
@@ -170,4 +152,4 @@ python3 -B tooling/materialize.py debug-wrong-theory /tmp/cart-case
 /tmp/engineering-skills-check/bin/python -B -m unittest discover -s tooling -p 'test_*.py' -v
 ```
 
-源码入口位于 `skills/`。如需单独取用某项，保留对应目录的完整内容，包括参考文件与第三方声明。当前目录下的评估材料、工具和来源总表用于维护，不应一起作为执行模型的额外提示。
+源码入口位于 `skills/`。如需单独取用某项，保留对应目录的完整内容，包括参考文件与第三方声明。当前目录下的工具和来源总表用于维护，不应一起作为执行模型的额外提示。

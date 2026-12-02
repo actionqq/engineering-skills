@@ -1,21 +1,15 @@
 # Review Reporting
 
-Use this after the review has established its findings and evidence. Reporting preserves the actual target, scope, validation, and uncertainty; it does not upgrade a partial check into a cleaner verdict.
+Use after establishing findings and evidence. Reporting reflects actual scope, validation, and uncertainty—never soften or upgrade partial checks.
 
-## Follow the repository format
+## Follow local format and preserve evidence states
 
-Use an existing project review format when one exists. Keep materially different review axes separate when combining them would hide meaning. A material report should identify the reviewed target and snapshot, governing requirements or standards, validation actually performed, findings, evidence limits, and the appropriate conclusion.
+- Use the repo's review format when one exists; keep distinct axes separate when merging would obscure meaning.
+- Always record: reviewed target + exact snapshot/revision, governing requirements/standards, checks actually performed, findings, evidence limits, and readiness conclusion.
+- Keep **Verified**, **Not verified**, and **Not applicable** intact; surface skipped, blocked, stale, or partial checks directly in the conclusion.
 
-Use the **Verified**, **Not verified**, and **Not applicable** meanings defined by the review workflow. Do not redefine or soften them here. Applicable skipped, blocked, stale, or partial evidence must remain visible in the conclusion.
+## Keep findings self-contained and concrete
 
-## Make findings self-contained
-
-Each reportable finding needs enough information for the author to act without reconstructing the reviewer conversation: a precise location or target, the trigger or scenario, supporting evidence or violated requirement, concrete impact, and a useful correction direction.
-
-These are information requirements, not mandatory visible headings. Prefer compact findings, group duplicate symptoms of one cause, and keep confirmed defects, required-standard deviations, unresolved questions, and optional improvements distinguishable.
-
-## Report clean and independent reviews accurately
-
-When no finding meets the bar, say so directly while retaining the reviewed scope, validation, and material limits. "No findings in the checks performed" is appropriate when some applicable areas remain unverified.
-
-For independent or multi-review work, synthesize evidence rather than votes and state the actual independence level. Use concrete project language instead of generic phrases such as "could cause issues."
+- Each finding carries enough detail to act without the review chat: exact location, trigger/scenario, evidence or violated requirement, concrete impact, and correction direction.
+- Prefer compact entries grouped by root cause; keep confirmed defects, required-standard deviations, open questions, and optional improvements distinct. Use concrete project terms instead of vague filler ("could cause issues").
+- When no finding meets the bar, state it plainly (e.g., "No findings in the checks performed" when applicable areas remain `Not verified`) and state the actual independence level for multi-review work.

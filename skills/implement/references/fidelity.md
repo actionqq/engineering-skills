@@ -1,29 +1,25 @@
-# Dependency Substitutes and Test Fidelity
+# Dependency Fidelity
 
-Use when test results depend on mocks, fakes, real resources, time, or environment selection.
+Use when tests depend on mocks, fakes, real local resources, clocks, or environment wiring.
 
-## State the substitution boundary
+## Choose the lightest faithful substitute
 
-Choose a boundary because a dependency is nondeterministic, costly, remote, independently owned, or otherwise important to control. Identify where the substitute is selected. Do not mock every owned collaborator by reflex: long internal interaction chains often verify an implementation script rather than behavior.
+Introduce a substitute only because a dependency is nondeterministic, slow/costly, remote, or externally owned. Do not mock owned collaborators by reflex or create interfaces solely for a mocking library.
 
-Favor operation-shaped interfaces in application terms over a generic request function whose test setup reimplements routing. Keep provider-specific representations behind meaningful adapters. Do not add an interface solely to give a mocking framework something to intercept.
-
-Choose the lightest faithful dependency:
-
-| Dependency | Useful fast feedback | Evidence still needed |
+| Dependency | Fast feedback option | Fidelity still required |
 |---|---|---|
-| Owned pure logic | Real implementation | Boundary/algorithm examples |
-| Local storage | Disposable real resource where practical | Actual schema, constraints, transaction semantics |
-| Remote owned API | Deterministic fake of the agreed behavior | Serialization, errors, compatibility against real adapter |
-| Third-party service | Bounded fake or approved recorded responses | Supported provider behavior, auth, limits, important failure modes |
-| Clock/randomness/scheduler | Controlled values or scheduling | Real integration/timing where required |
+| Owned pure logic | Real implementation | Boundary and algorithm cases |
+| Local storage | Disposable real resource where practical | Real schema, constraints, transactions |
+| Remote owned API | Deterministic contract fake | Serialization, error mapping, real adapter compatibility |
+| Third-party service | Bounded fake or approved recordings | Auth, quotas, provider quirks, real failure modes |
+| Clock / random / scheduler | Controlled value or schedule | Real timing/integration where behavior depends on it |
 
-## Make fidelity gaps explicit
+- Prefer domain/operation-shaped boundaries over generic transport stubs whose setup reimplements routing.
+- Inject stable dependencies at composition roots rather than threading clocks or clients through every caller.
 
-A fake that accepts duplicate keys does not represent a database that rejects them. A local queue that processes in order does not prove a provider's delivery ordering. An HTTP stub does not establish authentication, quotas, cancellation, or retry semantics.
+## Expose fidelity gaps explicitly
 
-When implementations are intended to be interchangeable, run a shared behavioral contract against relevant implementations or otherwise demonstrate equivalence at the required boundary. Record provider features a substitute omits. A fast fake is useful only when its limitations are understood.
-
-Prefer outcomes and effects over incidental call order. Interaction assertions are valid when the interaction itself is the requirement, such as bounded retries, an emitted audit event, or a mandated external request; explain that connection instead of banning all call-count checks.
-
-Select stable dependencies at composition when possible, without forcing every caller to pass a clock or client it never varies. Control resources and cleanup so parallel tests do not corrupt one another. When a real integration environment is absent, report that part as unverified rather than stretching unit-test evidence to cover it.
+- Name what the fake omits (e.g., an in-memory map misses DB unique constraints; a local queue misses provider ordering; an HTTP stub misses auth, quotas, cancellation, and retries).
+- For interchangeable implementations, run a shared contract suite across them at the boundary.
+- Assert observable outcomes and durable state over call order. Assert interactions only when the interaction *is* the contract (bounded retries, emitted audit events, mandated external calls).
+- Isolate resources and clean up so parallel tests never interfere. When real integration testing is unavailable, mark it unverified rather than stretching unit-test claims.

@@ -1,55 +1,48 @@
-# Method Quality and Existing Evidence
+# Review and Attribution
 
-Use for a Skill quality review, a substantive method revision, or investigation of reported Skill failures. Review the work the instructions would guide, including behavior-bearing references and tools. Metadata and file organization are supporting checks.
+Use for Skill quality reviews, investigating real-use failures, and optional live comparisons.
 
-## Establish what successful work requires
+## Method walkthrough (read-only unless edits are authorized)
 
-Identify the intended tasks, necessary inputs, important constraints, and useful outcomes from the request, the target Skill, and available domain evidence. Distinguish the Skill's promises from the actual user's need. Define success in terms of a correct, usable result; completing the Skill's own checklist is insufficient if the task remains unsolved.
+Judge the work the instructions produce, not just clean metadata or formatting. Trace 1–2 realistic tasks and an edge or adverse case from input to completion across `SKILL.md` and behavior-bearing references. Complete re-reviews inspect the full current target and reconcile prior findings, not just the latest diff.
 
-Read existing upstream sources when assessing an inherited method or resolving a material method gap. Compare the relevant decision rules and supporting resources, not just titles or entrypoint length. Verify consequential technical claims against the owning code, specification, or primary source when needed. An upstream instruction is evidence of a method, not proof that the method is sound in every context.
+- **Decision quality:** Do the criteria separate plausible choices, or push the agent toward a bad shortcut?
+- **Sufficiency:** Can an executor reach a usable result with available tools, prerequisites, and failure recovery?
+- **Completion:** Does the done bar enforce Clarity + Demand, or allow premature success?
+- **Signal-to-noise cost:** Does every section earn its tokens, or add ceremony, no-ops, nuance clauses, and rigid steps?
 
-## Walk through the method
+Check by capability type:
 
-For the substantive modes in scope, use representative tasks to follow the path from available input to decisions, actions, failure handling, and completion. Include a meaningful variation or adverse case where it could change the conclusion. These walkthroughs are reasoning about instructions, not model executions or a requirement to create a test suite.
-
-At consequential steps, check:
-
-- **Decision quality:** Are the premises correct, and do the criteria distinguish plausible alternatives? Identify cases where following the rule would select a wrong action.
-- **Sufficiency:** Can the executor reach the outcome with the available information and resources? Locate missing domain steps, unsupported assumptions, and recovery gaps. Leave ordinary judgment to the model where several approaches are valid.
-- **Completion:** Does the stopping condition establish the required result, or allow premature success after an intermediate action? Required downstream work must remain visible.
-- **Usefulness and cost:** What does the guidance add through domain knowledge, useful reminders, tools, or decision support? Check for unnecessary investigation, artifacts, repeated work, or rigid procedures that obstruct valid solutions. Do not infer what a model reliably knows, or delete useful reminders, from intuition alone.
-
-Choose checks by the kind of capability:
-
-| Capability | Inspect through the task |
+| Capability | Verify through the task |
 |---|---|
-| Technique or procedure | Whether its steps work on a realistic variation, preserve prerequisites, and recover from relevant failure |
-| Judgment or mental model | Whether its criteria distinguish choices, explain trade-offs, and identify when the approach should not apply |
-| Reference or tool use | Whether the needed information can be found, is accurate, and can be applied with the actual inputs and dependencies |
-| Discipline or constraint | Whether the rule serves the task, has observable conditions, and remains usable under competing demands; actual compliance needs execution evidence |
-| Artifact production | Whether the resulting content can be correct, complete, and usable for its reader, beyond having the requested filename or headings |
+| Procedure / technique | Handles realistic variations, prerequisites, and failure recovery |
+| Judgment / model | Separates trade-offs and states when not to apply |
+| Reference / tool use | Reachable via clear pointer; inputs/dependencies are accurate; bundled scripts audited as executable code for bugs and unsafe side effects |
+| Discipline / constraint | Observable condition; holds under competing pressure |
+| Artifact production | Substantive correctness and usability, not just matching headings |
 
-For example, a review method that treats a successful build of local callers as proof that a field rename is safe misses independently deployed consumers of the serialized field. Trace an old consumer reading a new payload to explain the gap; recommend checking the wire contract and supported consumers. This is a content finding even when the Skill's metadata and links are valid. If its references already cover that boundary, investigate whether the loading condition exposes them before proposing another rule.
+*Example gap:* a code-review Skill that treats green local callers as proof a field rename is safe misses cross-process serialized consumers. First check whether the rule already exists behind a weak loading pointer before adding a new rule.
 
-## Use existing execution evidence
+## Attribute real-use failures first
 
-Use relevant supplied or otherwise authorized conversations, corrections, outputs, and command results when available. Inspect the actual artifact where possible instead of relying on the agent's success summary. Identify the request, consequential action or omission, and effect on the result or user effort. Existing evidence can be analyzed without launching an experiment or scanning unrelated conversation history.
+When real sessions, review corrections, or outputs exist, inspect actual artifacts and command results rather than agent summaries. Confirm which Skill revision was loaded, then fix the actual owner:
 
-Check which Skill revision and resources the executor actually had when that affects attribution. Compare historical failures with the current instructions; an old failure may already be addressed. Missing load evidence leaves uncertainty about discovery or instruction following.
+1. **Following the Skill still fails** → fix the wrong, missing, or underspecified decision rule.
+2. **Good guidance exists but was not loaded** → sharpen the `description` (without summarizing workflow) or reference pointer.
+3. **Clear guidance was loaded and ignored** → check phrasing form mismatch (see [Authoring](authoring.md#match-the-form-to-the-failure)), context bloat, competing rules, model variance, or stronger repo enforcement (types/lint/CI) before adding another prose reminder.
+4. **Failure comes from tools or missing repo context** → fix or report that owner instead of bloating the Skill.
 
-Trace a proposed correction to its owner:
+Prefer replacing the responsible passage over appending incident-specific bans.
 
-- If following the current guidance can still produce the failure, identify the missing, incorrect, or underspecified decision or step.
-- If useful guidance exists but its trigger or loading condition misses the task, repair that condition.
-- If the executor had clear applicable guidance and ignored it, distinguish noncompliance or model variance from an instruction gap; another reminder is not an established remedy.
-- If missing context, tools, product behavior, repository enforcement, or the grader explains the failure, address or report that owner rather than expanding the Skill.
+## Optional live comparison (only when real tasks and a harness are at hand)
 
-Group repeated observations by cause. Before proposing an instruction edit, explain how it would change the consequential choice while preserving valid neighboring cases. Prefer replacing the responsible guidance over appending prohibitions for individual incidents. A single decisive counterexample can expose an incorrect rule; recurrence or controlled runs provide different evidence about frequency and causation.
+Do not build synthetic toy suites or test harnesses just to check a Skill edit. When you have a real task and can run it in clean contexts and isolated working copies:
 
-## Conclude at the strength of the evidence
+- **Use real discriminating work** where the baseline model actually struggles; keep answer expectations out of the executor's context.
+- **Compare like with like** (new vs prior version, or Skill vs native baseline) using the same task, model, and tools, and inspect actual diffs, artifacts, and whether the Skill actually loaded.
+- **Check generalization and consistency.** If a wording change produces wildly different interpretations across runs, tighten the form rather than adding words; ensure the fix helps beyond one prompt.
+- **Label limits plainly.** Separate static walkthrough findings from observed live behavior, note untested hosts or routing paths, and if an explicitly requested live comparison cannot run, report `BLOCKED`/unavailable instead of substituting a synthetic plan.
 
-Lead with method or outcome problems and their consequences when found, followed by relevant discovery, packaging, and tooling findings. For each material issue, give the location, task or observed failure, evidence, and smallest useful correction. Distinguish a demonstrated logical gap, an observed execution failure with uncertain attribution, and a behavior hypothesis needing a fresh run.
+## Deliver findings at evidence strength
 
-When no substantive issue is found, state which task paths and methods were examined and what remains uncertain. Do not manufacture findings or require a numerical score. Structural validity alone cannot establish that the method is adequate; a content walkthrough alone cannot establish model reliability or comparative improvement.
-
-Use [Behavior evaluation](evaluation.md) when the remaining question requires new execution evidence, such as whether a revised loading condition is selected reliably or a method change improves outcomes. Missing execution capability limits those conclusions; it does not prevent reviewing the method or analyzing evidence already available.
+Lead with substantive method or outcome failures (location, scenario/evidence, impact, smallest fix), then discovery or packaging issues. No findings is a valid outcome.

@@ -425,4 +425,32 @@ limitations under the License.
    limitations under the License.
 ```
 
+## Choosing an early slice — 2026-12-01
 
+The planning reference adapts dependency and risk ordering to select an early slice that can disprove a consequential assumption. The restart example uses a representative store. [Vertical-Slice Phasing](https://github.com/robjsliwa/skills/blob/fabfbca7f6017fa51f00b24ccfebbf6a2f33cda1/skills/engineering/vertical-slice-phasing/SKILL.md)
+
+The following MIT notice applies to this revision. [Source license](https://github.com/robjsliwa/skills/blob/fabfbca7f6017fa51f00b24ccfebbf6a2f33cda1/LICENSE)
+
+```text
+MIT License
+
+Copyright (c) 2026 Rob Śliwa
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+```

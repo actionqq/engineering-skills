@@ -1371,6 +1371,478 @@
       "bytes": 1067,
       "review_scope": "license-retained",
       "observed_date": "2026-11-17"
+    },
+    {
+      "id": "cursor/plugins:pstack/skills/principle-model-the-domain/SKILL.md",
+      "repo": "cursor/plugins",
+      "commit": "43fc4fd50d73f4f32cca95cf8563a4c7b24b80c9",
+      "path": "pstack/skills/principle-model-the-domain/SKILL.md",
+      "url": "https://raw.githubusercontent.com/cursor/plugins/43fc4fd50d73f4f32cca95cf8563a4c7b24b80c9/pstack/skills/principle-model-the-domain/SKILL.md",
+      "sha256": "97c6214dc6a18b93177dda6429185a8640878b36ddee6ec9400c23a0eb9be2d8",
+      "bytes": 1035,
+      "review_scope": "full-text",
+      "observed_date": "2026-12-01"
+    },
+    {
+      "id": "cursor/plugins:pstack/skills/typescript-best-practices/references/patterns.md",
+      "repo": "cursor/plugins",
+      "commit": "43fc4fd50d73f4f32cca95cf8563a4c7b24b80c9",
+      "path": "pstack/skills/typescript-best-practices/references/patterns.md",
+      "url": "https://raw.githubusercontent.com/cursor/plugins/43fc4fd50d73f4f32cca95cf8563a4c7b24b80c9/pstack/skills/typescript-best-practices/references/patterns.md",
+      "sha256": "12e70c9419a8b3f5d6a1ab80e272c1f00a43ac0b3bbf72d68199033570e5de77",
+      "bytes": 9287,
+      "review_scope": "selected-lines",
+      "reviewed_lines": [
+        [
+          28,
+          43
+        ]
+      ],
+      "observed_date": "2026-12-01"
+    },
+    {
+      "id": "robjsliwa/skills:skills/engineering/vertical-slice-phasing/SKILL.md",
+      "repo": "robjsliwa/skills",
+      "commit": "fabfbca7f6017fa51f00b24ccfebbf6a2f33cda1",
+      "path": "skills/engineering/vertical-slice-phasing/SKILL.md",
+      "url": "https://raw.githubusercontent.com/robjsliwa/skills/fabfbca7f6017fa51f00b24ccfebbf6a2f33cda1/skills/engineering/vertical-slice-phasing/SKILL.md",
+      "sha256": "eb187e8c21d7d80e72c0edb25ed5ea34df0cf4ade0122685bdd5f5d02a874b99",
+      "bytes": 13778,
+      "review_scope": "selected-lines",
+      "reviewed_lines": [
+        [
+          19,
+          35
+        ],
+        [
+          107,
+          160
+        ],
+        [
+          257,
+          262
+        ]
+      ],
+      "observed_date": "2026-12-01"
+    },
+    {
+      "id": "addyosmani/agent-skills:skills/source-driven-development/SKILL.md",
+      "repo": "addyosmani/agent-skills",
+      "commit": "e997ac5b9a74eab332d5e9793bb38a38c8cfdd74",
+      "path": "skills/source-driven-development/SKILL.md",
+      "url": "https://raw.githubusercontent.com/addyosmani/agent-skills/e997ac5b9a74eab332d5e9793bb38a38c8cfdd74/skills/source-driven-development/SKILL.md",
+      "sha256": "df38a852658679a67c7a9e4840160570c95094a13a63307e834045ddbf8aa287",
+      "bytes": 10104,
+      "review_scope": "selected-lines",
+      "reviewed_lines": [
+        [
+          38,
+          96
+        ]
+      ],
+      "observed_date": "2026-12-01"
+    },
+    {
+      "id": "addyosmani/agent-skills:skills/deprecation-and-migration/SKILL.md",
+      "repo": "addyosmani/agent-skills",
+      "commit": "e997ac5b9a74eab332d5e9793bb38a38c8cfdd74",
+      "path": "skills/deprecation-and-migration/SKILL.md",
+      "url": "https://raw.githubusercontent.com/addyosmani/agent-skills/e997ac5b9a74eab332d5e9793bb38a38c8cfdd74/skills/deprecation-and-migration/SKILL.md",
+      "sha256": "1896d7db836fc067e2856739664db9ff5bb642526fdff2126d08ec0d588da4b7",
+      "bytes": 12839,
+      "review_scope": "selected-lines",
+      "reviewed_lines": [
+        [
+          37,
+          75
+        ],
+        [
+          94,
+          124
+        ],
+        [
+          236,
+          252
+        ]
+      ],
+      "observed_date": "2026-12-01"
+    },
+    {
+      "id": "GSA/plainlanguage.gov:_pages/guidelines/test/usability-testing.md",
+      "repo": "GSA/plainlanguage.gov",
+      "commit": "fd7694740f19c0ed20ed71c2dd1dc92699e920fa",
+      "path": "_pages/guidelines/test/usability-testing.md",
+      "url": "https://raw.githubusercontent.com/GSA/plainlanguage.gov/fd7694740f19c0ed20ed71c2dd1dc92699e920fa/_pages/guidelines/test/usability-testing.md",
+      "sha256": "be7b9a3ed2fdf3e97624a81f249e7352630a403026ac0cc34e38e1071870581c",
+      "bytes": 6336,
+      "review_scope": "selected-lines",
+      "reviewed_lines": [
+        [
+          8,
+          17
+        ],
+        [
+          29,
+          58
+        ]
+      ],
+      "observed_date": "2026-12-01"
+    },
+    {
+      "id": "GSA/plainlanguage.gov:_pages/guidelines/test/paraphrase-testing.md",
+      "repo": "GSA/plainlanguage.gov",
+      "commit": "fd7694740f19c0ed20ed71c2dd1dc92699e920fa",
+      "path": "_pages/guidelines/test/paraphrase-testing.md",
+      "url": "https://raw.githubusercontent.com/GSA/plainlanguage.gov/fd7694740f19c0ed20ed71c2dd1dc92699e920fa/_pages/guidelines/test/paraphrase-testing.md",
+      "sha256": "16175542d6ec3a6dcec2ad4e46ceed83f5621f7a77f14e04655ef6da809eafa1",
+      "bytes": 5134,
+      "review_scope": "full-text",
+      "observed_date": "2026-12-01"
+    },
+    {
+      "id": "warpdotdev/common-skills:.agents/skills/check-impl-against-spec/SKILL.md",
+      "repo": "warpdotdev/common-skills",
+      "commit": "8792394ff1b655e0af451b8fabb68ef0cfcbd208",
+      "path": ".agents/skills/check-impl-against-spec/SKILL.md",
+      "url": "https://raw.githubusercontent.com/warpdotdev/common-skills/8792394ff1b655e0af451b8fabb68ef0cfcbd208/.agents/skills/check-impl-against-spec/SKILL.md",
+      "sha256": "c0e5d80739ae39d5081fd8b3e3b02fe96496d11c286ce241426fe5429df323ad",
+      "bytes": 2477,
+      "review_scope": "full-text",
+      "observed_date": "2026-12-01"
+    },
+    {
+      "id": "mattpocock/skills:skills/engineering/retro/SKILL.md",
+      "repo": "mattpocock/skills",
+      "commit": "fe3b143d813e0d9f0b22531e4e4c5f239745d643",
+      "path": "skills/engineering/retro/SKILL.md",
+      "url": "https://raw.githubusercontent.com/mattpocock/skills/fe3b143d813e0d9f0b22531e4e4c5f239745d643/skills/engineering/retro/SKILL.md",
+      "sha256": "33fbc28568e3146f20fd908b12998bc0ab30aa4f4c87288199a40793efa94696",
+      "bytes": 4369,
+      "review_scope": "selected-lines",
+      "reviewed_lines": [
+        [
+          11,
+          25
+        ]
+      ],
+      "observed_date": "2026-12-01"
+    },
+    {
+      "id": "Fission-AI/OpenSpec:skills/openspec-bulk-archive-change/SKILL.md@5ef1c35",
+      "repo": "Fission-AI/OpenSpec",
+      "commit": "5ef1c351f2e66fff6a15a39d61b352746afd57b0",
+      "path": "skills/openspec-bulk-archive-change/SKILL.md",
+      "url": "https://raw.githubusercontent.com/Fission-AI/OpenSpec/5ef1c351f2e66fff6a15a39d61b352746afd57b0/skills/openspec-bulk-archive-change/SKILL.md",
+      "sha256": "183a7f53fbe66473e9baa080d64dd5e202603fb02bd059ce937717b90760d190",
+      "bytes": 24352,
+      "review_scope": "selected-lines",
+      "reviewed_lines": [
+        [
+          116,
+          146
+        ],
+        [
+          185,
+          190
+        ],
+        [
+          226,
+          244
+        ]
+      ],
+      "observed_date": "2026-12-01"
+    },
+    {
+      "id": "Fission-AI/OpenSpec:skills/openspec-sync-specs/SKILL.md",
+      "repo": "Fission-AI/OpenSpec",
+      "commit": "5ef1c351f2e66fff6a15a39d61b352746afd57b0",
+      "path": "skills/openspec-sync-specs/SKILL.md",
+      "url": "https://raw.githubusercontent.com/Fission-AI/OpenSpec/5ef1c351f2e66fff6a15a39d61b352746afd57b0/skills/openspec-sync-specs/SKILL.md",
+      "sha256": "e3dceca6227f6b9f014c6f367ecc2cf6df3a8d85ac3e031b49de06878d88b224",
+      "bytes": 15782,
+      "review_scope": "selected-lines",
+      "reviewed_lines": [
+        [
+          117,
+          129
+        ]
+      ],
+      "observed_date": "2026-12-01"
+    },
+    {
+      "id": "obra/superpowers:skills/systematic-debugging/condition-based-waiting.md@22f0b46",
+      "repo": "obra/superpowers",
+      "commit": "22f0b463e7a5e579904dd6211a520321035526f7",
+      "path": "skills/systematic-debugging/condition-based-waiting.md",
+      "url": "https://raw.githubusercontent.com/obra/superpowers/22f0b463e7a5e579904dd6211a520321035526f7/skills/systematic-debugging/condition-based-waiting.md",
+      "sha256": "e89fec8400d6cd50f43407cec9fab50976ba4d55d0ec2eb51c0bd68036b54c26",
+      "bytes": 3516,
+      "review_scope": "selected-lines",
+      "reviewed_lines": [
+        [
+          23,
+          45
+        ],
+        [
+          89,
+          115
+        ]
+      ],
+      "observed_date": "2026-12-01"
+    },
+    {
+      "id": "mattpocock/skills:skills/engineering/diagnosing-bugs/SKILL.md@fe3b143",
+      "repo": "mattpocock/skills",
+      "commit": "fe3b143d813e0d9f0b22531e4e4c5f239745d643",
+      "path": "skills/engineering/diagnosing-bugs/SKILL.md",
+      "url": "https://raw.githubusercontent.com/mattpocock/skills/fe3b143d813e0d9f0b22531e4e4c5f239745d643/skills/engineering/diagnosing-bugs/SKILL.md",
+      "sha256": "849198df88cdb65fd0d97236604c1fca7ff2f22d2f705f9724a800d0266b118d",
+      "bytes": 8664,
+      "review_scope": "selected-lines",
+      "reviewed_lines": [
+        [
+          31,
+          76
+        ],
+        [
+          111,
+          138
+        ]
+      ],
+      "observed_date": "2026-12-01"
+    },
+    {
+      "id": "anthropics/skills:skills/skill-creator/agents/grader.md@e4bb5d9",
+      "repo": "anthropics/skills",
+      "commit": "e4bb5d960d87126ff3b3a8af1a104b7db67560ba",
+      "path": "skills/skill-creator/agents/grader.md",
+      "url": "https://raw.githubusercontent.com/anthropics/skills/e4bb5d960d87126ff3b3a8af1a104b7db67560ba/skills/skill-creator/agents/grader.md",
+      "sha256": "57134da0c1a4eea33fbd74a1c9c44aa814f07d6bc64de303edb586f941e5d21a",
+      "bytes": 9049,
+      "review_scope": "selected-lines",
+      "reviewed_lines": [
+        [
+          5,
+          9
+        ],
+        [
+          27,
+          79
+        ]
+      ],
+      "observed_date": "2026-12-01"
+    },
+    {
+      "id": "warpdotdev/common-skills:.agents/skills/skill-doctor/references/skill-improvements.md@8792394",
+      "repo": "warpdotdev/common-skills",
+      "commit": "8792394ff1b655e0af451b8fabb68ef0cfcbd208",
+      "path": ".agents/skills/skill-doctor/references/skill-improvements.md",
+      "url": "https://raw.githubusercontent.com/warpdotdev/common-skills/8792394ff1b655e0af451b8fabb68ef0cfcbd208/.agents/skills/skill-doctor/references/skill-improvements.md",
+      "sha256": "ec7ac264ec719380e8473a331abba5689aaf89c1e5eb6b0bf1e3198603af7d11",
+      "bytes": 1948,
+      "review_scope": "full-text",
+      "observed_date": "2026-12-01"
+    },
+    {
+      "id": "google/eng-practices:review/reviewer/navigate.md",
+      "repo": "google/eng-practices",
+      "commit": "3bb3ec25b3b0199f4940b1aa75f0ac5c5753301c",
+      "path": "review/reviewer/navigate.md",
+      "url": "https://raw.githubusercontent.com/google/eng-practices/3bb3ec25b3b0199f4940b1aa75f0ac5c5753301c/review/reviewer/navigate.md",
+      "sha256": "6742ba45208ef35af6dd5d0a70529ef5f489cfbb96fa673eb5e29f30600007ac",
+      "bytes": 4157,
+      "review_scope": "selected-lines",
+      "reviewed_lines": [
+        [
+          6,
+          13
+        ],
+        [
+          41,
+          48
+        ],
+        [
+          69,
+          77
+        ]
+      ],
+      "observed_date": "2026-12-01"
+    },
+    {
+      "id": "robjsliwa/skills:skills/kernel/spike/SKILL.md",
+      "repo": "robjsliwa/skills",
+      "commit": "fabfbca7f6017fa51f00b24ccfebbf6a2f33cda1",
+      "path": "skills/kernel/spike/SKILL.md",
+      "url": "https://raw.githubusercontent.com/robjsliwa/skills/fabfbca7f6017fa51f00b24ccfebbf6a2f33cda1/skills/kernel/spike/SKILL.md",
+      "sha256": "64eddb860d68d7cd9fb7e76a07e92b59771383ddbe75abbf3abb8886a28e61c6",
+      "bytes": 6818,
+      "review_scope": "selected-lines",
+      "reviewed_lines": [
+        [
+          25,
+          47
+        ],
+        [
+          92,
+          119
+        ]
+      ],
+      "observed_date": "2026-12-01"
+    },
+    {
+      "id": "cursor/plugins:pstack/LICENSE@43fc4fd",
+      "repo": "cursor/plugins",
+      "commit": "43fc4fd50d73f4f32cca95cf8563a4c7b24b80c9",
+      "path": "pstack/LICENSE",
+      "url": "https://raw.githubusercontent.com/cursor/plugins/43fc4fd50d73f4f32cca95cf8563a4c7b24b80c9/pstack/LICENSE",
+      "sha256": "bc957ca6bee02792566a1a028d105e02e247c6e77cf057061674273da77b200e",
+      "bytes": 1067,
+      "review_scope": "license-retained",
+      "observed_date": "2026-12-01"
+    },
+    {
+      "id": "robjsliwa/skills:LICENSE",
+      "repo": "robjsliwa/skills",
+      "commit": "fabfbca7f6017fa51f00b24ccfebbf6a2f33cda1",
+      "path": "LICENSE",
+      "url": "https://raw.githubusercontent.com/robjsliwa/skills/fabfbca7f6017fa51f00b24ccfebbf6a2f33cda1/LICENSE",
+      "sha256": "7f9beadd969d04fae7de20bb2c07a98bb2e3db9a16052e35b7552394228823d7",
+      "bytes": 1067,
+      "review_scope": "license-retained",
+      "observed_date": "2026-12-01"
+    },
+    {
+      "id": "addyosmani/agent-skills:LICENSE@e997ac5",
+      "repo": "addyosmani/agent-skills",
+      "commit": "e997ac5b9a74eab332d5e9793bb38a38c8cfdd74",
+      "path": "LICENSE",
+      "url": "https://raw.githubusercontent.com/addyosmani/agent-skills/e997ac5b9a74eab332d5e9793bb38a38c8cfdd74/LICENSE",
+      "sha256": "6f202f8bd568cd730dbb2b0d1f8e243bc74c2fa1f64dbce9b2c7ea08bd5c9fd7",
+      "bytes": 1068,
+      "review_scope": "license-retained",
+      "observed_date": "2026-12-01"
+    },
+    {
+      "id": "GSA/plainlanguage.gov:LICENSE.md",
+      "repo": "GSA/plainlanguage.gov",
+      "commit": "fd7694740f19c0ed20ed71c2dd1dc92699e920fa",
+      "path": "LICENSE.md",
+      "url": "https://raw.githubusercontent.com/GSA/plainlanguage.gov/fd7694740f19c0ed20ed71c2dd1dc92699e920fa/LICENSE.md",
+      "sha256": "30fd3d756ccb4bd0a88297a597f747a8430adde7d413847ae3446ba80fe3d8e0",
+      "bytes": 1353,
+      "review_scope": "license-reviewed",
+      "observed_date": "2026-12-01"
+    },
+    {
+      "id": "warpdotdev/common-skills:LICENSE@8792394",
+      "repo": "warpdotdev/common-skills",
+      "commit": "8792394ff1b655e0af451b8fabb68ef0cfcbd208",
+      "path": "LICENSE",
+      "url": "https://raw.githubusercontent.com/warpdotdev/common-skills/8792394ff1b655e0af451b8fabb68ef0cfcbd208/LICENSE",
+      "sha256": "9a10f320256635c6a2b58f9894b1f453e404142d07a6125ad788a3afbd7a7379",
+      "bytes": 1082,
+      "review_scope": "license-retained",
+      "observed_date": "2026-12-01"
+    },
+    {
+      "id": "mattpocock/skills:LICENSE@fe3b143",
+      "repo": "mattpocock/skills",
+      "commit": "fe3b143d813e0d9f0b22531e4e4c5f239745d643",
+      "path": "LICENSE",
+      "url": "https://raw.githubusercontent.com/mattpocock/skills/fe3b143d813e0d9f0b22531e4e4c5f239745d643/LICENSE",
+      "sha256": "0e7ac423bf2c6e223b7c5b156f8cf72da49d748e56a1641402c31f22ad07dbb5",
+      "bytes": 1068,
+      "review_scope": "license-retained",
+      "observed_date": "2026-12-01"
+    },
+    {
+      "id": "Fission-AI/OpenSpec:LICENSE@5ef1c35",
+      "repo": "Fission-AI/OpenSpec",
+      "commit": "5ef1c351f2e66fff6a15a39d61b352746afd57b0",
+      "path": "LICENSE",
+      "url": "https://raw.githubusercontent.com/Fission-AI/OpenSpec/5ef1c351f2e66fff6a15a39d61b352746afd57b0/LICENSE",
+      "sha256": "2351e1e9ba9604dfdd59e4fe588bbe98ee227057094ba72be40b94357d6fcbb2",
+      "bytes": 1072,
+      "review_scope": "license-retained",
+      "observed_date": "2026-12-01"
+    },
+    {
+      "id": "cursor/plugins:pstack/skills/principle-subtract-before-you-add/SKILL.md",
+      "repo": "cursor/plugins",
+      "commit": "398a4386fc824cb5e5aa538b156fccc93c73857a",
+      "path": "pstack/skills/principle-subtract-before-you-add/SKILL.md",
+      "url": "https://raw.githubusercontent.com/cursor/plugins/398a4386fc824cb5e5aa538b156fccc93c73857a/pstack/skills/principle-subtract-before-you-add/SKILL.md",
+      "review_scope": "full-text",
+      "sha256": "8c93bb9d1a7f38e2ef37655d93f0e790fa59903105af3d500cc8a663ebe45f3f",
+      "bytes": 909,
+      "observed_date": "2026-12-02"
+    },
+    {
+      "id": "cursor/plugins:pstack/skills/principle-boundary-discipline/SKILL.md",
+      "repo": "cursor/plugins",
+      "commit": "398a4386fc824cb5e5aa538b156fccc93c73857a",
+      "path": "pstack/skills/principle-boundary-discipline/SKILL.md",
+      "url": "https://raw.githubusercontent.com/cursor/plugins/398a4386fc824cb5e5aa538b156fccc93c73857a/pstack/skills/principle-boundary-discipline/SKILL.md",
+      "review_scope": "full-text",
+      "sha256": "c02c26cca3906bfd57829535f8fa7ee9e00df037b4dbb24e5f85ec9e12710b48",
+      "bytes": 911,
+      "observed_date": "2026-12-02"
+    },
+    {
+      "id": "cursor/plugins:pstack/skills/principle-migrate-callers-then-delete-legacy-apis/SKILL.md",
+      "repo": "cursor/plugins",
+      "commit": "398a4386fc824cb5e5aa538b156fccc93c73857a",
+      "path": "pstack/skills/principle-migrate-callers-then-delete-legacy-apis/SKILL.md",
+      "url": "https://raw.githubusercontent.com/cursor/plugins/398a4386fc824cb5e5aa538b156fccc93c73857a/pstack/skills/principle-migrate-callers-then-delete-legacy-apis/SKILL.md",
+      "review_scope": "full-text",
+      "sha256": "580ad9bb1a0994ecb924321ba49efc38a2f85c64e22c76fb133f57a78272a2e6",
+      "bytes": 637,
+      "observed_date": "2026-12-02"
+    },
+    {
+      "id": "cursor/plugins:pstack/LICENSE@398a438",
+      "repo": "cursor/plugins",
+      "commit": "398a4386fc824cb5e5aa538b156fccc93c73857a",
+      "path": "pstack/LICENSE",
+      "url": "https://raw.githubusercontent.com/cursor/plugins/398a4386fc824cb5e5aa538b156fccc93c73857a/pstack/LICENSE",
+      "review_scope": "license-retained",
+      "sha256": "bc957ca6bee02792566a1a028d105e02e247c6e77cf057061674273da77b200e",
+      "bytes": 1067,
+      "observed_date": "2026-12-02"
+    },
+    {
+      "id": "mattpocock/skills:skills/engineering/triage/SKILL.md",
+      "repo": "mattpocock/skills",
+      "commit": "fe3b143d813e0d9f0b22531e4e4c5f239745d643",
+      "path": "skills/engineering/triage/SKILL.md",
+      "url": "https://raw.githubusercontent.com/mattpocock/skills/fe3b143d813e0d9f0b22531e4e4c5f239745d643/skills/engineering/triage/SKILL.md",
+      "review_scope": "selected-lines",
+      "reviewed_lines": [[68, 85]],
+      "sha256": "917b0baf74be583e74f110857ed45df2766617f75c00baf61fd136d7af515edf",
+      "bytes": 6558,
+      "observed_date": "2026-12-02"
+    },
+    {
+      "id": "cursor/plugins:pstack/skills/principle-minimize-reader-load/SKILL.md",
+      "repo": "cursor/plugins",
+      "commit": "398a4386fc824cb5e5aa538b156fccc93c73857a",
+      "path": "pstack/skills/principle-minimize-reader-load/SKILL.md",
+      "url": "https://raw.githubusercontent.com/cursor/plugins/398a4386fc824cb5e5aa538b156fccc93c73857a/pstack/skills/principle-minimize-reader-load/SKILL.md",
+      "review_scope": "full-text",
+      "sha256": "22d27deffb0a3726858d0d4b02d71acd4a3eb4d44e218bc89b66e49dc9823937",
+      "bytes": 1004,
+      "observed_date": "2026-12-02"
+    },
+    {
+      "id": "cursor/plugins:pstack/skills/tdd/SKILL.md",
+      "repo": "cursor/plugins",
+      "commit": "398a4386fc824cb5e5aa538b156fccc93c73857a",
+      "path": "pstack/skills/tdd/SKILL.md",
+      "url": "https://raw.githubusercontent.com/cursor/plugins/398a4386fc824cb5e5aa538b156fccc93c73857a/pstack/skills/tdd/SKILL.md",
+      "review_scope": "full-text",
+      "sha256": "eeb868e2dfebee528d730a67d7b17498fac4bb85dec2e38bc5c5176aca4d5d2f",
+      "bytes": 3143,
+      "observed_date": "2026-12-02"
     }
   ]
 }

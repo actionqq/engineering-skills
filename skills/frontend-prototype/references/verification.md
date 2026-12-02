@@ -1,13 +1,18 @@
 # Prototype Walkthrough
 
-Check that the demonstration is usable for the intended decision. Do not create automated tests, test fixtures, frameworks, coverage reports, or CI.
+Use to confirm the demo is usable for the decision and hand it over cleanly—never create automated tests, fixtures, coverage reports, or CI.
 
-Open the artifact and try the target operation from the demonstrated starting state. Browser-control tools can assist this walkthrough without creating a test suite. Look for broken controls, missing content, or layout problems that prevent judging the idea, and fix those blockers.
+## Inspect the real demo
 
-For alternatives, use the same task and sample content. Inspect additional states or viewport sizes only when they are part of the question. Do not expand the walkthrough into a complete product review or repeated cosmetic polishing.
+- Open the prototype and walk through the target flow from its starting state (browser tools may assist without turning into a test suite). Fix broken controls, missing content, or layout defects that block judgment.
+- For competing options, test with the same task and sample content; inspect extra states or viewports only when in scope. Avoid turning walkthroughs into full product audits or cosmetic polish loops.
 
-If the environment cannot display the prototype, provide exact opening instructions and say it was not visually inspected. Do not claim an unobserved interaction works.
+## Test findability without giving away the answer
 
-Deliver the artifact, what to try, and a short account of the observation and important limitations. Simulated saving is not persistence; author inspection is not user validation. Leave preference or usability conclusions open when they require user feedback.
+- When judging whether a user can *discover* or *understand* an action, give a goal from a realistic starting point ("Continue the draft you left unfinished yesterday") rather than naming the control ("Click Drafts"). Keep launch instructions separate from the task.
+- Record where the reviewer looked, whether they succeeded, and any hint needed. Account for learning effects across consecutive variants (guided demos remain fine for pure visual preference).
 
-Once the user can assess the question and the relevant blockers are resolved, stop.
+## Hand over honestly
+
+- If the environment cannot render the prototype, give exact launch instructions and state plainly that it was not visually inspected—never claim an unobserved interaction works.
+- State clearly: simulated saving ≠ persistence, author walkthrough ≠ user validation. Stop once blockers are cleared and the user can make the call.

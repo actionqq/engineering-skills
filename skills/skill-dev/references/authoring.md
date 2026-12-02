@@ -1,51 +1,64 @@
-# Authoring and Integrating Methods
+# Authoring and Discovery
 
-Use when deciding what belongs in a Skill or synthesizing upstream approaches.
-
-## Start with a behavioral contract
-
-Describe the requests to handle, necessary inputs, important decisions, output, and observable completion. Keep adjacent non-target tasks explicit where confusion is likely. A list of impressive capabilities is not an instruction set.
-
-For source-based work, inspect the relevant original material and license, including references carrying required behavior. Record the retained, adapted, or rejected methods and why, using the existing provenance mechanism where one exists. Preserve important prerequisites, persistence steps, and authority assumptions; distinguish exact revisions and material read from material merely fetched.
-
-## Integrate by semantic change, not by append
-
-Compare an upstream method with the current local behavior before editing. A demonstrated defect is not required: a clearer explanation, worked example, decision aid, or reusable technique may improve an already-covered task. Identify the choice or action it makes easier and preserve any necessary assumptions and limits. Choose the smallest accurate action:
-
-- **ADD** — introduce a genuinely new concept or user-visible behavior;
-- **REPLACE** — use the stronger method and remove the weaker or obsolete expression it supersedes;
-- **MERGE** — combine overlapping local rules into one clearer owner;
-- **MOVE** — keep the method but relocate its full explanation to the surface that owns it, leaving only task-specific projection elsewhere;
-- **DROP** — remove a redundant, obsolete, unsupported, or no-longer-useful rule.
-
-Resolve conflicting upstream rules rather than pasting both. Prefer one complete owner for a method and concise task-specific projections in neighboring references. Do not measure a successful upstream sync by added lines; a stronger revision can be smaller than what it replaces.
-
-## Place detail by when it is needed
-
-Keep decisions every invocation needs in `SKILL.md`. Put substantial mode-specific procedures, examples, schemas, and failure checks in local references. Each pointer should say what the material contains and the condition that requires reading it. A crucial method behind “more information” may never be loaded.
-
-Keep related definitions, constraints, and caveats together. Remove duplicated prose inside one bundle, but do not create cross-Skill runtime dependencies merely to deduplicate a few sentences between independently installable entries.
-
-Do not use a word count as a quality target. Remove a rule because it is irrelevant, redundant, wrong, superseded, or shown not to help—not merely because it makes the entry longer.
+Use when creating, editing, slimming, splitting, packaging, or naming a Skill.
 
 ## Write executable guidance
 
-Give the executor a recognizable condition, a useful action or choice, and an observable result. At consequential judgments, explain how the action serves the task and which assumptions make it appropriate. This lets the executor apply the method when names or surface details change. Keep explicit constraints where they protect a real contract; explaining a constraint does not make it optional.
+Define the behavioral contract first: target requests, inputs, consequential decisions, and checkable done criteria.
 
-Use a worked example when a rule leaves a plausible choice unclear. Show the relevant starting situation, the decision and its reason, then the useful result. Include enough boundary or failure behavior to distinguish the method from an attractive but incorrect shortcut. For a refactoring rule, for example, show which repeated caller decisions move to one owner and which responsibilities stay with callers; a shorter function alone does not demonstrate the benefit.
+### Match the form to the failure
 
-Examples illustrate a reusable distinction, not a required output to imitate. Mark hypothetical examples and fragments as such, keep their assumptions next to them, and retain the details that carry the reasoning. A contrasting case is useful when it changes the choice. Use actual successful artifacts or traces when available, but separate observed success from a claim that the Skill caused it. Do not require every instruction to acquire an example or a new evaluation run.
+Pick the phrasing form by the failure it fixes; the wrong form backfires:
 
-Use fixed sequences for actual dependencies or fragile operations, not for open-ended judgment that admits several valid approaches. When shortening, check that the reader can still recover the condition, rationale, action, and evidence of completion. Remove repetition or move branch-specific depth before deleting an explanation that makes the method usable.
+| Baseline failure | Use | Avoid |
+|---|---|---|
+| Skips a rule under pressure | Hard prohibition + red-flag signals | Soft advice ("prefer...", "consider...") |
+| Wrong output shape (bloat, buried verdict) | Positive recipe / ordered output contract | Prohibition lists ("don't narrate") |
+| Omits a required element | `REQUIRED` slot in the output template | Prose reminders near the template |
+| Conditional behavior | Observable predicate (`if X exists, do Y`) | Unconditional rule + nuance clauses (`unless it matters`) |
 
-Distinguish names and descriptions from instructions: metadata influences selection before the body is read. Use lowercase hyphenated names of at most 64 characters with matching directory names. Keep descriptions discriminating. Normal discovery remains enabled unless explicitly changed by the user.
+- **Avoid nuance and exemption clauses.** Appending "unless it matters" reopens negotiation; "this limit does not apply to code blocks" still suppresses code blocks. Express real exceptions as separate observable conditionals or restructure so the rule cannot reach the exempt part.
+- **Explain non-obvious `why`.** One concise reason helps capable models generalize better than shouting `MUST`. Keep edits general rather than overfitting to one prompt.
+- **Use leading words and short blocks.** Replace long paraphrases with compact terms carrying strong priors (`seam`, `vertical slice`, `blast radius`, `fail-closed`). Keep prose blocks to 1–3 sentences; use bullets for rules, numbered steps only for real order dependencies, and tables for routing.
+- **Cut no-ops and sediment.** Ask of every sentence: *would removing this cause a capable model to choose wrongly?* Delete obvious defaults, restatements, and cross-Skill boilerplate.
+- **Sharpen completion criteria (Clarity + Demand).** Make done vs not-done checkable to resist *premature completion* pulled by later steps, and state exhaustiveness demand ("every modified model accounted for" vs "list changes"). When an irreducibly fuzzy step still gets rushed, separate later steps across a real context boundary (subagent or fresh session).
+- **Use compact counterexamples when a rule is ambiguous.** Show starting case → choice + why → edge that flips the choice in a few lines instead of multi-paragraph stories.
+- **Stay portable and unsurprising.** Name capabilities with workable fallbacks; avoid hard-coding one host's subagent types, slash syntax, or model slugs. Never hide unexpected side effects, unauthorized access, or deceptive behavior.
 
-Do not cache facts that the environment can cheaply answer and that are likely to become stale. Read project commands, package roots, and conventions where needed. When a rule relies on a tool, name the capability and a workable fallback unless that concrete tool is essential to the specialized task.
+## Place detail by when it is needed
 
-## Package and preserve provenance
+1. **`SKILL.md` (loaded on trigger):** mission, load table, rules every branch needs, and output contract (~180–350 words).
+2. **Condition-loaded `references/*.md`:** branch procedures, checklists, and counterexamples. Every pointer names *what it contains* and *the branch that requires reading it*.
+3. **Environment (never cached):** repo scripts, configs, types, and layouts the agent can read at runtime. Point at structural sources instead of restating them.
 
-Check all references from an isolated copy of one Skill. Include applicable notices when distributing adapted source text or resources. Record exact source revisions and file hashes; a download is not evidence that the file was read.
+Co-locate each concept's definition, rule, and caveat under one heading. Do not split a 200-word workflow across four tiny files.
 
-Keep code, documentation, source study, and evaluation results distinguishable. Do not ship upstream study directories into discovery paths or create extra `SKILL.md` entrypoints for every reference.
+## Invocation budgets, splitting, and history mining
 
-Before installation, check the actual target's effective Skill registries, plugin names, commands, and lookup rules. A prefix may reduce risk but does not prove uniqueness; a bare name may be requested but does not permit overwriting an existing entry. Generation can finish independently of that installation decision.
+- **Trade off the two loads deliberately.** `model-invoked` Skills carry a model-facing `description` that costs permanent **context load** every turn for autonomous discovery and cross-Skill invocation. `user-invoked` Skills (explicit-only via the host's setting, e.g., frontmatter `disable-model-invocation: true` or `agents/openai.yaml` `policy.allow_implicit_invocation: false`) cost zero context load but rely on human **cognitive load**. Default to implicit discovery unless the user requests explicit-only invocation or an invocation-budget cleanup explicitly trims manual-only workflows (and use a lightweight **router skill** if manual Skills outgrow memory).
+- **Split only when earned.** Split by **invocation** when a distinct trigger word or cross-Skill reuse justifies a new always-loaded description; split by **sequence** when visible later steps tempt the agent to rush the current step.
+- **Mine real history instead of codifying one-offs.** When capturing team conventions or repo-specific verification Skills, sample multiple recent sessions and codify only repeated patterns—never overfit to a single conversation.
+
+## Integrate semantically
+
+Pick the smallest accurate edit:
+
+- **REPLACE** — swap a weaker or verbose rule for a sharper one and delete the old text.
+- **MERGE** — collapse overlapping rules into one owner.
+- **MOVE** — place branch depth in the owning reference, leaving only the trigger distinction in `SKILL.md`.
+- **DROP** — remove obsolete, redundant, or non-discriminating text.
+- **ADD** — introduce a new decision lever only when none of the above suffices.
+
+When two rules conflict, place the deciding condition next to the action an agent might take prematurely.
+
+## Descriptions, discovery, and naming collisions
+
+- **Triggers only—never summarize the workflow.** `description` answers "when should I load this Skill?" (tasks, symptoms, contexts). Summarizing workflow steps lets agents shortcut from the description and skip reading `SKILL.md`.
+- **Front-load distinct branches.** Collapse synonyms; avoid broad "always use" claims or long exclusion lists.
+- **Match names and audit real collisions.** Use lowercase hyphenated names (≤ 64 chars) matching the folder name; follow the invocation-budget default above unless explicit-only is requested. Before installing or renaming, inspect every active host path (user, project, parent, plugin, bundled), separate native commands, aliases, bundled Skills, duplicate identities, and distinct namespaces (`/name`, `$name`, `/skill:name`), update folder, frontmatter, UI metadata (`agents/openai.yaml`), and active references/manifests together, and never silently overwrite or leave stale old-name aliases.
+
+## Package standalone bundles
+
+- Keep every linked resource inside the Skill folder with relative links and no hidden cross-Skill runtime dependencies.
+- Bundle a script only when ordinary commands cannot reliably perform a repeatable step, and run any new or edited script on representative input.
+- Keep `THIRD_PARTY_NOTICES.md` concise and scoped to genuinely derived or retained third-party material.

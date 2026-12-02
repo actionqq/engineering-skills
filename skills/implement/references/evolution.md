@@ -1,25 +1,22 @@
-# Migration, Rollout, and Recovery
+# Migration and Recovery
 
-Use when changes affect persisted state, a published representation, or components that coexist at different versions. A local rename without retained data or independent consumers can use ordinary refactoring checks.
+Use when changes carry existing data forward, evolve published contracts, or run mixed component versions. If all internal callers can switch in one wave and stored data stays valid, migrate callers and delete the old interface in the same change.
 
-## Define the supported transition
+## Plan the transition and retirement
 
-Inspect current readers, writers, schema tooling, startup configuration, and deployment constraints. Identify old/new combinations that can actually coexist, including rollback after new writes. Reuse an accepted migration design; resolve missing behavior before destructive transformation.
+- Inspect current readers, writers, schema tooling, startup config, and deployment constraints; map every old/new version pair that can coexist (including rollback after new writes).
+- Use `expand → backfill → switch consumers → retire` when coexistence is required; use a coordinated offline cutover when downtime is explicitly approved. Separate deploying code from enabling new behavior where it eases recovery.
+- Keep compatibility layers only until an observable retirement condition is met.
+- **Verify real consumer usage before retiring.** For closed callers, check references, builds, and deployed versions. For independent clients, match observation windows to execution cadence (a quiet week misses a monthly export)—confirm migration or record the gap. If policy retires by deadline despite active callers, state who breaks and what usage evidence shows.
 
-Choose expansion, backfill, consumer switch, and retirement stages when coexistence requires them. A coordinated offline migration may be simpler when downtime is explicitly acceptable. Keep compatibility code only as long as the transition requires, with an observable retirement condition. Separate shipping code from enabling new behavior when that makes recovery possible.
+## Make data movement restartable
 
-## Make the data movement recoverable
+- Specify value mappings and invariants (identity, null/default semantics, uniqueness, references). Detect ambiguous or invalid rows before normalizing—row counts alone never prove value integrity.
+- **Atomic vs batched:** for single-transaction transforms, verify failure rollback and safe rerun. For batched backfills, define deterministic boundaries, never advance checkpoints past uncommitted writes, and plan how late updates/conflicts are captured if writers stay active.
+- Check real storage cost (locks, transaction size, index builds, disk growth). Empty-DB tests do not validate populated datasets.
 
-Specify the mapping and invariants: identities, null/default meaning, uniqueness, references, and information that would be lost. Detect ambiguous or invalid rows before silently normalizing them. Counts alone cannot prove the values or relationships survived.
+## Rehearse failure and recovery
 
-Make repeated execution and partial completion safe. For large backfills, define stable batching, checkpoints, restart behavior, and concurrent-write handling. A checkpoint must not advance past uncommitted work. Decide how late updates are captured, how conflicts are resolved, and when the new representation becomes authoritative. Avoid assuming two separate writes succeed together.
-
-Review operation cost in the actual database or runtime: lock duration, transaction size, index creation, disk growth, and bounded load where relevant. A migration tested only on an empty database does not cover an existing dataset.
-
-## Rehearse the likely failure
-
-Use disposable representative data and the relevant real storage behavior. Exercise the transition, interrupted restart, repeated execution, and concurrent writes if supported. Check value-level invariants and both old/new reader behavior during their supported stages. Verify startup and configuration changes as part of the transition, not merely the transformation function.
-
-Distinguish rollback of code from reversal of data. If old code cannot read new data or a transform discards information, state the point beyond which simple rollback is unsafe and provide a tested forward repair or restore approach appropriate to the task. Do not label a backup as a proven recovery without restore evidence.
-
-Deliver scripts, tests, and concise operating instructions needed by the authorized change. Record rollout order, observable stop conditions, recovery limits, and checks that remain unrun. Local implementation and rehearsal do not authorize live deployment, production backfills, or destructive cleanup. Retain accurate implementation and verification status until those separately scoped actions actually occur.
+- Test on disposable representative data using real storage semantics: normal transition, interrupted restart, repeated rerun, concurrent writes (if supported), startup config, and both old/new readers.
+- **Separate code rollback from data reversal.** When old code cannot read new data or a transform drops data, name the point of no return and provide a tested forward repair or restore path. Never call a backup a proven recovery without restore proof.
+- Deliver scripts, tests, rollout order, stop conditions, recovery limits, and unrun checks. Local rehearsal never authorizes live production deploys, backfills, or destructive cleanup.

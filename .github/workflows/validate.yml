@@ -19,7 +19,7 @@ jobs:
         run: python -m pip install -r tooling/requirements.txt
       - name: Validate Skill structure
         run: python tooling/validate.py
-      - name: Validate evaluation and provenance records
+      - name: Validate provenance records
         run: python tooling/validate.py --full
       - name: Run tooling regression tests
         run: python -B -m unittest discover -s tooling -p 'test_*.py' -v

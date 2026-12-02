@@ -1,40 +1,28 @@
 # Design Documentation
 
-Use this when design work itself must create or revise a maintained technical document. The design workflow owns the engineering decisions; this reference keeps the artifact usable without turning writing format into another design process.
+Use when design work creates or revises a maintained design doc, ADR, or context artifact.
 
-## Follow local authority first
+## Respect local conventions first
 
-Use the user's requested file and the repository's established design, RFC, ADR, context, metadata, and naming conventions before a generic fallback. Read neighboring maintained documents when they define the local shape. Do not rename or split artifacts merely to match another ecosystem.
+- Follow the user's file boundary and the repo's existing design/RFC/ADR/context templates, metadata, and naming conventions before any fallback.
+- Edit the current design in place by default. Propose a split only when independent maintenance justifies it; get agreement outside existing authorization, keep the original entrypoint, and update links.
 
-Maintain the current design in place by default and use sections for targeted reading. If independent maintenance justifies a split, propose concrete boundaries and navigation and obtain agreement when reorganization is outside the existing authorization. Preserve the original entry point and update affected links in an authorized split.
+## Keep the document decision-complete (no empty ceremony)
 
-## Keep the artifact decision-complete
+Without a local template, include only sections carrying real decisions:
+- **Context & scope:** problem, relevant current state, goals, non-goals;
+- **Decisions:** chosen/proposed approach and consequential trade-offs;
+- **Behavior & boundaries:** contracts, ownership, lifecycle, failure, compatibility, or migration semantics that matter;
+- **Verification & open items:** verification path, risks, blockers, and unresolved questions.
 
-Without a local template, a technical design needs only the material information required to implement and review it:
+Add architecture, data model, API, concurrency, security, perf, observability, or alternatives sections only when they hold real decisions. Keep detailed task breakdown in the plan.
 
-- context, problem, relevant current state, goals, non-goals, and scope;
-- the chosen or currently proposed approach and consequential decisions;
-- contracts, ownership, lifecycle, failure, compatibility, or migration semantics that matter;
-- the verification path, risks, blockers, and unresolved questions.
+## Carry prototype decisions without pasting demos
 
-Add architecture, data model, API/event, concurrency, security, performance, observability, migration, or alternatives sections only when they carry real decisions. Do not leave ceremonial empty sections.
+When a prototype settled a consequential detail precisely (state transition, type, schema, or brief pseudocode—e.g., retaining an editable draft after retry failure), copy that decision-bearing fragment into the design with its source, assumptions, and actual status (`proposed` / `accepted`). Mark simulated effects separately; leave the demo scaffolding behind.
 
-Keep implementation decomposition separate. A design can name prerequisites, rollout constraints, and what must be proven; detailed task ordering and ticket breakdown belong in the plan.
+## Match artifact role and keep truth separate
 
-If a prototype expressed a consequential decision more precisely as a state transition, type, schema, or small pseudocode fragment, carry that fragment into the relevant design section with its source and assumptions. Preserve its proposed or accepted status. For example, a chosen retry flow may retain an editable draft after failure; keeping the transition and retained-data rule avoids losing that decision in a vague instruction to "support retry." Mark simulated behavior and unverified effects separately. Keep the decision-bearing part, not the entire demo or its incidental architecture; no prototype or new document is required when the existing design already settles the behavior.
-
-## Use the right artifact role
-
-An ADR preserves durable rationale, not delivery bookkeeping. When the repository has no ADR convention, a compact Context / Decision / Consequences record with visible decision status is enough; add options only when their rejection is worth preserving.
-
-A `CONTEXT.md`, glossary, or project-context file has the role the repository gives it. Establish that role before changing it. Keep canonical language or current project orientation there only when that artifact is the maintained owner; link detailed designs and ADRs instead of duplicating them.
-
-## Keep claims and status accurate
-
-Use exact project terminology, symbols, paths, and contract names. Planned behavior must not read as implemented fact, and implemented behavior must not read as future intent. Verify material current-state claims against the closest available authority and leave unresolved evidence visibly unresolved.
-
-## Write for the next implementer and reviewer
-
-A design or ADR should explain the decision and its consequences; a contract section should make lookup precise; operational instructions belong with the actual procedure. Lead with the consequential point, use one term per concept, identify the actor and condition in each important behavior, and make outcomes observable. Replace vague claims such as "handle errors" with the relevant failure and recovery behavior. Cite evidence for external assertions and remove filler or repeated background that obscures the decision.
-
-The finished artifact must make sense without the design conversation that produced it while preserving decision history and the repository's existing source-of-truth boundaries.
+- **ADR:** compact `Context / Decision / Consequences` + visible decision status (add alternatives only when their rejection matters); durable rationale only, not task tracking.
+- **`CONTEXT.md` / glossary:** honor the repo's defined role; link detailed designs/ADRs instead of duplicating them.
+- Use exact project symbols, paths, and one term per concept. Never write planned behavior as implemented fact or implemented behavior as future intent. Replace vague phrases ("handle errors") with actor, condition, and observable recovery so the artifact stands on its own without the chat history.

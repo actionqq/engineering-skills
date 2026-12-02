@@ -756,3 +756,47 @@ The Addy Osmani MIT terms retained above also apply to this direct source.
 [Trail of Bits property-based-testing](https://github.com/trailofbits/skills/tree/149d7b21f4067765b82e67029730b42d228ef4b4/plugins/property-based-testing/skills/property-based-testing) was compared at `149d7b21f4067765b82e67029730b42d228ef4b4`. Full-text method reading: SKILL.md and references/generating.md, references/reviewing.md, references/interpreting-failures.md.
 
 The source repository declares [CC BY-SA 4.0](https://github.com/trailofbits/skills/blob/149d7b21f4067765b82e67029730b42d228ef4b4/LICENSE). This folder's additions are original engineering guidance informed by that comparison; upstream prose, examples, scripts, query templates, assets, and orchestration are not distributed here. The local conditions and counterexamples are stated in this Skill's own references; no upstream endorsement or tested performance equivalence is implied.
+
+## Evidence for retirement — 2026-12-01
+
+The migration reference adapts consumer inventory and usage checks for retirement. The month-end exporter illustrates the limits of an observation window and distinguishes adoption from an agreed end of support. [Deprecation and Migration](https://github.com/addyosmani/agent-skills/blob/e997ac5b9a74eab332d5e9793bb38a38c8cfdd74/skills/deprecation-and-migration/SKILL.md)
+
+The copyright notice and MIT terms reproduced above apply to this revision. [Source license](https://github.com/addyosmani/agent-skills/blob/e997ac5b9a74eab332d5e9793bb38a38c8cfdd74/LICENSE)
+
+## Scope of the December 2 adaptations
+
+The implementation guidance applies existing caller responsibilities, validated inputs, and coordinated cutovers to bounded changes. It also adapts behavior lookup from Matt Pocock's triage method and pstack's guidance on tracing state and choosing a faithful regression check.
+
+- [Observed usage and scope](https://github.com/cursor/plugins/blob/398a4386fc824cb5e5aa538b156fccc93c73857a/pstack/skills/principle-subtract-before-you-add/SKILL.md)
+- [Validation boundaries](https://github.com/cursor/plugins/blob/398a4386fc824cb5e5aa538b156fccc93c73857a/pstack/skills/principle-boundary-discipline/SKILL.md)
+- [Internal API cutovers](https://github.com/cursor/plugins/blob/398a4386fc824cb5e5aa538b156fccc93c73857a/pstack/skills/principle-migrate-callers-then-delete-legacy-apis/SKILL.md)
+- [Module responsibilities](https://github.com/citypaul/.dotfiles/blob/a109f9972bb46671c624fc05752031523e1cf6fc/claude/.claude/skills/codebase-design/SKILL.md)
+- [Existing behavior lookup](https://github.com/mattpocock/skills/blob/fe3b143d813e0d9f0b22531e4e4c5f239745d643/skills/engineering/triage/SKILL.md#L68-L85)
+- [Source and ownership of state](https://github.com/cursor/plugins/blob/398a4386fc824cb5e5aa538b156fccc93c73857a/pstack/skills/principle-minimize-reader-load/SKILL.md)
+- [Proportionate regression checks](https://github.com/cursor/plugins/blob/398a4386fc824cb5e5aa538b156fccc93c73857a/pstack/skills/tdd/SKILL.md)
+
+[pstack license](https://github.com/cursor/plugins/blob/398a4386fc824cb5e5aa538b156fccc93c73857a/pstack/LICENSE) · [Matt Pocock license reproduced above](https://github.com/mattpocock/skills/blob/fe3b143d813e0d9f0b22531e4e4c5f239745d643/LICENSE)
+
+```text
+MIT License
+
+Copyright (c) 2026 Lauren Tan
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+```

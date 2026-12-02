@@ -1,34 +1,32 @@
 ---
 name: diagnose
-description: Investigate software failures, intermittent bugs, failing tests, and performance regressions, then fix them when requested. Use when the cause is uncertain, the initial explanation conflicts with evidence, or repeated patches have not resolved the symptom. Do not replace a defined feature task with open-ended diagnosis.
+description: Use when investigating software failures, intermittent bugs, failing tests, or performance regressions where the root cause is uncertain, initial theories conflict with evidence, or prior patches failed.
 ---
 
 # Evidence-Based Debugging
 
-Explain the causal path from trigger to symptom and verify the requested fix. Communicate in the user's language. A visible, low-risk defect can take a short path; an uncertain defect needs discriminating evidence, not a fixed number of phases.
+Trace the causal path from trigger to symptom with discriminating evidence, then fix and verify only when fixes are authorized.
 
-## Establish the failure
+## Load only what the bug needs
 
-Identify expected behavior, exact symptom, triggering input, affected revision, and environment. Distinguish the user's failure from another error encountered during investigation. Read [Reproduction and observability](references/reproduction.md) when a useful feedback loop is missing, flaky, slow, or performance-related.
+| Condition | Read |
+|---|---|
+| Missing, flaky, slow, order-dependent, or performance feedback loop | [Reproduction and observability](references/reproduction.md) |
+| Failures crossing call chains/components, surviving repeated fixes, or needing sibling-instance search | [Tracing and hypothesis tests](references/tracing.md) |
 
-Code reading may help build the reproduction. Prefer a failing test, minimal invocation, replay, controlled schedule, or observation that can separate explanations. Preserve the original scenario while minimizing it. Record the baseline rather than relying on remembered behavior.
+## Core rules
 
-## Test a causal explanation
+- **Establish the exact failure first.** Record expected behavior (verified against current designs/ADRs before changing any contract), exact symptom, triggering input, revision, and environment. Separate the user's bug from secondary errors hit during investigation.
+- **Reproduce before guessing.** Build the smallest reliable loop (failing test, minimal call, replay, or controlled schedule) that reproduces the real symptom while preserving original conditions. Record the baseline rather than relying on memory.
+- **Test discriminating predictions one variable at a time.** For each hypothesis, state what observation confirms or refutes it, run the cheapest informative probe, and update when contradicted. Never stack patches whose effects cannot be separated.
+- **Fix the root cause, not the crash site.** When fixes are authorized, repair the first decision that breaks the contract. Add a downstream guard only when the state is legitimate or another reachable path bypasses the fix. Add or reuse a regression check that distinguishes broken from fixed.
+- **Handle missing repro and mitigations honestly.** Without reproduction, continue source/artifact analysis but label causal claims by their support and name the next missing observation. Record temporary mitigations separately from root-cause fixes.
+- **Rerun the real scenario and protect scope.** Stay strictly inside authorized files (diagnosis-only stays read-only, including docs). Rerun the original scenario after the fix; if it cannot be exercised, report the narrower check explicitly as partial verification. A single quiet run never proves an intermittent bug is fixed. Remove temporary probes you added, update affected maintained docs when authorized, and separate baseline failures or blocked checks from the fix result.
+- **Keep probes safe and do not stall on reversible calls.** In diagnosis-only mode, restrict probes to read-only inspection or an isolated copy; when file edits are authorized, make reversible investigation calls autonomously and log rulings. Pause only for destructive actions, security/secret boundaries, production instrumentation, external side effects, unresolvable ambiguity, or a real contradiction with a governing design.
 
-Read [Tracing and hypothesis tests](references/tracing.md) for failures spanning call chains, components, environments, or test order, failures that persist after repeated fixes, or a search for other instances of a confirmed defect.
+## Output
 
-For each plausible explanation, state the supporting observation and a prediction that could distinguish it from competitors. Choose the smallest informative probe. Change one causal variable at a time where possible; avoid stacking patches whose effects cannot be separated.
-
-Seek a working comparison and inspect meaningful differences. Update the hypothesis when evidence contradicts it. Repeated attempts without new information are a reason to revisit observations and assumptions, not proof that the whole architecture is wrong.
-
-Without reproduction, continue useful source and artifact investigation but label causal claims by their actual support. Specify the next missing observation. Emergency mitigation may be appropriate within authorization; record it separately from a demonstrated root-cause fix.
-
-## Fix and verify
-
-For diagnosis-only work, provide evidence and the repair direction without editing the subject. For authorized fixes, change the responsible behavior and reuse an existing check that distinguishes the original failure from the repaired behavior. Add a focused regression check when coverage is missing and a faithful test boundary is available.
-
-Compare expected behavior with current designs, accepted decisions, and the project's declared context. During an authorized fix, reflect changed or newly established facts in the relevant current guidance. Record supported outcomes in this task's existing plan or verification record where useful. Preserve historical rationale and evidence, and date authorized factual corrections or follow-ups to historical accounts. Reserve ADRs for consequential decisions and surface material conflicts over the governing choice. Diagnosis-only and explicit file limits also apply to documentation.
-
-Run the affected checks and rerun the original scenario when it is available within the task's scope. If the original scenario cannot be exercised, state what the narrower evidence covers. A single quiet run does not establish that an intermittent failure is gone. Separate baseline failures and blocked checks from the fix result. Remove temporary probes added by this task and preserve useful, appropriately redacted reproduction evidence.
-
-Deliver the cause-to-symptom explanation, experiments and actual observations, change or mitigation, verification, and unresolved uncertainty. Do not claim success solely because a plausible patch was written.
+- **Status:** `DONE`, `DONE_WITH_CONCERNS`, `BLOCKED`, or `NEEDS_CONTEXT`
+- **Causal chain:** trigger → violated assumption → propagated state → symptom (with evidence strength)
+- **Experiments & fix:** probes run, actual observations, and applied change or mitigation (if authorized)
+- **Verification & limits:** commands/scenarios rerun, residual uncertainty, and any reversible rulings made

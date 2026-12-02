@@ -1,59 +1,39 @@
-# Responsibilities, Contracts, and Module Depth
+# Architecture and Module Depth
 
-Use this for logical responsibility and interface shape. Physical movement alone cannot solve a responsibility problem.
+Use for logical responsibilities, caller contracts, seams, and state isolation. Moving files alone cannot fix a responsibility boundary.
 
-## Use precise concepts
+## Optimize for depth, leverage, and locality
 
-A module is a coherent owner of behavior and decisions with one or more caller-facing contracts. Its contract includes everything callers must understand: operations, data, preconditions, ordering, configuration, errors, side effects, lifecycle, and relevant performance or consistency obligations. A short function signature can still impose a large learning burden.
+- **Contract:** everything callers must know (operations, data, preconditions, ordering, config, errors, side effects, lifecycle, consistency)—a tiny signature can still hide heavy burden.
+- **Depth & leverage:** coherent capability delivered per unit of caller burden (not implementation line count).
+- **Locality:** one sensible owner for a change, its bugs, and its verification.
+- **Seam:** a concrete point where behavior can be selected/substituted without editing that code (name its enabling point); an **adapter** translates a concrete dependency at a boundary.
 
-Depth means useful coherent capability behind that burden, not lines of implementation. Caller leverage asks how much a caller gains from learning the contract. Locality asks whether a change, defect, and its verification have one sensible owner.
+## Decide what to hide or keep separate
 
-A seam is a place where behavior can be selected or substituted without editing that location; identify its enabling point, such as construction or configuration. Not every interface is a seam. An adapter supplies or translates a concrete dependency at a useful boundary.
+- Trace callers for repeated policy, sequencing, validation, error recovery, provider shapes, and test setup; check change history for recurring co-change pressure.
+- **Inlining test:** imagine inlining a layer while preserving behavior. If callers now duplicate policy, recovery, or translation, the boundary earns its keep; if it only removes pass-through forwarding, consider collapsing it.
+- Check counterevidence before merging: independent auth, failure domains, deployment, transactions, ownership, or change axes justify separation. Thin routes, adapters, generated clients, and composition roots are intentionally thin; avoid god facades over unrelated policies.
 
-## Find what should be hidden
+## Concentrate boundary handling and split shared state
 
-Trace representative callers and collaborators. Inventory repeated policy, sequencing, validation, error recovery, provider representations, dependency construction, and private setup reconstructed in tests. Include change history when it actually shows common change pressure.
+- **Boundary discipline:** parse, validate, and convert raw external data (CLI, config, network, storage, third-party APIs) at the entry boundary into owned domain types. Inside that boundary, trust established invariants; re-validate only at another independently exposed boundary. Keep transport/storage/framework shapes private behind a thin shell.
+- **Separate before serializing shared state:** when concurrent actors appear to need a lock, first split independent writes into separate files, keys, records, branches, or state objects and merge on read. Add structural serialization (single writer, lock, CAS, sequential phases) only for a real shared invariant—prose conventions are not concurrency control.
 
-Apply a behavior-preserving inlining thought experiment. If inlining spreads policy, recovery, or representation knowledge among callers, the boundary has value. If it removes only forwarding and leaves callers simpler without spreading knowledge, the layer may be misplaced. Do not pretend that deleting the behavior proves the layer unnecessary.
+## Design from caller scenarios and dependency axes
 
-Look for counterevidence before combining modules: independent authorization, failures, deployment, transactions, ownership, or change axes may require separation. Thin routes, CLI entries, adapters, generated clients, and composition roots can be intentionally thin. A small facade over unrelated policies can create a god module rather than depth.
+Exercise normal, invalid-input, partial-failure, cancellation, retry, and lifecycle scenarios. Keep effects visible without leaking private collaborators or dumping orchestration into giant options bags.
 
-## Concentrate boundary handling
-
-Treat raw external data at the boundary where it enters a trust or representation domain: CLI input, configuration, network protocols, storage records, third-party APIs, or another independently controlled system. Validate and narrow there, then convert to owned domain concepts.
-
-Inside a boundary whose contract has already established validity, do not scatter the same defensive parsing through every helper. Re-validation is justified when a new independently exposed boundary is crossed, not merely because the call stack is deep.
-
-Keep transport, storage, and framework representations private unless they are intentionally part of the public contract. Prefer a thin mechanical shell around business logic that can operate on owned types without framework-specific knowledge.
-
-## Separate shared state before serializing it
-
-When concurrent actors appear to require a lock, first ask whether they truly need to mutate the same object. Independent actors that publish independent facts should usually own separate files, keys, records, branches, or state objects and combine them at a read or reporting boundary.
-
-Use structural serialization such as a single writer, lock, compare-and-swap, or sequential phase only when one shared mutable target is a real invariant. A convention that says “do not write at the same time” is not concurrency control.
-
-## Design from caller scenarios
-
-State one coherent responsibility and explicit exclusions. Exercise a common call and relevant invalid-input, partial-failure, cancellation, retry, and lifecycle scenarios. Make important effects and costs visible without exposing the private collaborator graph. An enormous options object or generic command dispatcher often moves orchestration back to callers.
-
-Classify important dependencies across multiple axes:
-
-| Axis | Consequence to check |
+| Dependency axis | Check |
 |---|---|
-| In-process or remote | Serialization, latency, cancellation, partial failure |
-| Owned or third-party | Change authority, support, compatibility |
-| Trust and identity | Validation, authorization, delegated identity |
-| Transaction and consistency | Atomicity, visibility, compensation |
+| In-process vs remote | Serialization, latency, cancellation, partial failure |
+| Owned vs third-party | Change authority, support, compatibility |
+| Trust & identity | Validation, authorization, delegated identity |
+| Transaction & consistency | Atomicity, visibility, compensation |
 | Resource ownership | Acquisition, sharing, cleanup, shutdown |
-| Volatility | Whether hiding provider knowledge buys useful stability |
-| Substitute fidelity | What fast tests prove and what requires a real dependency |
+| Volatility | Whether hiding provider churn buys real stability |
+| Substitute fidelity | What fakes prove vs what requires the real dependency |
 
-Prefer stable dependencies selected at construction to forcing callers to pass the same collaborators repeatedly. Use application-language boundaries for meaningful external capabilities; do not wrap every standard-library function or reproduce an entire vendor API as a “port.”
-
-Read [Competing designs](alternatives.md) before committing to an expensive interface with plausible different shapes. Read [Structure and migration](structure.md) when enforcement or physical placement changes.
-
-## Evolve with evidence
-
-For an existing cluster, establish behavior protection, then move one responsibility at a time. A temporary compatibility facade needs named consumers and a retirement condition. Keep adapter equivalence and algorithm tests that still add distinct evidence; do not delete them merely because a higher-level test exists.
-
-Check whether callers coordinate less, duplicated decisions have one owner, failure semantics remain honest, and tests cover substitute fidelity gaps. If claiming total complexity reduction, compare the same end-to-end scope including new adapters, configuration, operations, and compatibility bridges. Moving complexity out of one file is not evidence that total mechanism decreased.
+- Inject stable dependencies at construction instead of threading them through every caller. Express ports in application terms rather than mirroring a vendor SDK.
+- Read [Competing designs](alternatives.md) for costly-to-reverse interfaces with multiple shapes, and [Structure and migration](structure.md) for physical placement/enforcement.
+- When evolving an existing cluster, protect behavior first, move one responsibility at a time, give temporary facades named consumers + retirement conditions, and compare total end-to-end complexity (including adapters, config, and ops).

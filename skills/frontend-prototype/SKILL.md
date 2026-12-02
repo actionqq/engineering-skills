@@ -1,44 +1,32 @@
 ---
 name: frontend-prototype
-description: Build a quick, low-cost frontend prototype to answer a concrete question about layout, user flow, interaction, or visual direction. Use for lightweight interactive mockups and comparing UI options. Implement only what affects the decision; production feature delivery, backend experiments, and architecture design are separate tasks.
+description: Use when building a quick, low-cost interactive UI mockup or comparing layout, user-flow, interaction, or visual-direction options before production implementation.
 ---
 
 # Frontend Prototype
 
-Help the user judge a design with the least implementation needed. Communicate in the user's language. The deliverable is a lightweight, runnable demonstration and useful observations, not a head start on production architecture.
+Answer a concrete UI or interaction question with the least code needed. Deliver a runnable demo and crisp observations—not production architecture.
 
-## Identify the question
+## Load only what affects the question
 
-Establish what the user needs to judge: for example, whether a drawer preserves enough context, a form's grouping is understandable, or a page layout communicates the main action. A clear conversational brief is enough; do not require a specification or an interview for ordinary reversible choices.
-
-Read only the project context that affects this question. Preserve settled business rules. If an unresolved product decision changes the answer, identify it and proceed with independent parts rather than silently deciding it through the demo.
-
-Name the interaction or visual detail that must be represented and what can remain simulated or omitted. One direction is the default. Build alternatives only when comparing them is the actual question, using the same task and sample content.
-
-## Choose the cheapest useful form
-
-For a standalone prototype, prefer HTML, CSS, and a little JavaScript, in one file or a few simple files that are easy to open and change. Do not scaffold an application merely to display a prototype.
-
-In an existing product, reuse its stack and components only when that is clearly cheaper or the surrounding interface is necessary to judge the result. Use an isolated demo entry or explicit prototype switch; do not alter production behavior. A framework is an option when it reduces the work, not a default architectural commitment.
-
-Keep sample data local and state in memory by default. When judging recovery after a reload or return, retain only the sample state needed for that flow in browser-local storage. Simulate service responses and server-side saving. Do not introduce a backend, database, authentication system, shared state library, or reusable architecture for possible future production use.
-
-## Build only what changes the answer
-
-| Question in scope | Read |
+| Condition | Read |
 |---|---|
 | Layout, content hierarchy, or visual direction | [Layout and visual sketches](references/design-foundation.md) |
-| Flow, controls, or a particular UI state | [Interaction sketches](references/interaction.md) |
-| Inspecting and handing over the result | [Prototype walkthrough](references/verification.md) |
+| User flow, controls, or specific UI states | [Interaction sketches](references/interaction.md) |
+| Structured walkthrough, findability check, or formal handover | [Prototype walkthrough](references/verification.md) |
 
-Use working controls for the interaction being judged. Static content and placeholders are sufficient elsewhere. Make simulated effects clear; a demo success message is not evidence of a real operation.
+## Core rules
 
-Include additional states, responsive layouts, or visual detail only when omitting them could change the decision. Do not build a complete state matrix, design system, or polished application. Future reuse is not a reason to add abstractions now.
+- **Pin the decision first.** State what the user must judge, what must be real vs simulated/omitted, and preserve settled business rules. Build one direction by default; create alternatives only when comparing them is the question, keeping task and sample data identical across options.
+- **Pick the cheapest runnable form.** For standalone demos, use plain HTML, CSS, and minimal JS in 1–3 simple files—never scaffold a full app just to show a mockup. Reuse an existing product's stack/components only when cheaper or when surrounding chrome affects judgment, isolated behind a demo route/switch without altering production behavior.
+- **Keep state local and simulated.** Use local sample data and in-memory state (use `localStorage` only when judging reload/return recovery). Simulate backend calls clearly; never add backends, databases, auth, global stores, or future-proof abstractions.
+- **Build only what changes the verdict.** Make the target interaction work with real controls; use static placeholders elsewhere. Skip full state matrices, extra breakpoints, and production polish unless omitting them flips the decision.
+- **Walk through manually—zero test machinery.** Open the prototype, exercise the target flow, and fix blockers that prevent judging it; if no renderer/browser is available, provide exact launch instructions and mark visual/interactive inspection unverified (never claim an unobserved flow works). Do not write automated tests, test frameworks, coverage targets, CI, or perf suites.
+- **Stop as soon as the question is judgeable.** Resolve ordinary reversible demo details autonomously and log rulings; pause only for external side effects or unresolved product rules that change the judged behavior. Do not edit existing design/decision docs unless explicitly in scope.
 
-## Walk through and deliver
+## Output
 
-Open the prototype, try the target interaction, and fix defects that prevent judging it. Do not write automated tests or add test frameworks, coverage targets, CI, performance work, or a production acceptance checklist.
-
-Stop when the user can judge the question. Deliver the artifact, how to open it, what to try, and the important simulated or unexamined parts. Separate what was observed from what still needs user feedback; a runnable demo does not establish that users prefer the design.
-
-Keep the explanation brief. Update an existing decision artifact only when that is in scope. Production implementation is separate work and need not inherit the prototype's code structure.
+- **Status:** `DONE`, `DONE_WITH_CONCERNS`, `BLOCKED`, or `NEEDS_CONTEXT`
+- **Artifact & how to run:** exact file/URL to open, plus 2–3 things to try (for findability tests, separate launch instructions from a realistic user goal without naming the target control)
+- **Observed vs simulated:** what was visually/interactively checked, what is simulated or omitted, and what needs user feedback
+- **Rulings:** reversible choices made in the demo
