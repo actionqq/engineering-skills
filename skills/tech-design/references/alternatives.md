@@ -1,6 +1,6 @@
 # Competing Designs
 
-Use when an interface or responsibility is costly to reverse and multiple credible shapes exist. Skip for obvious local edits.
+Use when an interface or responsibility is costly to reverse and multiple credible shapes exist, or when an existing design only stays consistent through repeated review patches and workarounds. Skip for obvious local edits.
 
 ## Generate genuinely different shapes
 
@@ -26,4 +26,4 @@ Reject designs that look "simpler" only by hiding real caller obligations or stu
 
 ## Recommend with flip conditions
 
-Pick one option with its decisive evidence and trade-off, state what unresolved constraint or evidence would flip the recommendation, and combine pieces only when responsibilities stay compatible. If evidence cannot settle a consequential fork, name the smallest experiment or business choice needed.
+Pick one option with its decisive evidence and trade-off, state what unresolved constraint or evidence would flip the recommendation, and fold compatible ideas from rejected options into one coherent mental model instead of mechanically bolting them on. If prose reasoning cannot settle a consequential technical fork, name or run the smallest code probe, prototype, or business choice needed.

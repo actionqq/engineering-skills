@@ -36,10 +36,10 @@
 
 ## alternatives
 
-- 保留：同一中性题目下构造实质不同接口，用相同场景评估并寻找最强反对理由。
-- 调整或拒绝：只有已授权且可用时采用独立代理；单作者方案比较不冒充独立探索；小改动不强制多个方案。
+- 保留：同一中性题目下构造实质不同接口，用相同场景评估并寻找最强反对理由；当设计反复靠补丁和例外自洽时回退重审形态，将兼容亮点融入统一心智模型而非机械拼贴，可实证分叉交给最小探针或原型验证。
+- 调整或拒绝：只有已授权且可用时采用独立代理；单作者方案比较不冒充独立探索；小改动不强制多个方案。吸收 pstack 重审形态、统一心智模型嫁接与探针/原型实证思路，不引入多模型 arena 面板、固定 worktree 编排或 Cursor 宿主配置。
 - 落点：[skills/tech-design/references/alternatives.md](../skills/tech-design/references/alternatives.md)
-- 来源：[citypaul/.dotfiles:claude/.claude/skills/codebase-design/references/design-it-twice.md](https://raw.githubusercontent.com/citypaul/.dotfiles/a109f9972bb46671c624fc05752031523e1cf6fc/claude/.claude/skills/codebase-design/references/design-it-twice.md)
+- 来源：[citypaul/.dotfiles:claude/.claude/skills/codebase-design/references/design-it-twice.md](https://raw.githubusercontent.com/citypaul/.dotfiles/a109f9972bb46671c624fc05752031523e1cf6fc/claude/.claude/skills/codebase-design/references/design-it-twice.md), [cursor/plugins:pstack/skills/architect/SKILL.md@dc596cc](https://raw.githubusercontent.com/cursor/plugins/dc596cc050ee187d0a3d67360e764e4c8238f543/pstack/skills/architect/SKILL.md), [cursor/plugins:pstack/skills/arena/SKILL.md@dc596cc](https://raw.githubusercontent.com/cursor/plugins/dc596cc050ee187d0a3d67360e764e4c8238f543/pstack/skills/arena/SKILL.md), [cursor/plugins:pstack/docs/guide/04-design.md@dc596cc](https://raw.githubusercontent.com/cursor/plugins/dc596cc050ee187d0a3d67360e764e4c8238f543/pstack/docs/guide/04-design.md)
 - 判别用例：`design-caller-burden`, `review-independence`
 
 ## structure
@@ -116,10 +116,10 @@
 
 ## design-review
 
-- 保留：检查需求、接口、依赖、缺项、矛盾与可实施性，以具体位置和场景提出建议。对实施计划检查任务产物、依赖释放条件、循环或多余阻塞、并行写入冲突及整体集成验收归属。
-- 调整或拒绝：完整复审重读全文及治理材料；默认只读，已有修订授权则落实；不借评审擅自重写治理文件。将任务规划方法适配为计划审查问题，不要求重新规划、绘制依赖图、发布票据或调用另一 Skill。
+- 保留：检查需求、接口、依赖、缺项、矛盾与可实施性，以具体位置和场景提出建议。按决策成熟度分层审查：未定型方案先审形态并推动可实证假设走最小探针/原型，定型后采用 builder 视角只报猜错会破契约/不变量或引发返工的缺口，并反向指出过度细化、补丁堆叠与正文评审流水账。对实施计划检查任务产物、依赖释放条件、循环或多余阻塞、并行写入冲突及整体集成验收归属。
+- 调整或拒绝：完整复审重读全文及治理材料，但不为凑发现向可逆实现细节无限钻探，仅剩可逆细节或可选改进即判 ready to implement；默认只读，已有修订授权则落实；不借评审擅自重写治理文件。吸收 superpowers v7 builder-check 止钻过滤与 pstack 原型实证思路，但不强制单轮上限、不要求必须先写代码才评审、不引入宿主子代理编排。
 - 落点：[skills/tech-review/references/design.md](../skills/tech-review/references/design.md)
-- 来源：[warpdotdev/oz-for-oss:.agents/skills/review-spec/SKILL.md](https://raw.githubusercontent.com/warpdotdev/oz-for-oss/a2bb45f231fd56ea28c1b381999d11b277a0b0e2/.agents/skills/review-spec/SKILL.md), [vercel/ai:skills/adr-skill/SKILL.md](https://raw.githubusercontent.com/vercel/ai/20dd00abba618d5a516e0fee40ccd3e18a2bd1fb/skills/adr-skill/SKILL.md), [mattpocock/skills:skills/engineering/to-tickets/SKILL.md](https://raw.githubusercontent.com/mattpocock/skills/c55ee46073ed923f86ce59a5eb3b6d895095d1b7/skills/engineering/to-tickets/SKILL.md)
+- 来源：[warpdotdev/oz-for-oss:.agents/skills/review-spec/SKILL.md](https://raw.githubusercontent.com/warpdotdev/oz-for-oss/a2bb45f231fd56ea28c1b381999d11b277a0b0e2/.agents/skills/review-spec/SKILL.md), [vercel/ai:skills/adr-skill/SKILL.md](https://raw.githubusercontent.com/vercel/ai/20dd00abba618d5a516e0fee40ccd3e18a2bd1fb/skills/adr-skill/SKILL.md), [mattpocock/skills:skills/engineering/to-tickets/SKILL.md](https://raw.githubusercontent.com/mattpocock/skills/c55ee46073ed923f86ce59a5eb3b6d895095d1b7/skills/engineering/to-tickets/SKILL.md), [obra/superpowers:skills/brainstorming/builder-check-prompt.md@22f0b46](https://raw.githubusercontent.com/obra/superpowers/22f0b463e7a5e579904dd6211a520321035526f7/skills/brainstorming/builder-check-prompt.md), [cursor/plugins:pstack/docs/guide/04-design.md@dc596cc](https://raw.githubusercontent.com/cursor/plugins/dc596cc050ee187d0a3d67360e764e4c8238f543/pstack/docs/guide/04-design.md)
 - 判别用例：`review-design-full`
 
 ## code-review
@@ -260,18 +260,18 @@
 
 ## technical-document-prose
 
-- 保留：Choose the purpose of a document section, write explicit actor-condition-outcome statements, preserve stable terminology, put prerequisites before instructions, avoid vague claims and filler.
-- 调整或拒绝：Keep the v0.3 prose check in design documentation and planning. The separately triggered tech-writing entry owns general technical-document work; neither entry requires a mandatory separate editing pass, English-only vocabulary bans, or plugin-specific invocation settings.
+- 保留：Choose the purpose of a document section, write explicit actor-condition-outcome statements, preserve stable terminology, put prerequisites before instructions, avoid vague claims and filler. Keep design docs unambiguous rather than exhaustive: mark reversible internal detail explicitly as left to implementation, settle overall shape and empirical technical forks before polishing prose, and consolidate revisions in place instead of layering review patches.
+- 调整或拒绝：Keep the v0.3 prose check in design documentation and planning. Adapt superpowers v7's explicit builder-delegation boundary and pstack's prototype-over-untested-prose discipline without importing hard single-round gates, mandatory writing-plans handoffs, English-only vocabulary bans, or plugin-specific invocation settings.
 - 落点：[skills/tech-design/references/documentation.md](../skills/tech-design/references/documentation.md), [skills/work-plan/SKILL.md](../skills/work-plan/SKILL.md)
-- 来源：[cursor/plugins:pstack/skills/technical-writing/SKILL.md](https://raw.githubusercontent.com/cursor/plugins/ae5650febf4320793844c12c4adaa937f417f8da/pstack/skills/technical-writing/SKILL.md), [cursor/plugins:pstack/skills/unslop/SKILL.md](https://raw.githubusercontent.com/cursor/plugins/ae5650febf4320793844c12c4adaa937f417f8da/pstack/skills/unslop/SKILL.md)
+- 来源：[cursor/plugins:pstack/skills/technical-writing/SKILL.md](https://raw.githubusercontent.com/cursor/plugins/ae5650febf4320793844c12c4adaa937f417f8da/pstack/skills/technical-writing/SKILL.md), [cursor/plugins:pstack/skills/unslop/SKILL.md](https://raw.githubusercontent.com/cursor/plugins/ae5650febf4320793844c12c4adaa937f417f8da/pstack/skills/unslop/SKILL.md), [obra/superpowers:skills/brainstorming/SKILL.md@22f0b46](https://raw.githubusercontent.com/obra/superpowers/22f0b463e7a5e579904dd6211a520321035526f7/skills/brainstorming/SKILL.md), [cursor/plugins:pstack/docs/guide/04-design.md@dc596cc](https://raw.githubusercontent.com/cursor/plugins/dc596cc050ee187d0a3d67360e764e4c8238f543/pstack/docs/guide/04-design.md)
 - 行为评估：未执行；静态编辑与来源核实不代表模型输出已验证。
 
 ## external-review-feedback-handling
 
-- 保留：Understand and verify review feedback in project context before accepting it, provide technical reasons for disagreement, and track substantive disposition across repeated reviews when needed.
-- 调整或拒绝：Upstream is explicitly code-review reception. Design/ADR applicability and accept/reject/defer disposition recording are local adaptations, not an upstream-proven design-review method. Reject its universal stop-on-any-ambiguity and unconditional implementation steps.
+- 保留：Understand and verify review feedback in project context before accepting it, provide technical reasons for disagreement, keep per-finding dispositions in the review thread/reply while consolidating accepted changes into the design prose in place, settle empirical forks with cheap probes/prototypes, and reopen shape comparison when repeated patches or exceptions are needed.
+- 调整或拒绝：Upstream receiving-code-review is explicitly code-review reception; design/ADR disposition routing and in-place consolidation are local adaptations combining pstack's redesign-over-patching and empirical-probe principles. Reject universal stop-on-any-ambiguity, unconditional implementation steps, and Cursor-specific orchestration.
 - 落点：[skills/tech-design/SKILL.md](../skills/tech-design/SKILL.md)
-- 来源：[obra/superpowers:skills/receiving-code-review/SKILL.md](https://raw.githubusercontent.com/obra/superpowers/2ce8aa15d05bd57213e6f746f953aafb7ded7a8b/skills/receiving-code-review/SKILL.md)
+- 来源：[obra/superpowers:skills/receiving-code-review/SKILL.md](https://raw.githubusercontent.com/obra/superpowers/2ce8aa15d05bd57213e6f746f953aafb7ded7a8b/skills/receiving-code-review/SKILL.md), [cursor/plugins:pstack/skills/architect/SKILL.md@dc596cc](https://raw.githubusercontent.com/cursor/plugins/dc596cc050ee187d0a3d67360e764e4c8238f543/pstack/skills/architect/SKILL.md), [cursor/plugins:pstack/docs/guide/04-design.md@dc596cc](https://raw.githubusercontent.com/cursor/plugins/dc596cc050ee187d0a3d67360e764e4c8238f543/pstack/docs/guide/04-design.md)
 - 行为评估：未执行；静态编辑与来源核实不代表模型输出已验证。
 
 ## conditional-security-implementation

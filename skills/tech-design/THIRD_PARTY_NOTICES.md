@@ -512,3 +512,14 @@ LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 ```
+
+## Design scope, consolidation, and shape-reopen adaptations — 2026-12-07
+
+Explicit `left to implementation` delegation, in-place revision consolidation, empirical probe/prototype precedence over prose debate, coherent mental-model synthesis, and reopening shape comparison when patches repeat adapt methods from:
+
+- [obra/superpowers:skills/brainstorming/SKILL.md](https://raw.githubusercontent.com/obra/superpowers/22f0b463e7a5e579904dd6211a520321035526f7/skills/brainstorming/SKILL.md) (pinned revision `22f0b463e7a5e579904dd6211a520321035526f7`; MIT terms reproduced above under `obra/superpowers` apply)
+- [cursor/plugins:pstack/skills/architect/SKILL.md](https://raw.githubusercontent.com/cursor/plugins/dc596cc050ee187d0a3d67360e764e4c8238f543/pstack/skills/architect/SKILL.md)
+- [cursor/plugins:pstack/skills/arena/SKILL.md](https://raw.githubusercontent.com/cursor/plugins/dc596cc050ee187d0a3d67360e764e4c8238f543/pstack/skills/arena/SKILL.md)
+- [cursor/plugins:pstack/docs/guide/04-design.md](https://raw.githubusercontent.com/cursor/plugins/dc596cc050ee187d0a3d67360e764e4c8238f543/pstack/docs/guide/04-design.md)
+
+The Cursor pstack MIT terms reproduced immediately above apply to the `dc596cc050ee187d0a3d67360e764e4c8238f543` revision. [Source license](https://raw.githubusercontent.com/cursor/plugins/dc596cc050ee187d0a3d67360e764e4c8238f543/pstack/LICENSE)

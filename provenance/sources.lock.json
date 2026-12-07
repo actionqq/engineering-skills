@@ -1843,6 +1843,72 @@
       "sha256": "eeb868e2dfebee528d730a67d7b17498fac4bb85dec2e38bc5c5176aca4d5d2f",
       "bytes": 3143,
       "observed_date": "2026-12-02"
+    },
+    {
+      "id": "obra/superpowers:skills/brainstorming/SKILL.md@22f0b46",
+      "repo": "obra/superpowers",
+      "commit": "22f0b463e7a5e579904dd6211a520321035526f7",
+      "path": "skills/brainstorming/SKILL.md",
+      "url": "https://raw.githubusercontent.com/obra/superpowers/22f0b463e7a5e579904dd6211a520321035526f7/skills/brainstorming/SKILL.md",
+      "review_scope": "full-text",
+      "sha256": "2c9ca71f94886f9ca9f4aef055f7cafb3e1a9bdf3aeebf8f4cb547c69405d207",
+      "bytes": 15190,
+      "observed_date": "2026-12-07"
+    },
+    {
+      "id": "obra/superpowers:skills/brainstorming/builder-check-prompt.md@22f0b46",
+      "repo": "obra/superpowers",
+      "commit": "22f0b463e7a5e579904dd6211a520321035526f7",
+      "path": "skills/brainstorming/builder-check-prompt.md",
+      "url": "https://raw.githubusercontent.com/obra/superpowers/22f0b463e7a5e579904dd6211a520321035526f7/skills/brainstorming/builder-check-prompt.md",
+      "review_scope": "full-text",
+      "sha256": "36d51a4723d6f0a3ce5811a0ea3b3a8424f07533947e1355f5d8cb8cce40c55e",
+      "bytes": 881,
+      "observed_date": "2026-12-07"
+    },
+    {
+      "id": "cursor/plugins:pstack/skills/architect/SKILL.md@dc596cc",
+      "repo": "cursor/plugins",
+      "commit": "dc596cc050ee187d0a3d67360e764e4c8238f543",
+      "path": "pstack/skills/architect/SKILL.md",
+      "url": "https://raw.githubusercontent.com/cursor/plugins/dc596cc050ee187d0a3d67360e764e4c8238f543/pstack/skills/architect/SKILL.md",
+      "review_scope": "full-text",
+      "sha256": "aea83d7aa109eb73402182701b14c289844663ad9c8f959fedbef2df66787ce0",
+      "bytes": 722,
+      "observed_date": "2026-12-07"
+    },
+    {
+      "id": "cursor/plugins:pstack/skills/arena/SKILL.md@dc596cc",
+      "repo": "cursor/plugins",
+      "commit": "dc596cc050ee187d0a3d67360e764e4c8238f543",
+      "path": "pstack/skills/arena/SKILL.md",
+      "url": "https://raw.githubusercontent.com/cursor/plugins/dc596cc050ee187d0a3d67360e764e4c8238f543/pstack/skills/arena/SKILL.md",
+      "review_scope": "full-text",
+      "sha256": "24366948a9546dcb7dfc15a5cf7a4571edd917a8c1efef060b458a0fad608053",
+      "bytes": 4601,
+      "observed_date": "2026-12-07"
+    },
+    {
+      "id": "cursor/plugins:pstack/docs/guide/04-design.md@dc596cc",
+      "repo": "cursor/plugins",
+      "commit": "dc596cc050ee187d0a3d67360e764e4c8238f543",
+      "path": "pstack/docs/guide/04-design.md",
+      "url": "https://raw.githubusercontent.com/cursor/plugins/dc596cc050ee187d0a3d67360e764e4c8238f543/pstack/docs/guide/04-design.md",
+      "review_scope": "full-text",
+      "sha256": "e41952810df24c07a21ad10ebc2674a3350a03d4961a273fb6f681de87150a13",
+      "bytes": 8553,
+      "observed_date": "2026-12-07"
+    },
+    {
+      "id": "cursor/plugins:pstack/LICENSE@dc596cc",
+      "repo": "cursor/plugins",
+      "commit": "dc596cc050ee187d0a3d67360e764e4c8238f543",
+      "path": "pstack/LICENSE",
+      "url": "https://raw.githubusercontent.com/cursor/plugins/dc596cc050ee187d0a3d67360e764e4c8238f543/pstack/LICENSE",
+      "review_scope": "license-retained",
+      "sha256": "bc957ca6bee02792566a1a028d105e02e247c6e77cf057061674273da77b200e",
+      "bytes": 1067,
+      "observed_date": "2026-12-07"
     }
   ]
 }
