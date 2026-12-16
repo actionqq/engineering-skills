@@ -11,9 +11,11 @@
       "sources": [
         "cursor/plugins:pstack/skills/technical-writing/SKILL.md@ccb5507",
         "mattpocock/skills:skills/productivity/writing-for-agents/SKILL.md",
-        "cursor/plugins:pstack/skills/why/SKILL.md@bf0c7cd"
+        "cursor/plugins:pstack/skills/why/SKILL.md@bf0c7cd",
+        "GSA/plainlanguage.gov:_pages/guidelines/test/usability-testing.md",
+        "GSA/plainlanguage.gov:_pages/guidelines/test/paraphrase-testing.md"
       ],
-      "retained": "Write for the actual reader, keep project terminology exact, cut filler, and prefer direct concrete language. Choose structure and completion by the reader job: observable tutorial progress, task-oriented how-to branches, reference contract completeness, or explanation of mechanisms and trade-offs. Keep current mechanism, recorded motive and present interpretation distinct when explaining a design.",
+      "retained": "Write for the actual reader, keep project terminology exact, cut filler, and prefer direct concrete language. Choose structure and completion by the reader job: observable tutorial progress, task-oriented how-to branches, reference contract completeness, or explanation of mechanisms and trade-offs. Keep current mechanism, recorded motive and present interpretation distinct when explaining a design. Use a reader task to distinguish trouble finding the procedure from misinterpreting its instructions.",
       "adaptation_or_rejection": "The collection does not require pstack's unslop dependency, a single Diataxis mode for every mixed engineering artifact, Cursor-specific invocation, or fixed sentence-length rules. Existing project style and explicit user format take precedence. History claims need attributable records; editing prose does not authorize an unbounded historical investigation. The queue example is local and illustrative.",
       "eval_cases": ["writing-existing-readme"]
     },
@@ -94,9 +96,11 @@
         "trailofbits/skills:plugins/variant-analysis/skills/variant-analysis/SKILL.md",
         "trailofbits/skills:plugins/variant-analysis/skills/variant-analysis/references/root-cause.md",
         "trailofbits/skills:plugins/variant-analysis/skills/variant-analysis/references/searching.md",
-        "trailofbits/skills:plugins/variant-analysis/skills/variant-analysis/references/triage.md"
+        "trailofbits/skills:plugins/variant-analysis/skills/variant-analysis/references/triage.md",
+        "mattpocock/skills:skills/engineering/retro/SKILL.md",
+        "cursor/plugins:pstack/skills/principle-subtract-before-you-add/SKILL.md"
       ],
-      "retained": "Repeated failures are first attributed to a current owning surface, then prevented at the strongest proportionate layer: architecture or public boundaries, types, deterministic checks, tooling, behavior tests, and finally instructions for irreducible judgment. Verify the historical mistake, mechanism-relevant variants or bypasses, and valid paths near the enforced boundary. Calibrate class discovery against known mistakes, generalize one relevant dimension at a time, and verify guards and legitimate lookalikes before deriving enforcement.",
+      "retained": "Repeated failures are first attributed to a current owning surface, then prevented at the strongest proportionate layer: architecture or public boundaries, types, deterministic checks, tooling, behavior tests, and finally instructions for irreducible judgment. Verify the historical mistake, mechanism-relevant variants or bypasses, and valid paths near the enforced boundary. Calibrate class discovery against known mistakes, generalize one relevant dimension at a time, and verify guards and legitimate lookalikes before deriving enforcement. Trace the existing check through the normal command and CI workflow, then verify the intended enforcement at that point. Removing the obsolete route is sufficient when it closes the observed class and supported paths still work.",
       "adaptation_or_rejection": "The collection does not auto-edit Skills after every agent correction, require a fixed recurrence or test-case count, mandate multi-agent transcript scoring, or treat documentation as enforcement when a mechanical mechanism can own the rule. Variant selection generalizes the upstream dependency-direction method; it is not an exhaustive adversarial test mandate. One-off defects stay in diagnosis and security hardening is outside this entry's meaning. The new search guidance is an original synthesis after comparison with Trail of Bits variant analysis; no upstream workflow, query templates, code, or report format is imported, and search scope is not automatically repository-wide.",
       "eval_cases": ["hardening-repeated-import", "hardening-existing-instruction"]
     },

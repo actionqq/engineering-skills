@@ -1,52 +1,33 @@
 # Architecture Decision Records
 
-Use the repository's existing ADR location, numbering, metadata, status vocabulary, and template when they exist. An ADR is a durable record of a consequential decision and its rationale, not a second implementation plan.
+Use the repo's existing ADR directory, numbering, status terms, and template first. An ADR records durable rationale for a consequential, costly-to-reverse, or non-obvious choice—never routine implementation details or delivery tracking.
 
-## Choose the smallest format that preserves the decision
-
-When the project has no ADR convention, use a Nygard-style core by default:
+## Default format (Nygard core)
 
 ```markdown
-# <Decision title>
+# <Decision-oriented title>
 
 **Status:** <proposed | accepted | rejected | deprecated | superseded>
-**Date:** <date>
+**Date:** <YYYY-MM-DD>
 
 ## Context
 
-<The forces, constraints, and situation that made the decision necessary.>
+<Forces, constraints, and problem requiring a decision.>
 
 ## Decision
 
-<What was decided and the decisive reason.>
+<Chosen approach and decisive reason.>
 
 ## Consequences
 
-<Important benefits, costs, constraints, and follow-on effects.>
+<Key benefits, costs, constraints, and follow-on effects.>
 ```
 
-Metadata can use frontmatter or the project's established form. Keep the title a decision-oriented noun phrase or direct statement rather than the question that preceded it.
+- Keep titles as direct statements or noun phrases, not questions.
+- Scale structure to stakes: one paragraph is fine for a tiny durable choice; add MADR-style drivers and considered options only when serious alternatives would otherwise be reopened (represent rejected options fairly).
 
-For a very small decision, the repository may legitimately use a one-paragraph ADR. For a decision with several serious options and explicit drivers, a MADR-style extension can add decision drivers, considered options, and structured trade-offs. Do not expand every ADR into an options matrix when the extra structure preserves no useful history.
+## Preserve history and boundaries
 
-## Record rationale, not delivery bookkeeping
-
-Context explains why a decision was necessary without pretending the chosen option was inevitable. Decision states what governs future work. Consequences record meaningful positive, negative, and neutral effects.
-
-Add alternatives when a future maintainer could reasonably reopen them without the recorded reason. Represent rejected options honestly; do not construct weak alternatives merely to make the chosen one look good.
-
-Link the active design, work plan, implementation, or verification record when useful. Do not copy a full implementation plan, task list, test matrix, or current delivery status into the ADR. Those facts change on a different lifecycle from the durable decision.
-
-## Preserve history
-
-An accepted ADR can still govern future work. Preserve its original rationale and date later findings added to it. When the governing decision changes, follow the repository's amendment or supersession convention and link the records in both directions when possible.
-
-Use `deprecated` for a decision that no longer governs new work without a direct replacement, and `superseded` when a replacement exists. Do not mark a decision rejected merely because implementation failed or later evidence caused reconsideration.
-
-A proposal is not accepted because code was written. A successful test is not decision approval. Preserve the distinction between decision status, implementation state, and verification evidence.
-
-## Keep terminology and scope precise
-
-Explain project-specific terms before relying on them, or link to the maintained glossary/context that owns them. One ADR should capture one coherent decision; consequences that follow directly from that decision can stay with it, while independently reversible decisions deserve their own records.
-
-Create an ADR only when the reasoning is worth preserving: the choice is costly or non-obvious to reverse, surprising without context, or the result of a real trade-off. Routine implementation detail does not become architectural merely because it can be written as an ADR.
+- One coherent decision per ADR; link active designs, plans, or verification records instead of copying task lists or test matrices into the ADR.
+- Preserve original rationale; date later addenda. On replacement, follow local supersession rules and cross-link old ↔ new (`superseded` when replaced; `deprecated` when retired with no replacement).
+- Keep **decision status**, **implementation progress**, and **verification evidence** separate (code existing ≠ accepted; test failing ≠ rejected). Define project-specific terms or link the owning glossary.

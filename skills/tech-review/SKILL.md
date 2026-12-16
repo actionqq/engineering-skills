@@ -1,57 +1,43 @@
 ---
 name: tech-review
-description: Review software architecture, design documents, existing code, code changes, or user-facing frontend work for evidence-backed problems and actionable improvements. Use for architecture audits, software design readiness, scoped reviews of existing implementations, PR/branch/commit/worktree reviews, frontend quality review, and complete re-reviews of those targets. Default to read-only; apply fixes when authorized. Agent Skill instruction or trigger audits, ordinary proofreading, and author self-checks are different tasks.
+description: Use when auditing software architecture, reviewing design docs or plans, reviewing existing code, PRs, branches, commits, or worktrees, reviewing frontend UI quality or security controls, or performing complete re-reviews.
 ---
 
 # Engineering Review
 
-Match the review lens to the object actually under review. Communicate in the user's language and follow the project's review format when one exists.
+Find evidence-backed defects and actionable improvements matched to the actual review target. Default to read-only; apply fixes only when authorized. Auditing an Agent Skill belongs to Skill development, not this workflow.
 
-## Fix the target and choose the lens
+## Load only the lenses the target needs
 
-Review the actual object. Auditing an Agent Skill's instructions, triggers, or resource organization belongs to Skill authoring and review, even when requested as a full review or presented in a PR. A Skill about engineering review is an artifact to inspect, not a reason to execute its workflow. Apply the relevant lens to supporting executable code or actual software designs when those are within the requested scope.
-
-Identify scope, revision or snapshot, governing requirements, and available validation. Infer an obvious target from context instead of asking redundant questions.
-
-| Review target | Read |
+| Target | Read |
 |---|---|
-| Existing responsibilities, dependencies, or architecture investment | [Architecture audit](references/architecture.md) |
-| A design, proposal, specification, or implementation plan | [Design review](references/design.md) |
-| An existing implementation, PR, branch, commit, worktree, or comparison between snapshots | [Code review](references/code.md) |
-| User-facing frontend behavior, interaction, responsive behavior, or UI quality | [Frontend review](references/frontend.md) |
-| Independent review, separate review axes, or several reviewers | [Independence and synthesis](references/independence.md) |
-| How should the final findings, validation, and evidence limits be written? | [Review reporting](references/reporting.md) |
+| Responsibilities, dependencies, or architecture investment | [Architecture audit](references/architecture.md) |
+| Design doc, proposal, spec, or implementation plan | [Design review](references/design.md) |
+| Existing code, PR, branch, commit, worktree, or diff | [Code review](references/code.md) |
+| User-facing frontend UI, flows, responsiveness, or web quality | [Frontend review](references/frontend.md) |
+| Security controls, sensitive data, or trust boundaries | [Security review](references/security.md) |
+| Independent / multi-axis / multi-reviewer synthesis | [Independence and synthesis](references/independence.md) |
+| Formal standalone or multi-axis report when no repo review format exists | [Review reporting](references/reporting.md) |
 
-Mixed work may combine lenses without running several unrelated full audits. A frontend PR can use the code lens plus the frontend lens; a design document does not need code checks unless implementation is actually part of the target.
+Combine lenses when work spans domains (e.g., frontend PR = code + frontend) without running unrelated full audits.
 
-Choose additional lenses from affected behavior and credible risks. For authentication, authorization, tenant isolation, untrusted input, secrets, cryptography, file/network access, or privileged operations, also read [Security review](references/security.md). Read applicable sections, not every domain checklist available in the repository. Broaden the review when evidence exposes a related problem, and state that additional scope.
+## Core rules
 
-## Establish a finding
+- **Fix target and scope first.** Identify exact revision/snapshot, governing requirements, and available checks from context instead of asking redundant questions. Broaden scope only when evidence exposes a linked defect, and state that addition.
+- **Test suspicions against counterevidence.** Trace callers, state, UI flows, or surrounding sections before reporting. Prior findings and author explanations are hypotheses, not proof.
+- **Keep findings high-bar and actionable.** Every reportable issue must state: location, concrete trigger/scenario, evidence or violated requirement, impact, and correction direction. Separate confirmed defects, required-standard deviations, open questions, and optional improvements; never report personal preference as a defect.
+- **Check truth against governing docs without forcing churn.** Flag inconsistencies with active designs, accepted ADRs, or context that would mislead implementers or invalidate prior checks; distinguish superseded history from stale current guidance.
+- **Classify material checks strictly by evidence state:**
+  - **Verified:** applicable check ran with evidence strong enough for the claim.
+  - **Not verified:** applicable check lacks usable/fresh evidence (state why; never count as passing).
+  - **Not applicable:** genuinely outside the target or scope (never use merely because evidence was unavailable).
+  Never claim all checks passed or unconditional readiness when material applicable checks are `Not verified` or blocked.
+- **Respect read-only, posting, re-review, and post-fix boundaries.** Stay read-only unless fixes are authorized, and never post review comments externally without explicit authorization. When fixes are authorized, verify, repair within scope, and re-verify the changed behavior and affected checks without re-asking (prior checks become stale after edits); never silently rewrite governing requirements. A complete re-review rereads the full current target and reconciles prior findings rather than inspecting only the fix diff. Static review ≠ runtime acceptance ≠ stakeholder sign-off.
 
-Trace enough surrounding code, calls, UI states, or document sections to test the suspicion. Look for evidence against it. Prior findings and author explanations are hypotheses, not proof.
+## Output
 
-A reportable issue needs a precise location, concrete trigger or scenario, supporting evidence or violated requirement, impact, and a useful correction direction. Distinguish defects, required-standard deviations, unresolved questions, and optional improvements.
-
-Do not turn personal preference or the existence of another possible design into a defect.
-
-Check consistency with current designs, accepted ADRs, maintained context, and actual implementation or verification status. Distinguish superseded history from stale current guidance. Report missing synchronization when it would mislead implementation or operation, including changes that invalidate earlier verification. Do not demand duplicate documentation or treat a still-valid decision as rejected.
-
-Order findings by consequence and conditions. Remove duplicates and unsupported allegations. Report no findings when none meet the bar.
-
-## Preserve scope and evidence
-
-The subject is read-only unless fixes are part of the request. Existing authorization to correct issues remains valid: verify, repair within scope, and check the result without asking again. Protect unrelated work and do not silently rewrite governing requirements to remove a conflict.
-
-Classify material review checks by their actual evidence state:
-
-- **Verified**: the applicable check was performed with evidence strong enough to support the stated conclusion.
-- **Not verified**: the check applies, but required evidence is missing, blocked, stale, or unusable. State the reason and do not count it as passing.
-- **Not applicable**: the check genuinely does not apply to the review target or agreed scope. Do not use this label merely because evidence was unavailable.
-
-A partial check does not become fully verified. Continue with the evidence that exists, but name material `Not verified` areas in the conclusion. Do not claim that all checks passed, that runtime behavior is established, or that a target is ready solely because applicable checks were skipped or blocked.
-
-Passing tests do not replace review; static review does not establish runtime acceptance. A readiness conclusion is not stakeholder acceptance, and later changes can invalidate it.
-
-A complete re-review rereads the current full target and relevant governing material, reconciles prior findings, and looks for new problems rather than checking only the repair diff.
-
-Deliver actionable findings, reviewed scope, actual validation, evidence-state limits, and the appropriate readiness conclusion. Use [Review reporting](references/reporting.md) when the repository does not already define the report shape. Do not claim independent review when the context was not independent.
+Use the repo's review format when one exists (keep distinct axes separate when merging obscures meaning). Otherwise include:
+- **Status:** `DONE`, `DONE_WITH_CONCERNS`, `BLOCKED`, or `NEEDS_CONTEXT`
+- **Scope & validation:** exact target/revision reviewed, lenses applied, checks actually run, and material `Not verified` areas
+- **Findings:** ranked by consequence, deduplicated (say "No findings in the checks performed" when none meet the bar)
+- **Verdict:** readiness conclusion matched to actual evidence limits (plus actual independence level—author self-check, single-context, or independent—when independence was requested or multiple contexts were used)

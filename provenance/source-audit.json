@@ -637,5 +637,293 @@
       "retry transition retaining an editable draft"
     ],
     "limits": "Original illustrative examples, not repository observations or model execution. No source package installation, copied scripts, automatic publication, fixed example count, mandatory prototype, or new evaluation workflow."
+  },
+  "followup_2026_12_01": {
+    "date": "2026-12-01",
+    "base_commit": "181f4a62a5291a15a9fde6332cd5aa591a630e8d",
+    "basis": "All twelve local entrypoints and their reference inventory. Compare task decisions with selected upstream methods, including files unchanged since a prior repository observation.",
+    "historical_remote_heads": {
+      "DarrenBenson/sdlc-studio": {
+        "branch": "main",
+        "commit": "e74c5939c79df588d6df38e56c3332bf686ed95f"
+      },
+      "Fission-AI/OpenSpec": {
+        "branch": "main",
+        "commit": "5ef1c351f2e66fff6a15a39d61b352746afd57b0"
+      },
+      "addyosmani/agent-skills": {
+        "branch": "main",
+        "commit": "e997ac5b9a74eab332d5e9793bb38a38c8cfdd74"
+      },
+      "anthropics/claude-code": {
+        "branch": "main",
+        "commit": "73c7bd6fae369805f1298a1c590d9ce16a330850"
+      },
+      "anthropics/skills": {
+        "branch": "main",
+        "commit": "e4bb5d960d87126ff3b3a8af1a104b7db67560ba"
+      },
+      "arjunprabhulal/agent-skills": {
+        "branch": "main",
+        "commit": "42dd24080fce6d731d00e2a1134f398c3da4171b"
+      },
+      "citypaul/.dotfiles": {
+        "branch": "main",
+        "commit": "67d1b74409be1023016e2e6bc8731a33ce0ed4a9"
+      },
+      "cursor/plugins": {
+        "branch": "main",
+        "commit": "43fc4fd50d73f4f32cca95cf8563a4c7b24b80c9"
+      },
+      "github/spec-kit": {
+        "branch": "main",
+        "commit": "5ee5bb425d447f7a9cf126a2ffa59e5dc705871f"
+      },
+      "gsd-build/get-shit-done": {
+        "branch": "main",
+        "commit": "bdcaab2c752d9a33a1a1ca9acf3a3c81fb991815"
+      },
+      "klittle32/handoff-skill": {
+        "branch": "main",
+        "commit": "57089b6e1ce61498ec70852e46d41b2f8f12fa00"
+      },
+      "mattpocock/skills": {
+        "branch": "main",
+        "commit": "fe3b143d813e0d9f0b22531e4e4c5f239745d643"
+      },
+      "nextlevelbuilder/ui-ux-pro-max-skill": {
+        "branch": "main",
+        "commit": "8dcc92c1970fa40d204dcdcce42bda9862371501"
+      },
+      "nvk/llm-wiki": {
+        "branch": "master",
+        "commit": "d60674ff785e5c6d35322657d7839a7c0bdd3ca7"
+      },
+      "obra/superpowers": {
+        "branch": "main",
+        "commit": "22f0b463e7a5e579904dd6211a520321035526f7"
+      },
+      "openai/skills": {
+        "branch": "main",
+        "commit": "49f948faa9258a0c61caceaf225e179651397431"
+      },
+      "paceaitian/paceflow": {
+        "branch": "master",
+        "commit": "07e8a4f626a14b656dfb21e56a759f3129295ff3"
+      },
+      "pbakaus/impeccable": {
+        "branch": "main",
+        "commit": "d0a9235405a0e7878f6dc674679806d580fd5d8e"
+      },
+      "softaworks/agent-toolkit": {
+        "branch": "main",
+        "commit": "3027f20f3181758385a1bb8c022d4041dfb4de84"
+      },
+      "tasteskill/tasteskill": {
+        "error": "repository not found at locked remote"
+      },
+      "trailofbits/skills": {
+        "branch": "main",
+        "commit": "149d7b21f4067765b82e67029730b42d228ef4b4"
+      },
+      "vercel-labs/web-interface-guidelines": {
+        "branch": "main",
+        "commit": "434b7f91364665f2f733b310ec54809bf8f37937"
+      },
+      "vercel/ai": {
+        "branch": "main",
+        "commit": "2a231338a6ace6644adc821894884fd35b631a1d"
+      },
+      "warpdotdev/common-skills": {
+        "branch": "main",
+        "commit": "8792394ff1b655e0af451b8fabb68ef0cfcbd208"
+      },
+      "warpdotdev/oz-for-oss": {
+        "branch": "main",
+        "commit": "9fd1e5478e835539c5796b6eaa2356e6eab74e31"
+      }
+    },
+    "additional_remote_heads": {
+      "vercel-labs/agent-skills": "5a37a6329fbad3666c3207392a6a7c0110e92efb",
+      "GSA/plainlanguage.gov": "fd7694740f19c0ed20ed71c2dd1dc92699e920fa",
+      "google/eng-practices": "3bb3ec25b3b0199f4940b1aa75f0ac5c5753301c",
+      "robjsliwa/skills": "fabfbca7f6017fa51f00b24ccfebbf6a2f33cda1",
+      "Leonxlnx/taste-skill": "952435f63acece7d2fcb4b4d3c1786c1c43603e0"
+    },
+    "trees_inspected": [
+      "cursor/plugins",
+      "mattpocock/skills",
+      "addyosmani/agent-skills",
+      "Fission-AI/OpenSpec",
+      "klittle32/handoff-skill",
+      "obra/superpowers",
+      "warpdotdev/common-skills",
+      "anthropics/skills",
+      "pbakaus/impeccable",
+      "vercel-labs/agent-skills",
+      "GSA/plainlanguage.gov",
+      "google/eng-practices",
+      "robjsliwa/skills"
+    ],
+    "local_dispositions": {
+      "tech-design": {
+        "disposition": "adapt",
+        "source_ids": [
+          "cursor/plugins:pstack/skills/principle-model-the-domain/SKILL.md",
+          "cursor/plugins:pstack/skills/typescript-best-practices/references/patterns.md"
+        ]
+      },
+      "research": {
+        "disposition": "adapt",
+        "source_ids": [
+          "addyosmani/agent-skills:skills/source-driven-development/SKILL.md"
+        ]
+      },
+      "work-plan": {
+        "disposition": "adapt",
+        "source_ids": [
+          "robjsliwa/skills:skills/engineering/vertical-slice-phasing/SKILL.md"
+        ]
+      },
+      "frontend-prototype": {
+        "disposition": "adapt",
+        "source_ids": [
+          "GSA/plainlanguage.gov:_pages/guidelines/test/usability-testing.md"
+        ]
+      },
+      "implement": {
+        "disposition": "adapt",
+        "source_ids": [
+          "addyosmani/agent-skills:skills/deprecation-and-migration/SKILL.md"
+        ]
+      },
+      "diagnose": {
+        "disposition": "retain",
+        "source_ids": [
+          "obra/superpowers:skills/systematic-debugging/condition-based-waiting.md@22f0b46",
+          "mattpocock/skills:skills/engineering/diagnosing-bugs/SKILL.md@fe3b143"
+        ]
+      },
+      "tech-review": {
+        "disposition": "adapt",
+        "source_ids": [
+          "warpdotdev/common-skills:.agents/skills/check-impl-against-spec/SKILL.md"
+        ]
+      },
+      "repo-hardening": {
+        "disposition": "adapt",
+        "source_ids": [
+          "mattpocock/skills:skills/engineering/retro/SKILL.md"
+        ]
+      },
+      "tech-writing": {
+        "disposition": "adapt",
+        "source_ids": [
+          "GSA/plainlanguage.gov:_pages/guidelines/test/usability-testing.md",
+          "GSA/plainlanguage.gov:_pages/guidelines/test/paraphrase-testing.md"
+        ]
+      },
+      "handover": {
+        "disposition": "retain",
+        "source_ids": [
+          "klittle32/handoff-skill:workflows/Handoff.md",
+          "klittle32/handoff-skill:references/template.md"
+        ]
+      },
+      "doc-archive": {
+        "disposition": "adapt",
+        "source_ids": [
+          "Fission-AI/OpenSpec:skills/openspec-bulk-archive-change/SKILL.md@5ef1c35",
+          "Fission-AI/OpenSpec:skills/openspec-sync-specs/SKILL.md"
+        ]
+      },
+      "skill-dev": {
+        "disposition": "retain",
+        "source_ids": [
+          "anthropics/skills:skills/skill-creator/agents/grader.md@e4bb5d9",
+          "warpdotdev/common-skills:.agents/skills/skill-doctor/references/skill-improvements.md@8792394"
+        ]
+      }
+    },
+    "other_comparisons": {
+      "google/eng-practices:review/reviewer/navigate.md": "Retain the requested whole-change scope. Reading the central files first is compatible with the local code-review reference.",
+      "robjsliwa/skills:skills/kernel/spike/SKILL.md": "Retain the experiment method. A blocked real dependency leaves capability unknown. A worktree, separate branch and timebox are optional."
+    },
+    "source_ids_added": [
+      "cursor/plugins:pstack/skills/principle-model-the-domain/SKILL.md",
+      "cursor/plugins:pstack/skills/typescript-best-practices/references/patterns.md",
+      "robjsliwa/skills:skills/engineering/vertical-slice-phasing/SKILL.md",
+      "addyosmani/agent-skills:skills/source-driven-development/SKILL.md",
+      "addyosmani/agent-skills:skills/deprecation-and-migration/SKILL.md",
+      "GSA/plainlanguage.gov:_pages/guidelines/test/usability-testing.md",
+      "GSA/plainlanguage.gov:_pages/guidelines/test/paraphrase-testing.md",
+      "warpdotdev/common-skills:.agents/skills/check-impl-against-spec/SKILL.md",
+      "mattpocock/skills:skills/engineering/retro/SKILL.md",
+      "Fission-AI/OpenSpec:skills/openspec-bulk-archive-change/SKILL.md@5ef1c35",
+      "Fission-AI/OpenSpec:skills/openspec-sync-specs/SKILL.md",
+      "obra/superpowers:skills/systematic-debugging/condition-based-waiting.md@22f0b46",
+      "mattpocock/skills:skills/engineering/diagnosing-bugs/SKILL.md@fe3b143",
+      "anthropics/skills:skills/skill-creator/agents/grader.md@e4bb5d9",
+      "warpdotdev/common-skills:.agents/skills/skill-doctor/references/skill-improvements.md@8792394",
+      "google/eng-practices:review/reviewer/navigate.md",
+      "robjsliwa/skills:skills/kernel/spike/SKILL.md",
+      "cursor/plugins:pstack/LICENSE@43fc4fd",
+      "robjsliwa/skills:LICENSE",
+      "addyosmani/agent-skills:LICENSE@e997ac5",
+      "GSA/plainlanguage.gov:LICENSE.md",
+      "warpdotdev/common-skills:LICENSE@8792394",
+      "mattpocock/skills:LICENSE@fe3b143",
+      "Fission-AI/OpenSpec:LICENSE@5ef1c35"
+    ],
+    "existing_source_ids_rechecked": [
+      "klittle32/handoff-skill:workflows/Handoff.md",
+      "klittle32/handoff-skill:references/template.md"
+    ],
+    "same_blob_at_previous_repo_revision": {
+      "cursor/plugins:pstack/skills/typescript-best-practices/references/patterns.md": {
+        "previously_observed_repo_revision": "bf0c7cd80abdbf7fe47b634978a7d1b4071f71a7",
+        "git_blob": "f8dd99b63ecb469a090b8fa0a7e235d3239cb9ec"
+      },
+      "addyosmani/agent-skills:skills/source-driven-development/SKILL.md": {
+        "previously_observed_repo_revision": "39b723ceebf81474d0557c1fecd01eddab585563",
+        "git_blob": "fb94d0f36e2d4c53e6b507dd763d105b2e958623"
+      },
+      "addyosmani/agent-skills:skills/deprecation-and-migration/SKILL.md": {
+        "previously_observed_repo_revision": "39b723ceebf81474d0557c1fecd01eddab585563",
+        "git_blob": "8789d4e0eba0f65b35da842430b345d4c76877e9"
+      },
+      "warpdotdev/common-skills:.agents/skills/check-impl-against-spec/SKILL.md": {
+        "previously_observed_repo_revision": "2a03b403b4f8d42cb54b8953697737193b2e8306",
+        "git_blob": "25b1ff809a7c11622d2e5e1b48a525e408378a01"
+      },
+      "obra/superpowers:skills/systematic-debugging/condition-based-waiting.md@22f0b46": {
+        "previously_observed_repo_revision": "5bf4e78011075bcfc0dc295f0724994cd123ee71",
+        "git_blob": "70994f777c586f7d4c43033aac34c7cf0da6688b"
+      },
+      "anthropics/skills:skills/skill-creator/agents/grader.md@e4bb5d9": {
+        "previously_observed_repo_revision": "34040c9c568585f6929bedeaad110ad08f079624",
+        "git_blob": "558ab05c0a9a8bb062ef4c51823d4d76c3acf7c4"
+      },
+      "warpdotdev/common-skills:.agents/skills/skill-doctor/references/skill-improvements.md@8792394": {
+        "previously_observed_repo_revision": "2a03b403b4f8d42cb54b8953697737193b2e8306",
+        "git_blob": "bbf1dace5f5aa98c9b50fed71e436461f1661d4f"
+      }
+    },
+    "unresolved_origin": "The locked tasteskill/tasteskill remote returned repository not found. Leonxlnx/taste-skill served a HEAD but did not serve the locked commit. Historical records retain their original identity.",
+    "limits": "Lock entries give the reviewed text ranges and license paths. HEAD and tree checks establish discovery only. Other fetched files and host-specific workflows are outside the method evidence. Examples are local illustrations. Upstream workflows and model evaluations were not run."
+  },
+  "followup_2026_12_02": {
+    "scope": "Decision conditions in all 12 v0.3 Skills. Preserve existing runtime protections while distinguishing routine changes from cases needing specialist methods.",
+    "revised": ["diagnose", "doc-archive", "implement", "repo-hardening", "research", "skill-dev", "tech-design", "tech-review", "work-plan"],
+    "retained": ["frontend-prototype", "handover", "tech-writing"],
+    "new_source_ids": [
+      "cursor/plugins:pstack/skills/principle-subtract-before-you-add/SKILL.md",
+      "cursor/plugins:pstack/skills/principle-boundary-discipline/SKILL.md",
+      "cursor/plugins:pstack/skills/principle-migrate-callers-then-delete-legacy-apis/SKILL.md",
+      "cursor/plugins:pstack/LICENSE@398a438",
+      "mattpocock/skills:skills/engineering/triage/SKILL.md",
+      "cursor/plugins:pstack/skills/principle-minimize-reader-load/SKILL.md",
+      "cursor/plugins:pstack/skills/tdd/SKILL.md"
+    ]
   }
 }

@@ -1,35 +1,23 @@
 # Verification Before Completion
 
-Load this reference before reporting a change as fixed, complete, passing, or ready to merge when the claim depends on execution evidence.
+Use when claiming a build, regression fix, end-to-end flow, acceptance readiness, or delegated integration is verified.
 
-## Evidence rule
+## Match evidence to the claim
 
-A completion statement must be supported by a fresh check of the relevant final state. Identify the exact claim, choose the narrowest command or observable check that proves it, run it after the final relevant edit, inspect the complete result and exit status, and report the actual scope. A previous run, agent summary, code inspection, or a successful weaker check cannot prove a stronger claim.
+Run the narrowest fresh check after the final relevant edit, inspect full output and exit status, and state exact scope. Prior runs, summaries, static reads, or weaker checks never prove stronger claims.
 
 | Claim | Minimum evidence |
 |---|---|
-| Unit tests pass | Relevant test command completed with zero failures |
-| Build succeeds | Actual build command completed successfully |
-| Regression is fixed | A test reproduces the original failure before the fix and passes after it, where practical |
-| Behavior works end to end | The relevant runtime path was exercised in a representative environment |
-| Requirements are met | Each acceptance item was checked against the final artifact; tests alone are not a substitute |
-| Delegated work is integrated | Inspect the resulting diff and independently run the relevant checks |
+| Unit tests pass | Relevant test command ran post-edit with zero failures |
+| Build succeeds | Actual build command succeeded |
+| Regression is fixed | Targeted check fails before the fix (where baseline allows) and passes after |
+| Behavior works end to end | Real runtime path exercised in a representative environment |
+| Requirements are met | Each acceptance item checked against the final artifact (tests alone are insufficient) |
+| Delegated work is integrated | Resulting diff inspected and relevant checks run independently |
 
-## Choose verification by risk
+## Size verification by risk
 
-- Run focused tests while iterating; run the broader affected suite after integration.
-- Check failure and boundary behavior, not only the happy path.
-- For regression tests, establish that the assertion detects the original defect when a safe baseline is available. A test that passes on both baseline and patched code does not demonstrate the fix.
-- For concurrency, persistence, serialization, or external side effects, test the real boundary or explicitly state what the substitute cannot prove.
-- Use mutation testing or property-based testing when example-based tests leave a meaningful oracle or input-space gap; do not add these techniques to every small change.
-- If a check is unavailable, flaky, blocked, or intentionally skipped, record that state and its impact. Never convert missing evidence into a pass.
-
-## Final pass
-
-1. Re-read the requested outcome and acceptance criteria.
-2. Inspect the final diff for accidental scope, missing callers, and unintended changes.
-3. Run the selected checks against the final revision.
-4. Read outputs, exit codes, and failure counts; distinguish test failures from harness/environment failures.
-5. State exactly what was verified, on which scope, and what remains unverified.
-
-This is an evidence discipline, not a requirement to run every possible check or to delay useful incremental feedback. Do not claim a full-system guarantee from a focused test.
+- Keep checks focused while impact is local; broaden for shared contracts, integration paths, or failure paths whose behavior could shift.
+- **Regression checks for bugs:** start from an existing test, command, or user flow. Add a new test only when current checks miss the defect and a faithful test is practical; if a test would rely on brittle mocks or heavy fixtures, use the closest executable check and state its limits. Confirm the check fails on the baseline for the intended reason when a safe baseline is available (a check passing on both baseline and fix proves nothing); otherwise state pre-fix failure was not verified.
+- Exercise real boundaries for concurrency, persistence, serialization, or external I/O—or explicitly report the substitute gap. Use property/mutation tests where example tests leave real input-space risk.
+- Inspect the final diff for accidental scope and missed callers. Separate behavioral failures from harness/environment errors, list any unavailable, flaky, or skipped checks with their impact on the conclusion, and never convert missing evidence into a pass.

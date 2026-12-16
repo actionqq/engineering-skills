@@ -1,29 +1,21 @@
 # Architecture Audit
 
-Use to determine where architecture work is justified or to assess a named structure. An audit discovers and ranks problems; it does not automatically design exact replacement interfaces or implement a refactor.
+Use to judge whether architecture investment is warranted or audit a named subsystem. An audit ranks problems and opportunities; it does not auto-implement refactors.
 
-## Establish intent and evidence
+## Gather grounded structural evidence
 
-Fix the requested subsystem or pain point. Read applicable decisions, public entrypoints, callers, tests, dependency/build metadata, and relevant change history. Inspect enough history to distinguish recurring change pressure from a one-off mechanical migration. Exclude generated or vendored churn when it would distort the signal.
+- Fix the target subsystem or pain point; read active decisions, entrypoints, callers, tests, build/dependency metadata, and relevant git history (distinguishing recurring co-change pressure from one-off mechanical migrations, excluding generated/vendored noise).
+- Trace representative flows end to end to map who owns policy, state, sequencing, config, provider shapes, error recovery, lifecycle, and tests. Identify intentionally thin routes, adapters, and composition roots.
 
-Trace representative behavior from entry to outcome. Record who owns policy, state, sequencing, configuration, provider shapes, error recovery, lifecycle, and verification. Identify intentionally thin routes, adapters, and composition. Ask what callers must reconstruct and which files or owners change together.
+## Build bounded, evidence-backed candidates
 
-## Generate bounded candidates
+- Candidate levers: concentrating repeated policy, collapsing pass-through chains, splitting incoherent responsibilities, relocating volatility seams, fixing dependency direction, restoring locality, or exposing hidden errors/effects.
+- Every candidate must state: current friction with evidence, why it matters *now*, affected modules, proposed responsibility shift, strongest counterevidence, migration risk, and verification path. Never infer failure from file size, folder depth, or mere code similarity alone.
+- **Inlining test for thin layers:** if inlining a layer forces callers to duplicate recovery, translation, or policy, the layer earns its keep.
+- For layout audits, inspect actual source roots, package declarations, exports, imports, discovery, and enforcement—compiling inside a well-named folder does not prove architectural compliance.
 
-Possible improvements include concentrating repeated policy, removing a forwarding chain, splitting incoherent responsibilities, moving a volatility seam, repairing dependency direction, restoring locality, or making an interface's effects and errors explicit.
+## Rank honestly and account for full-path cost
 
-A candidate needs evidence of current friction, why it matters now, affected files or modules, the proposed responsibility change, counterevidence, migration risk, and a verification path. Do not infer architectural failure from file size, directory depth, one adapter, or the mere existence of similar code.
-
-To evaluate a thin layer, imagine inlining it while preserving its behavior. Would callers now need duplicated recovery, translation, or policy? If so, the boundary may be earning its place. Similar code in independently evolving contexts may be better left separate.
-
-For physical-layout findings, inspect actual source roots, package declarations, exports, imports, discovery, and enforcement. A directory named for an architectural role can contain code that violates that role even when it compiles.
-
-## Rank before elaborating
-
-Compare current change pressure, caller burden, locality, ownership and runtime honesty, verification quality, migration cost, reversibility, and the strongest objection. Keep recommendation strength separate from confidence in the evidence. Avoid weighted numbers that suggest precision the data does not support.
-
-If no candidate has enough current value, recommend no architecture investment now and identify the signal that would justify revisiting. A credible audit can conclude that an existing structure is appropriate.
-
-Before/after diagrams should reflect observed and proposed responsibility, not conceal uncertainty behind polished graphics. Use visuals when they clarify the result; a standalone HTML report is not mandatory for every audit.
-
-For an authorized selected improvement, proceed to the relevant design or implementation. Otherwise deliver ranked, bounded findings. If claiming reduced complexity, account for the same entire path—including configuration, adapters, state, compatibility, and operations—rather than counting only removed files.
+- Compare change pressure, caller burden, locality, runtime honesty, test quality, migration cost, reversibility, and strongest objection. Keep recommendation strength separate from evidence confidence; avoid bogus weighted scores.
+- "No architecture investment needed now" (plus the signal that would trigger revisiting) is a valid outcome.
+- Account for the **entire affected path** (config, adapters, state, compatibility bridges, ops) when claiming complexity reduction. Use diagrams only when they clarify observed vs proposed ownership without hiding uncertainty.

@@ -1,5 +1,4 @@
-"""Regression checks for optional evaluation coverage and resource integrity."""
-import json
+"""Regression checks for Skill structure, resource integrity, and provenance checks."""
 from pathlib import Path
 import shutil
 import tempfile
@@ -8,65 +7,42 @@ import unittest
 from validate import ROOT, validate
 
 
-class ValidationCoverageTests(unittest.TestCase):
+class ValidationTests(unittest.TestCase):
     def setUp(self):
         self.temp = tempfile.TemporaryDirectory()
         self.addCleanup(self.temp.cleanup)
         self.root = Path(self.temp.name)
-        for name in ('skills', 'provenance', 'evals'):
+        for name in ('skills', 'provenance'):
             shutil.copytree(ROOT / name, self.root / name)
         shutil.copy2(ROOT / 'manifest.json', self.root / 'manifest.json')
 
-    def update_case_map(self, name, capabilities):
-        path = self.root / 'evals/cases.json'
-        data = json.loads(path.read_text())
-        data['capabilities'][name] = capabilities
-        path.write_text(json.dumps(data))
-
-    def test_new_skill_does_not_require_preparing_model_evaluations(self):
-        result = validate(self.root, full=True)
-        self.assertTrue(result['passed'], result['errors'])
-        self.assertIn('document-archival', result['capabilities_without_prepared_cases'])
-
-    def test_default_validation_does_not_require_evaluation_or_provenance(self):
-        shutil.rmtree(self.root / 'evals')
+    def test_default_validation_does_not_require_provenance(self):
         shutil.rmtree(self.root / 'provenance')
         result = validate(self.root)
         self.assertTrue(result['passed'], result['errors'])
-        self.assertNotIn('prepared_cases', result)
         self.assertNotIn('pinned_files', result)
 
-    def test_claimed_coverage_still_requires_actual_cases(self):
-        self.update_case_map('doc-archive', ['document-archival'])
+    def test_full_validation_checks_provenance_records(self):
         result = validate(self.root, full=True)
-        self.assertFalse(result['passed'])
-        self.assertIn('Declared case coverage differs from prepared cases', result['errors'])
+        self.assertTrue(result['passed'], result['errors'])
+        self.assertGreater(result['method_groups'], 0)
+        self.assertGreater(result['pinned_files'], 0)
 
-    def test_unknown_capability_is_not_accepted_as_optional_coverage(self):
-        self.update_case_map('research', ['nonexistent-capability'])
+    def test_full_validation_rejects_unmapped_reference(self):
+        extra_ref = self.root / 'skills/skill-dev/references/unmapped.md'
+        extra_ref.write_text('# Unmapped\n')
+        self.append_skill_links('[Unmapped](references/unmapped.md)')
         result = validate(self.root)
         self.assertTrue(result['passed'], result['errors'])
         result = validate(self.root, full=True)
         self.assertFalse(result['passed'])
-        self.assertIn('Case capability map has unknown entry or capability: research', result['errors'])
+        self.assertIn('Some references have no method provenance', result['errors'])
 
-    def test_full_validation_reads_dated_case_fragments(self):
-        base = json.loads((self.root / 'evals/cases.json').read_text())
-        fragment = {
-            'schema_version': 2,
-            'capabilities': {},
-            'cases': [base['cases'][0]],
-        }
-        (self.root / 'evals/cases.2099-01-01.json').write_text(json.dumps(fragment))
-        result = validate(self.root, full=True)
-        self.assertFalse(result['passed'])
-        self.assertIn('Duplicate case IDs', result['errors'])
-
-    def test_missing_archive_resource_still_fails(self):
-        (self.root / 'skills/doc-archive/references/operations.md').unlink()
+    def test_missing_reference_resource_still_fails(self):
+        (self.root / 'skills/diagnose/references/reproduction.md').unlink()
         result = validate(self.root)
         self.assertFalse(result['passed'])
-        self.assertTrue(any('operations.md' in error for error in result['errors']))
+        self.assertTrue(any('reproduction.md' in error for error in result['errors']))
 
     def append_skill_links(self, text):
         path = self.root / 'skills/skill-dev/SKILL.md'

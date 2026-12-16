@@ -1,7 +1,6 @@
 #!/usr/bin/env python3
-"""Validate Skill structure; optionally check evaluation and provenance records."""
+"""Validate Skill structure; optionally check provenance records."""
 import argparse
-import ast
 import html
 import json
 import re
@@ -10,11 +9,6 @@ from pathlib import Path
 from urllib.parse import unquote, urlsplit
 
 import yaml
-
-if __package__:
-    from .case_bank import load_case_bank
-else:
-    from case_bank import load_case_bank
 
 ROOT = Path(__file__).resolve().parents[1]
 LINK = re.compile(r'\[[^\]]*\]\(([^)]+)\)')
@@ -149,54 +143,6 @@ def validate(root, *, full=False):
               'limits':'Skill metadata and local resource closure only; no model behavior or quality comparison.'}
     if not full:
         return result
-    case_capability_map, cases = load_case_bank(root)
-    # The historical case bank is optional coverage, not an authoring prerequisite.
-    # Check every coverage claim it makes without manufacturing cases for new Skills.
-    for name, capabilities in case_capability_map.items():
-        check(name in expected and set(capabilities) <= set(capability_map.get(name, [])),
-              'Case capability map has unknown entry or capability: '+name)
-    ids = [case['id'] for case in cases]
-    check(len(ids) == len(set(ids)), 'Duplicate case IDs')
-    covered = set()
-    for case in cases:
-        check(case['skill'] in expected, f"Unknown skill: {case['id']}")
-        check(bool(case['expect']) and bool(case['reject']), f"Missing discriminators: {case['id']}")
-        check(bool(case.get('near_miss')), f"Missing near-miss: {case['id']}")
-        for cap in case['capabilities']:
-            check(cap in capability_map.get(case['skill'], []), f"Bad capability: {case['id']}/{cap}")
-            check(cap in case_capability_map.get(case['skill'], []),
-                  f"Undeclared case coverage: {case['id']}/{cap}")
-            covered.add(cap)
-        for name, content in case['files'].items():
-            if name.endswith('.py'):
-                try:
-                    ast.parse(content, filename=name)
-                except SyntaxError as error:
-                    errors.append(f"Fixture syntax: {case['id']}/{name}: {error}")
-    check(covered == {x for v in case_capability_map.values() for x in v},
-          'Declared case coverage differs from prepared cases')
-    queries = list(json.loads((root / 'evals/discovery.json').read_text())['queries'])
-    for fragment_path in sorted((root / 'evals').glob('discovery.*.json')):
-        queries.extend(json.loads(fragment_path.read_text()).get('queries', []))
-    check(len({q['id'] for q in queries}) == len(queries), 'Duplicate discovery query IDs')
-    for query in queries:
-        check(query['context_case'] in ids, 'Unknown discovery context '+query['id'])
-        check(query['expected_primary'] is None or query['expected_primary'] in expected,
-              'Unknown discovery entry '+query['id'])
-        if 'avoid_forcing' in query:
-            check(query['avoid_forcing'] in expected, 'Unknown discovery neighbor '+query['id'])
-    host_doc = json.loads((root / 'evals/host-names.json').read_text())
-    host_cases = host_doc['cases']
-    check(len({c['id'] for c in host_cases}) == len(host_cases), 'Duplicate host-name case IDs')
-    required_dimensions = {'native-command', 'native-alias', 'bundled-skill', 'separate-namespaces',
-                           'duplicate-sources', 'retired-names', 'similar-names', 'side-effecting-native-command'}
-    check(required_dimensions <= {c['dimension'] for c in host_cases}, 'Missing host-name dimensions')
-    check({'host_version', 'exact_invocation', 'resolved_source', 'content_sha256',
-           'dispatch_or_load_evidence'} <= set(host_doc['required_evidence']),
-          'Host-name protocol lacks source-resolution evidence')
-    for case in host_cases:
-        check(set(case['skills']) <= expected, 'Unknown host-name entry '+case['id'])
-        check(bool(case['expect']) and bool(case['reject']), 'Missing host-name discriminators '+case['id'])
     sources = list(json.loads((root / 'provenance/sources.lock.json').read_text())['sources'])
     for fragment_path in sorted((root / 'provenance').glob('sources.lock.*.json')):
         sources.extend(json.loads(fragment_path.read_text()).get('sources', []))
@@ -220,16 +166,11 @@ def validate(root, *, full=False):
         for destination in method['destinations']:
             check((root / destination).is_file(), 'Missing method destination '+destination)
             mapped_resources.add(destination)
-        for case_id in method['eval_cases']:
-            check(case_id in ids, 'Unknown method case '+case_id)
     all_refs = {str(p.relative_to(root)) for p in (root / 'skills').glob('*/references/*.md')}
     check(all_refs <= mapped_resources, 'Some references have no method provenance')
     result.update(passed=not errors,
-                  capabilities_with_prepared_cases=len(covered),
-                  capabilities_without_prepared_cases=sorted(all_capabilities - covered),
-                  prepared_cases=len(cases),method_groups=len(methods),pinned_files=len(sources),
-                  prepared_trigger_requests=len(queries),prepared_host_name_scenarios=len(host_cases),
-                  limits='Syntax, local resource closure, declared coverage and source bookkeeping only; no model behavior or quality comparison.')
+                  method_groups=len(methods), pinned_files=len(sources),
+                  limits='Skill metadata, local resource closure, and provenance bookkeeping only; no model behavior or quality comparison.')
     return result
 
 
@@ -238,7 +179,7 @@ def main():
     parser.add_argument('--root', type=Path, default=ROOT)
     parser.add_argument('--output', type=Path)
     parser.add_argument('--full', action='store_true',
-                        help='Also check evaluation fixtures and provenance records')
+                        help='Also check provenance records')
     args = parser.parse_args()
     result = validate(args.root.resolve(), full=args.full)
     text = json.dumps(result, ensure_ascii=False, indent=2) + '\n'

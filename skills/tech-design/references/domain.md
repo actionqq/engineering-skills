@@ -1,44 +1,37 @@
 # Domain Language and Durable Decisions
 
-Use this when concepts, identity, relationships, invariants, or durable technical decisions are being established. Reading existing vocabulary alone does not require rewriting the model.
+Use when establishing domain concepts, identity, state representations, invariants, or durable ADR lifecycles.
 
 ## Model meaning before representation
 
-Find the project's terminology and decision conventions. Compare domain descriptions, current code, and intended behavior. Code is evidence of implementation, not automatic authority over business meaning.
+- Compare domain descriptions, current code, and intended behavior (code shows implementation, not automatic business authority).
+- For disputed concepts, define identity, lifetime, owner, legal transitions, relationships, and invariants—distinguish definition vs instance, logical resource vs running allocation, ownership vs access, and entity vs snapshot.
+- Use concrete counterexamples: similar columns do not prove shared identity. Draw bounded contexts by differences in language, authority, invariants, or ownership—not folder convenience—and make cross-context translations explicit.
+- **Make legal states explicit.** When scattered booleans or optional fields permit impossible states, model the permitted variants directly (e.g., `queued`, `ready(file)`, `failed(reason)`—or include partial usable rows if business permits them). Keep orthogonal properties (like visibility) separate when they vary across every phase. Map valid transitions and legacy stored records before switching representations.
 
-For a disputed concept, establish its identity, lifetime, owner, allowed changes, relationships, and invariants. Distinguish a definition from an instance, a logical resource from a running allocation, ownership from access, and an entity from a snapshot when the scenario depends on it.
+## Record canonical language
 
-Use concrete counterexamples. Similar fields or tables do not prove two concepts share identity or lifecycle. A bounded context is justified by differences in language, model authority, invariants, lifecycle, or ownership—not by a convenient folder or team label. Make translations or agreements across contexts explicit.
+- Preserve established project terms; define canonical terms and excluded meanings where ambiguity hurts.
+- Put definitions in the project's real owner (design doc, glossary, or `CONTEXT.md` if that is its project role). Mark unresolved names provisional; propagate authorized renames across code, tests, and docs (with compatibility treatment for published contracts).
 
-## Record useful language
+## Keep ADRs focused on durable rationale
 
-Choose canonical terms where ambiguity has consequences and explain important excluded meanings. Preserve established project language unless there is a concrete reason to change it. Use the existing glossary or design location; `CONTEXT.md` may have broader duties and is not universally a dictionary.
-
-Once a term is settled within the task's authority, record its definition, context, and meaningful aliases in the owning artifact. Keep unresolved names visibly provisional. An authorized rename should propagate through the relevant code, tests, and maintained documentation; published APIs, events, and stored schemas need deliberate compatibility treatment.
-
-## Record decisions whose reasoning must survive
-
-Create or update a durable decision record when a future maintainer could reasonably reopen a costly, surprising, or consequential choice without its constraints and alternatives. Routine implementation detail does not need an ADR.
-
-Preserve context, the decision, decisive reasons, meaningful alternatives where useful, consequences, scope, and decision status. Link implementation plans and verification evidence where they are maintained instead of copying their changing state into the ADR.
-
-When the governing choice changes, use the project's amendment or supersession convention and retain the old rationale. For an authorized replacement with no local supersession procedure, create a new ADR, mark the earlier one `superseded`, link the records in both directions, and update any existing decision index. Do not mark a proposal accepted because code exists, and do not mark an accepted decision rejected because implementation or verification failed.
+- Write or update an ADR only when a future maintainer could reasonably reopen a costly, surprising, or consequential choice without its constraints and alternatives. Skip ADRs for routine implementation details.
+- Record context, decision, decisive reasons, key alternatives, consequences, scope, and status; link plans and verification rather than copying changing state.
+- On authorized replacement, follow local supersession rules (or create a new ADR, mark the old one `superseded`, cross-link both ways, and update any decision index). Retain old rationale.
 
 ## Default document lifecycle
 
-Use the repository's decision vocabulary when it is clear. Without one, these decision states are sufficient:
+Use the repo's decision vocabulary when clear; otherwise use:
 
 | State | Meaning |
 |---|---|
-| `draft` | The decision is still being developed. |
-| `proposed` | The choice is ready for an authorized decision. |
-| `accepted` | The governing choice has been authorized. |
-| `rejected` | The proposal was considered and declined or withdrawn with a recorded reason. |
-| `deprecated` | An accepted choice no longer governs new work and has no direct replacement. |
-| `superseded` | A linked decision replaces the accepted choice. |
+| `draft` | Decision is still being developed |
+| `proposed` | Ready for an authorized decision |
+| `accepted` | Governing choice is authorized |
+| `rejected` | Considered and declined/withdrawn with reason |
+| `deprecated` | No longer governs new work; no direct replacement |
+| `superseded` | Replaced by a linked decision |
 
-Transitions follow actual decisions, not a mandatory sequence. Record the status-change date and the authority or supporting reference when the project needs that trace. A substantive revision of an accepted design preserves the accepted baseline until the revised choice is actually authorized.
-
-Delivery progress and verification evidence have different owners and lifecycles. Link the active plan and evidence when they exist; do not use `accepted`, `implemented`, `passed`, or one legacy `done` field as synonyms. If old metadata is ambiguous, preserve it as historical data and identify the unresolved meaning rather than inventing approval or verification.
-
-Route information to its maintained owner: behavior and acceptance to the specification/design, durable trade-offs to the ADR, language to the declared glossary/context, and temporary progress to the active plan. Link shared evidence instead of copying changing facts into every document. Respect explicit read-only and file boundaries.
+- Transitions reflect actual decisions, not forced stages. Never mark a proposal `accepted` just because code exists, or `rejected` just because implementation/tests failed. A substantive revision of an accepted design preserves the accepted baseline until the revised choice is authorized.
+- Keep **decision state**, **delivery progress**, and **verification evidence** separate; preserve ambiguous legacy metadata as historical data instead of fabricating approval. Route facts to their single maintained owner (spec/design, ADR, glossary/context, active plan) and link instead of copying.

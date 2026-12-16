@@ -1,38 +1,28 @@
 # Frontend Implementation
 
-Use this reference only when production work has a user-facing frontend surface, including product and brand pages. A prior prototype is optional.
+Use only when production work includes a user-facing frontend surface (product UI or brand pages). A prior prototype is optional.
 
-## Treat design as input
+## Build from accepted inputs
 
-Read accepted requirements, design decisions, existing product UI, relevant prototype evidence, routes, components, tokens, state/data ownership, and API contracts. Read only what the affected surface needs. Do not reopen settled visual choices merely because implementation has started.
-
-When no design or prototype settles a consequential interaction, make the smallest locally consistent decision or surface the unresolved product choice when it materially changes behavior.
-
-For a new surface without an established visual system, choose a coherent layout, type scale, spacing rhythm, and semantic palette that serve the user's task. Build that direction directly within the authorized implementation; do not require a separate prototype phase. Explore competing directions only when the request or a consequential unresolved choice warrants it.
+- Read only the affected surface's requirements, designs, prototype evidence, routes, components, tokens, state/data ownership, and API contracts. Keep settled visual decisions intact.
+- For a new surface without a design system, pick a coherent layout, type scale, spacing rhythm, and semantic palette directly—do not require a separate prototype phase unless a consequential choice is unresolved.
+- Preserve visual and interaction intent using maintainable component boundaries rather than copying prototype markup literally.
 
 ## Preserve experience quality
 
-Apply the principles relevant to the affected surface:
+- **Surface fit:** product UI prioritizes clarity, useful density, consistency, and predictable controls; expressive brand treatments stay on brand surfaces.
+- **Hierarchy & system:** express hierarchy through layout, grouping, typography, contrast, spacing, and alignment; reuse sound design-system primitives and semantic tokens.
+- **Real states:** implement loading, empty, error, validation, disabled, progress, and long-content states reachable in the affected flow.
+- **Accessibility & responsiveness:** use labeled semantic controls, keyboard operation, visible focus, modal focus containment/dismissal/return, non-color status cues, `prefers-reduced-motion` respect, and layout/touch adaptation across supported viewports.
 
-- product UI favors clarity, useful density, consistency, and predictable controls;
-- hierarchy is expressed deliberately through layout, grouping, typography, contrast, spacing, and alignment;
-- reuse the existing design system and semantic tokens when sound;
-- make visual choices serve the explicit brief and surface; expressive brand work may call for treatments that would distract in dense product UI;
-- implement loading, empty, error, validation, disabled, progress, and long-content states that the affected flow can actually encounter;
-- use labeled semantic controls, keyboard operation, visible focus, and sensible modal focus containment, dismissal, and return;
-- keep status understandable without color alone, text and controls legible, and motion respectful of reduced-motion preferences;
-- adapt layout and touch interactions to supported viewports and devices.
+## Enforce production boundaries
 
-## Add production constraints
+- Replace prototype mocks with the project's real request, cache, state, routing, schema, and generated-client owners.
+- Keep privileged clients and secrets strictly out of browser imports and bundles.
+- **Overlapping actions:** match the flow's semantics—deliver independent clicks even while an earlier request is pending; guard view updates against stale out-of-order responses; deduplicate only identical-intent submissions when the contract demands one effect; support cancellation when offered and roll back optimistic updates on server rejection.
 
-Prototype shortcuts must not leak into production architecture. Replace mock behavior with the real data boundary. Follow project ownership for requests, cache, state, routing, schemas, generated clients, feature modules, and design-system primitives.
+## Verify rendered behavior
 
-Keep privileged clients and secrets out of browser imports and bundles. Handle stale responses, repeated submissions, cancellation, and optimistic rollback where the flow exposes them; a loading indicator alone does not resolve request ordering or failure semantics.
-
-Prefer maintainable component boundaries over copying a prototype's markup literally. Preserve visual and interaction intent while adapting structure to the project.
-
-Test the critical user behavior at the appropriate level. Inspect the rendered result with an available browser or UI runner, including scoped responsive layouts, failure states, and interactions likely to regress. When that is unavailable, separate static/build evidence from unverified rendering and interaction. Consider bundle, rendering, and network cost when the change makes them material.
-
-A local copy or token adjustment needs focused checks of the affected states and layouts, not a new application-wide design or test program. Broaden verification when the change reaches shared components or evidence reveals a wider regression.
-
-The implementation is complete when the product behavior, design intent, project architecture, and verification agree—not when the prototype has simply been reproduced pixel for pixel.
+- Test critical user flows at the right level and inspect the rendered UI in a browser or UI runner (scoped responsive widths, failure states, likely regressions).
+- For narrow copy/token tweaks, verify affected states rather than running a full-app audit; broaden checks when touching shared components or surfacing wider regressions.
+- Check bundle, rendering, and network cost when material. If browser/UI verification is unavailable, separate static/build evidence from unverified rendering and interaction.

@@ -1,34 +1,28 @@
 ---
 name: work-plan
-description: Organize software work into unresolved decisions or verifiable implementation tasks with dependencies and completion evidence. Use for delivery planning, task decomposition, broad migrations, and recovering an existing execution plan. Do not redesign settled requirements or force a planning artifact on a clear small edit.
+description: Use when organizing software work into unresolved decisions or verifiable delivery units, decomposing features, sequencing wide migrations, or recovering and updating an existing execution plan.
 ---
 
 # Engineering Planning
 
-Make the next useful work and its prerequisites explicit. Communicate in the user's language. Begin from the current request, existing decisions, actual artifacts, and observed progress rather than assuming every task is unstarted.
+Make the next executable work, its prerequisites, and its verification explicit. Start from the current request, governing decisions, actual files, and observed progress rather than assuming work is unstarted.
 
-## Plan uncertainty before tasks
+## Load when decomposition or coordination is non-trivial
 
-When implementation is not ready, identify each material unresolved decision, what it blocks, known constraints, and the evidence or user choice that would resolve it. Investigate facts and testable uncertainties instead of manufacturing downstream task details. Already-defined work that does not depend on the uncertainty can proceed when execution is authorized.
+Read [Delivery and migration planning](references/delivery.md) for multi-unit slicing, independently executable task briefs, parallel write isolation, wide migrations, or replanning.
 
-## Choose the lightest useful execution shape
+## Core rules
 
-A clear small edit needs no new planning artifact. A short checklist is enough for related steps handled together and can record their dependencies. Use a task specification when a unit needs independent assignment, resumption, or substantial context isolation.
+- **Surface blockers before fabricating tasks.** When key choices are unresolved, list each open decision, what it blocks, known constraints, and how to resolve it. Investigate discoverable facts directly; already-unblocked work can proceed when authorized.
+- **Use the lightest useful artifact.** Small bounded edits need no plan file; related steps handled together need only a short checklist; reserve standalone task briefs for units requiring independent handoff, resumption, or context isolation.
+- **Plan outcomes and checks, not code drafts.** Link governing designs and contracts instead of copying them or prewriting full classes/tests. Put required doc updates inside the affected unit's acceptance criteria—never create a separate "docs phase".
+- **Separate write targets before parallelizing.** Instructions are not concurrency control: only mark units parallel when dependencies, mutable files/state, and harness support allow disjoint write targets or isolated checkouts, and name who runs integration checks. A plan is not authorization to launch agents or publish external tickets.
+- **Track delivery and verification separately.** Use clear states where needed: delivery (`not-started`, `in-progress`, `blocked`, `implemented`) and verification per criterion (`not-run`, `passed`, `failed`, `blocked`, `stale` + evidence/blocker). Assignment ≠ implementation ≠ verification. When code or design shifts, update dependencies and mark only affected verification `stale`.
+- **Match execution scope.** Stop at the plan for planning-only requests; continue into implementation when planning was only a step in an authorized build. Pause only for destructive actions, external publishing, security/secret boundaries, or unresolved irreversible decisions (product or architectural); decide reversible planning details and log rulings.
 
-Read [Delivery and migration planning](references/delivery.md) when decomposition, migration sequencing, or an independently executable unit is needed. That reference owns the detailed unit, dependency, parallelism, migration, and replanning method.
+## Output
 
-Keep the plan about outcomes, prerequisites, and verification. Reference governing designs instead of copying them or prewriting implementation and tests. Include required updates to existing design, terminology, and operating documentation in the affected unit's completion criteria; do not create a generic documentation phase.
-
-Parallel work is appropriate only where dependencies, ownership, mutable state, and the actual harness permit it. A plan is not authorization to launch agents or publish external tickets.
-
-Write tasks as directions a future executor can follow without reconstructing the conversation. Put prerequisites and conditions before actions, name the owning artifact, use the design's established terms, and specify the evidence that distinguishes completion from attempted work. Keep background and rationale linked to their source rather than padding each task with repeated explanation.
-
-## Keep plan state truthful
-
-Use the project's existing task system or a proportionate local checklist. For plans that need explicit state, delivery may use `not-started`, `in-progress`, `blocked`, and `implemented`; partial work remains `in-progress` with completed and remaining scope identified.
-
-When a plan needs ongoing verification tracking, record verification separately per criterion as `not-run`, `passed`, `failed`, `blocked`, or `stale`, with the relevant evidence or blocker. Equivalent local labels are fine when they preserve the distinction. Assignment is not implementation, and implementation is not successful verification.
-
-If requirements, governing design, code, or prerequisites change, update affected dependencies and mark verification stale only where its scope no longer applies. Preserve still-valid decisions and historical results.
-
-Deliver the plan, important assumptions, and the next executable unit. Stop at the plan for a planning-only request; continue authorized implementation when planning was only a necessary part of the task.
+- **Status:** `DONE`, `DONE_WITH_CONCERNS`, `BLOCKED`, or `NEEDS_CONTEXT`
+- **Plan / checklist:** open decisions (if any), ordered/parallel units with prerequisites, write boundaries, and verifiable acceptance
+- **Next action:** next executable unit (starting point + integration checks for a cold-start executor), or the blocking decision/investigation if none is ready
+- **Assumptions / rulings:** unresolved constraints and reversible choices made

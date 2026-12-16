@@ -437,3 +437,9 @@ LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 ```
+
+## Observing a prototype task — 2026-12-01
+
+The walkthrough adapts scenario-based observation and accounts for learning across alternatives. The unfinished application and assisted attempt are local examples. [GSA usability testing guidance](https://github.com/GSA/plainlanguage.gov/blob/fd7694740f19c0ed20ed71c2dd1dc92699e920fa/_pages/guidelines/test/usability-testing.md)
+
+GSA identifies this work as public domain in the United States and dedicates it worldwide under CC0 1.0. [Source license](https://github.com/GSA/plainlanguage.gov/blob/fd7694740f19c0ed20ed71c2dd1dc92699e920fa/LICENSE.md)
