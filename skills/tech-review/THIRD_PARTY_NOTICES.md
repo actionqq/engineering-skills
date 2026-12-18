@@ -829,3 +829,11 @@ LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 ```
+
+## Review test-execution discipline adaptations — 2026-12-18
+
+Reusing fresh snapshot test evidence instead of re-running verified suites, treating noisy test output as findings, refusing to re-run suites to regenerate unread/truncated evidence, and recommending heavy validation instead of executing it during review adapt methods from (MIT terms reproduced under `obra/superpowers` above apply):
+
+- [obra/superpowers:skills/subagent-driven-development/task-reviewer-prompt.md](https://raw.githubusercontent.com/obra/superpowers/522986dabe61efd8bee711a6ffe30df679cf6195/skills/subagent-driven-development/task-reviewer-prompt.md) (pinned revision `522986dabe61efd8bee711a6ffe30df679cf6195`)
+- [obra/superpowers:skills/subagent-driven-development/re-review-prompt.md](https://raw.githubusercontent.com/obra/superpowers/522986dabe61efd8bee711a6ffe30df679cf6195/skills/subagent-driven-development/re-review-prompt.md) (pinned revision `522986dabe61efd8bee711a6ffe30df679cf6195`)
+- [obra/superpowers:skills/subagent-driven-development/SKILL.md](https://raw.githubusercontent.com/obra/superpowers/522986dabe61efd8bee711a6ffe30df679cf6195/skills/subagent-driven-development/SKILL.md) (pinned revision `522986dabe61efd8bee711a6ffe30df679cf6195`)

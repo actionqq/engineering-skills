@@ -1909,6 +1909,50 @@
       "sha256": "bc957ca6bee02792566a1a028d105e02e247c6e77cf057061674273da77b200e",
       "bytes": 1067,
       "observed_date": "2026-12-07"
+    },
+    {
+      "id": "obra/superpowers:skills/subagent-driven-development/task-reviewer-prompt.md@522986d",
+      "repo": "obra/superpowers",
+      "commit": "522986dabe61efd8bee711a6ffe30df679cf6195",
+      "path": "skills/subagent-driven-development/task-reviewer-prompt.md",
+      "url": "https://raw.githubusercontent.com/obra/superpowers/522986dabe61efd8bee711a6ffe30df679cf6195/skills/subagent-driven-development/task-reviewer-prompt.md",
+      "review_scope": "full-text",
+      "sha256": "61a04c2fb29907887d8babee1594f5e35ae26d461e7e584f5b7c283215165e08",
+      "bytes": 9175,
+      "observed_date": "2026-12-18"
+    },
+    {
+      "id": "obra/superpowers:skills/subagent-driven-development/re-review-prompt.md@522986d",
+      "repo": "obra/superpowers",
+      "commit": "522986dabe61efd8bee711a6ffe30df679cf6195",
+      "path": "skills/subagent-driven-development/re-review-prompt.md",
+      "url": "https://raw.githubusercontent.com/obra/superpowers/522986dabe61efd8bee711a6ffe30df679cf6195/skills/subagent-driven-development/re-review-prompt.md",
+      "review_scope": "full-text",
+      "sha256": "ad54d0a10f1c2c8e656456e0a46e654af5dfe5ee6bcef63428cfd69b8dcd9311",
+      "bytes": 4833,
+      "observed_date": "2026-12-18"
+    },
+    {
+      "id": "obra/superpowers:skills/subagent-driven-development/SKILL.md@522986d",
+      "repo": "obra/superpowers",
+      "commit": "522986dabe61efd8bee711a6ffe30df679cf6195",
+      "path": "skills/subagent-driven-development/SKILL.md",
+      "url": "https://raw.githubusercontent.com/obra/superpowers/522986dabe61efd8bee711a6ffe30df679cf6195/skills/subagent-driven-development/SKILL.md",
+      "review_scope": "full-text",
+      "sha256": "f1fb1d55d7d3b98b35c6991851fbdcb8183ea9c72fa95e87513e3e643eb6d25c",
+      "bytes": 19980,
+      "observed_date": "2026-12-18"
+    },
+    {
+      "id": "obra/superpowers:LICENSE@522986d",
+      "repo": "obra/superpowers",
+      "commit": "522986dabe61efd8bee711a6ffe30df679cf6195",
+      "path": "LICENSE",
+      "url": "https://raw.githubusercontent.com/obra/superpowers/522986dabe61efd8bee711a6ffe30df679cf6195/LICENSE",
+      "review_scope": "license-retained",
+      "sha256": "a37e0e9697144819e1d965176ac4ae5bc3fa02d11e7812036bbcadf6dafe2400",
+      "bytes": 1070,
+      "observed_date": "2026-12-18"
     }
   ]
 }

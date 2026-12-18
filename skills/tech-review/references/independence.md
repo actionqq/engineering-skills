@@ -4,7 +4,7 @@ Use when independence is required or distinct review axes justify isolated conte
 
 ## Build a neutral review packet
 
-- Pass only: objective, exact snapshot/revision, governing requirements/standards, raw artifacts, environment limits, and expected output format.
+- Pass only: objective, exact snapshot/revision, governing requirements/standards, raw artifacts (including fresh raw CI/test output when available), environment limits, and expected output format.
 - Strip author reasoning, suspected answers, prior proposed findings, and desired verdicts unless auditing those claims is the assignment.
 - Verify real context isolation: a child inheriting the full author conversation is not independent. Use fresh isolated contexts when available and authorized; otherwise run a single-context review and state that limit honestly.
 

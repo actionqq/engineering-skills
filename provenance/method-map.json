@@ -306,10 +306,13 @@
         "citypaul/.dotfiles:claude/.claude/skills/improve-codebase-architecture/SKILL.md",
         "addyosmani/agent-skills:skills/code-review-and-quality/SKILL.md",
         "warpdotdev/common-skills:.agents/skills/check-impl-against-spec/SKILL.md",
-        "obra/superpowers:skills/receiving-code-review/SKILL.md"
+        "obra/superpowers:skills/receiving-code-review/SKILL.md",
+        "obra/superpowers:skills/subagent-driven-development/task-reviewer-prompt.md@522986d",
+        "obra/superpowers:skills/subagent-driven-development/re-review-prompt.md@522986d",
+        "obra/superpowers:skills/subagent-driven-development/SKILL.md@522986d"
       ],
-      "retained": "规范与需求双维度；审查真实变更及上下文；独立上下文可以减轻作者锚定。 将可维护性问题对应到具体责任或控制流调整，并核对保留现状的理由与全路径成本。从需求追到真实行为，并从变更带来的副作用回查范围，计入未改动代码已经实现的承诺。把新增防护或兼容建议追到现有调用方或已发布的承诺，保留仓外消费者的证据边界。",
-      "adaptation_or_rejection": "修正 HEAD diff 无法覆盖 WIP 的问题；不强制 tracker/两个代理/代码坏味道清单；保留双维度并合并去重、按影响排序。 简化候选不是自动缺陷；不以行数和文件数判定收益，不为只读评审强制修改源码进行变异实验。",
+      "retained": "规范与需求双维度；审查真实变更及上下文；独立上下文可以减轻作者锚定。 将可维护性问题对应到具体责任或控制流调整，并核对保留现状的理由与全路径成本。从需求追到真实行为，并从变更带来的副作用回查范围，计入未改动代码已经实现的承诺。把新增防护或兼容建议追到现有调用方或已发布的承诺，保留仓外消费者的证据边界。默认静态审查、复用同快照新鲜可核对测试/CI证据并审视测试质量与输出噪音；不重跑已验证套件，不因证据截断/未读到而重跑补日志；仅对现有运行无法回答的具体怀疑跑单条聚焦验证，重型校验（整包套件、race detector、压力循环）在报告中建议而非直接执行。",
+      "adaptation_or_rejection": "修正 HEAD diff 无法覆盖 WIP 的问题；不强制 tracker/两个代理/代码坏味道清单；保留双维度并合并去重、按影响排序。 简化候选不是自动缺陷；不以行数和文件数判定收益，不为只读评审强制修改源码进行变异实验。吸收 superpowers 不重跑已有套件、截断证据不靠重跑再生、重型校验改为报告建议与审查输出噪音等规则，剥离其 controller/REPORT_FILE/TDD 编排脚手架。",
       "eval_cases": [
         "review-code-regression",
         "review-mixed-wip",
