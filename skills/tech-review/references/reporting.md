@@ -5,7 +5,7 @@ Use after establishing findings and evidence. Reporting reflects actual scope, v
 ## Follow local format and preserve evidence states
 
 - Use the repo's review format when one exists; keep distinct axes separate when merging would obscure meaning.
-- Always record: reviewed target + exact snapshot/revision, governing requirements/standards, checks actually performed, findings, evidence limits, and readiness conclusion.
+- Always record: reviewed target + exact snapshot/revision, governing requirements/standards, checks verified (reused vs newly run), findings, evidence limits, and readiness conclusion.
 - Keep **Verified**, **Not verified**, and **Not applicable** intact; surface skipped, blocked, stale, or partial checks directly in the conclusion.
 
 ## Keep findings self-contained and concrete

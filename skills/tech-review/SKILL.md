@@ -28,7 +28,7 @@ Combine lenses when work spans domains (e.g., frontend PR = code + frontend) wit
 - **Keep findings high-bar and actionable.** Every reportable issue must state: location, concrete trigger/scenario, evidence or violated requirement, impact, and correction direction. Separate confirmed defects, required-standard deviations, open questions, and optional improvements; never report personal preference as a defect.
 - **Check truth against governing docs without forcing churn.** Flag inconsistencies with active designs, accepted ADRs, or context that would mislead implementers or invalidate prior checks; distinguish superseded history from stale current guidance.
 - **Classify material checks strictly by evidence state:**
-  - **Verified:** applicable check ran with evidence strong enough for the claim.
+  - **Verified:** applicable check has fresh, verifiable output on this exact snapshot (reused from CI/prior run or newly run) strong enough for the claim; do not re-run unchanged test suites merely to duplicate fresh green results.
   - **Not verified:** applicable check lacks usable/fresh evidence (state why; never count as passing).
   - **Not applicable:** genuinely outside the target or scope (never use merely because evidence was unavailable).
   Never claim all checks passed or unconditional readiness when material applicable checks are `Not verified` or blocked.
@@ -38,6 +38,6 @@ Combine lenses when work spans domains (e.g., frontend PR = code + frontend) wit
 
 Use the repo's review format when one exists (keep distinct axes separate when merging obscures meaning). Otherwise include:
 - **Status:** `DONE`, `DONE_WITH_CONCERNS`, `BLOCKED`, or `NEEDS_CONTEXT`
-- **Scope & validation:** exact target/revision reviewed, lenses applied, checks actually run, and material `Not verified` areas
+- **Scope & validation:** exact target/revision reviewed, lenses applied, checks verified (reused vs run), and material `Not verified` areas
 - **Findings:** ranked by consequence, deduplicated (say "No findings in the checks performed" when none meet the bar)
 - **Verdict:** readiness conclusion matched to actual evidence limits (plus actual independence level—author self-check, single-context, or independent—when independence was requested or multiple contexts were used)
