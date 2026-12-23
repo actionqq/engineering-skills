@@ -1,3 +1,5 @@
 interface:
   display_name: "Diagnose"
-  short_description: "Trace failures to causes and verify the requested repair"
+  short_description: "Isolate unexplained failures and test competing causes"
+policy:
+  allow_implicit_invocation: true

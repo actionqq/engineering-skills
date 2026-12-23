@@ -1,32 +1,29 @@
-# Code Review
+# Code and project standards
 
-Use for code changes or scoped reviews of existing code. In change reviews, focus on defects introduced by the change and label pre-existing issues separately.
+## Establish the rules before judging the code
 
-## Resolve exact comparison semantics
+For each reviewed path, find and read applicable user-supplied standards, repository instructions (including root `AGENTS.md`, `CODING_STANDARDS.md` and `CONTRIBUTING.md` where present), directory guidance and referenced rules. Check relevant lint, format, build and CI configuration for requirements and exclusions. Follow scope by path, language, version and generated status. Expand only for relevant references or affected paths.
 
-| Request | Comparison |
-|---|---|
-| Branch / PR since divergence | Target against merge-base (`git diff base...head`) |
-| Exact diff between two snapshots | Direct tree diff (`git diff base head`) |
-| Single ordinary commit | Commit against its parent |
-| Merge commit | Relevant parent line or merged-result question |
-| All uncommitted WIP | Staged, unstaged, and untracked files (`git status` + diffs) |
+Reuse already read rules when unchanged and still applicable. Review rule changes against prior requirements and authorized intent. Follow documented precedence and exceptions. Cite both sides of unresolved conflicts and leave affected compliance open. Nearby patterns and preferences alone cannot establish requirements.
 
-Record the exact revision and files covered. Never commit, reset, or stash someone else's work. If concurrent edits shift the worktree, reread affected files or state the limit.
+## Review two independent questions
 
-## Trace blast radius beyond grep
+- **Standards**: does the code conform to this repo's documented coding standards?
+- **Spec**: does the code faithfully implement the originating issue / spec?
 
-- Start from the diff (or entrypoints for existing code) and inspect callers, dependencies, config, state, and tests for correctness, error propagation, resource lifecycle, input bounds, retries, concurrency, auth/identity, compatibility, and cost.
-- **Compare failure paths in refactors.** A dropped catch, fallback, cleanup, or best-effort reconciliation is a regression even if happy paths match.
-- **Look where symbol search stops.** Small diffs can break persistence schemas, serialized JSON/wire payloads, other languages/processes, feature flags, lifecycle hooks, or timing boundaries without sharing symbol names.
-- **Prove the central safety fact.** For deceptively small risky diffs, identify the 1–2 facts safety hinges on and push each to the strongest cheap proof: source invariant → unreachable failure walk → running a focused script/test on real code → running app. Report an unproved safety fact as `Not verified` rather than writing a persuasive guess.
-- **Trace requirements in both directions.** Verify every promised behavior (including untouched code paths), then check every consequential new side effect in the diff against intended scope (e.g., a read-only preview silently updating `published_at`). Without a formal spec, check explicit user intent and existing interface obligations, note the missing coverage, and never invent a spec from the diff to prove conformance.
+Check for omissions, incorrect behavior and extra scope. Flag unclear intent without inventing requirements.
 
-## Keep findings discriminating
+A change can pass one axis and fail the other:
 
-- Require a reachable scenario and real consequence. Before recommending fallbacks, abstractions, or compatibility shims, trace callers and what the existing boundary already guarantees—drop hypothetical future-use suggestions from defects.
-- Cite the exact rule for required-standard deviations. For maintainability findings, name concrete change/reader cost and the responsibility/control-flow fix (treat repeated checks, deep nesting, or pass-through chains as leads to investigate, not auto-defects).
-- **Steelman the existing code first.** Similar code can serve independently evolving rules; thin adapters often own auth, recovery, or compatibility. Compare total affected path burden before recommending consolidation—line counts or fewer files prove nothing.
-- **Default to static review; never re-run already-verified suites.** When fresh, verifiable CI or prior-run output covers the exact reviewed snapshot, reuse it—audit test quality statically (weak assertions, over-mocking, missed paths) and treat warnings or stray noise in that output as findings. Truncated or unread evidence is not invalid evidence: re-read the artifact or report the gap instead of re-running a suite to regenerate logs you failed to read.
-- **Keep any review execution narrow and read-only.** Run commands only when allowed (honor `static-only` requests), side-effect-free on trusted code, and needed to: (1) settle a concrete suspicion no existing run answers with one focused test/probe, (2) check a material risk on a snapshot lacking fresh test evidence, or (3) re-verify after an authorized fix. Never run package-wide suites, race detectors, or repeat/stress loops during review—recommend heavy validation in the report instead (or name the test when commands cannot run), and cite exact commands, results, and reused vs newly run sources.
-- Group duplicate symptoms by root cause, cite real file/line or diff coordinates (for PR inline comments, anchor only to real lines in the reviewed diff and place out-of-diff issues in the overall summary), and read [Independence and synthesis](independence.md) when separate review contexts are needed.
+- Code that follows every standard but implements the wrong thing → **Standards pass, Spec fail.**
+- Code that does exactly what the issue asked but breaks the project's conventions → **Spec pass, Standards fail.**
+
+Reporting them separately stops one axis from masking the other.
+
+## Make the verdict checkable
+
+Name sources and give both verdicts even on clean reviews. Distinguish finding no applicable rule from inaccessible sources. Neither verifies compliance. Continue supported checks.
+
+Cite the rule section or configuration key and the conflicting code location. Required rules bind even when tests pass. Recommendations remain advisory absent separate evidence of a defect. A configured check alone cannot prove it passed.
+
+For example, if a package guide requires all writes through its transaction helper, a direct write violates that rule even without a reproduced failure. If the guide exempts migration scripts, a matching migration needs a separate reason to flag it.

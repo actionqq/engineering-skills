@@ -1,32 +1,28 @@
 ---
 name: diagnose
-description: Use when investigating software failures, intermittent bugs, failing tests, or performance regressions where the root cause is uncertain, initial theories conflict with evidence, or prior patches failed.
+description: "Use for root-cause investigations, intermittent failures, unexplained regressions or repeated unsuccessful fixes."
 ---
 
-# Evidence-Based Debugging
+# Diagnose
 
-Trace the causal path from trigger to symptom with discriminating evidence, then fix and verify only when fixes are authorized.
+Diagnosis alone is read-only. Compare the exact symptom and affected version with expected behavior and a nearby working case.
 
-## Load only what the bug needs
+## Locate the fault
 
-| Condition | Read |
-|---|---|
-| Missing, flaky, slow, order-dependent, or performance feedback loop | [Reproduction and observability](references/reproduction.md) |
-| Failures crossing call chains/components, surviving repeated fixes, or needing sibling-instance search | [Tracing and hypothesis tests](references/tracing.md) |
+The root cause is the first place the system did something it should not do, or failed to handle a state it should handle.
 
-## Core rules
+Ask whether the state that triggered the symptom is legitimate. If it is, handle it where the code broke. If it should never exist, a check there hides the bug, so find what produced it. Guards, retries, swallowed errors, clamped values, and discarded state are the usual ways to hide a bug.
 
-- **Establish the exact failure first.** Record expected behavior (verified against current designs/ADRs before changing any contract), exact symptom, triggering input, revision, and environment. Separate the user's bug from secondary errors hit during investigation.
-- **Reproduce before guessing.** Build the smallest reliable loop (failing test, minimal call, replay, or controlled schedule) that reproduces the real symptom while preserving original conditions. Record the baseline rather than relying on memory.
-- **Test discriminating predictions one variable at a time.** For each hypothesis, state what observation confirms or refutes it, run the cheapest informative probe, and update when contradicted. Never stack patches whose effects cannot be separated.
-- **Fix the root cause, not the crash site.** When fixes are authorized, repair the first decision that breaks the contract. Add a downstream guard only when the state is legitimate or another reachable path bypasses the fix. Add or reuse a regression check that distinguishes broken from fixed.
-- **Handle missing repro and mitigations honestly.** Without reproduction, continue source/artifact analysis but label causal claims by their support and name the next missing observation. Record temporary mitigations separately from root-cause fixes.
-- **Rerun the real scenario and protect scope.** Stay strictly inside authorized files (diagnosis-only stays read-only, including docs). Rerun the original scenario after the fix; if it cannot be exercised, report the narrower check explicitly as partial verification. A single quiet run never proves an intermittent bug is fixed. Remove temporary probes you added, update affected maintained docs when authorized, and separate baseline failures or blocked checks from the fix result.
-- **Keep probes safe and do not stall on reversible calls.** In diagnosis-only mode, restrict probes to read-only inspection or an isolated copy; when file edits are authorized, make reversible investigation calls autonomously and log rulings. Pause only for destructive actions, security/secret boundaries, production instrumentation, external side effects, unresolvable ambiguity, or a real contradiction with a governing design.
+A lookup can legitimately find no record. A missing tenant ID after mandatory resolution calls for tracing where it was lost. Preserve required validation at trust boundaries.
 
-## Output
+Each hypothesis must be **falsifiable**: state the prediction it makes. Choose the cheapest observation that separates plausible causes. For unclear, intermittent or cross-component failures, use [Reproduction and tracing](references/reproduction.md). Separate trace evidence from predictions needing live checks.
 
-- **Status:** `DONE`, `DONE_WITH_CONCERNS`, `BLOCKED`, or `NEEDS_CONTEXT`
-- **Causal chain:** trigger → violated assumption → propagated state → symptom (with evidence strength)
-- **Experiments & fix:** probes run, actual observations, and applied change or mitigation (if authorized)
-- **Verification & limits:** commands/scenarios rerun, residual uncertainty, and any reversible rulings made
+When fixes keep failing or move the symptom elsewhere, [attack the premise](references/premise.md).
+
+## Repair and verify within scope
+
+Use [TDD bug fix](references/tdd.md) for requested TDD or regression tests and for authorized repairs with a required or practical test. Test-only requests leave production code unchanged.
+
+For authorized repairs, correct the first wrong decision while preserving nearby contracts. When evidence refutes a hypothesis, revert what it motivated. Remove only your own unsupported changes and temporary probes.
+
+Verify on the same surface. "Inconclusive" or wrong-surface is not a pass. Flag it. Unit tests show branch behavior, not bug absence. Replay the original scenario and nearest valid case. Report the cause, evidence and verification gaps.

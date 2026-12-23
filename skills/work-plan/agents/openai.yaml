@@ -1,3 +1,5 @@
 interface:
   display_name: "Work Plan"
-  short_description: "Arrange engineering decisions and verifiable delivery tasks"
+  short_description: "Plan verifiable work, dependencies and changes in scope"
+policy:
+  allow_implicit_invocation: false

@@ -1,53 +1,15 @@
 {
   "name": "engineering-skills",
-  "version": "0.4",
-  "instruction_language": "en",
-  "response_language": "follow-user",
-  "capabilities": {
-    "tech-design": [
-      "requirements-design",
-      "domain-modeling",
-      "solution-evaluation",
-      "architecture-design"
-    ],
-    "tech-writing": [
-      "technical-writing"
-    ],
-    "research": [
-      "research"
-    ],
-    "work-plan": [
-      "planning"
-    ],
-    "implement": [
-      "implementation",
-      "test-design"
-    ],
-    "diagnose": [
-      "debugging"
-    ],
-    "tech-review": [
-      "architecture-review",
-      "design-review",
-      "code-review"
-    ],
-    "repo-hardening": [
-      "repository-hardening"
-    ],
-    "skill-dev": [
-      "skill-development"
-    ],
-    "frontend-prototype": [
-      "frontend-prototype"
-    ]
-  },
-  "installed": false,
-  "status": "v0.4-in-progress; independent-behavior-and-cross-host-acceptance-pending",
-  "renamed_entries": {
-    "design": "tech-design",
-    "plan": "work-plan",
-    "debug": "diagnose",
-    "review": "tech-review",
-    "prototype": "frontend-prototype"
+  "version": "0.5",
+  "skills": {
+    "tech-design": "auto",
+    "work-plan": "explicit",
+    "collaborate": "explicit",
+    "diagnose": "auto",
+    "tech-review": "auto",
+    "research": "auto",
+    "prototype": "auto",
+    "project-context": "explicit",
+    "skill-dev": "explicit"
   }
 }

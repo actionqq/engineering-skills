@@ -1,118 +1,86 @@
-"""Regression checks for Skill structure, resource integrity, and provenance checks."""
-from pathlib import Path
+"""Exercise the source bundles and disposable host exports."""
+import json
 import shutil
 import tempfile
 import unittest
+from pathlib import Path
 
-from validate import ROOT, validate
+from export_claude import export
+from validate import ROOT, validate, validate_bundle
 
 
-class ValidationTests(unittest.TestCase):
+class BundleTests(unittest.TestCase):
     def setUp(self):
-        self.temp = tempfile.TemporaryDirectory()
-        self.addCleanup(self.temp.cleanup)
-        self.root = Path(self.temp.name)
-        for name in ('skills', 'provenance'):
-            shutil.copytree(ROOT / name, self.root / name)
-        shutil.copy2(ROOT / 'manifest.json', self.root / 'manifest.json')
+        tmp = tempfile.TemporaryDirectory()
+        self.addCleanup(tmp.cleanup)
+        self.root = Path(tmp.name).resolve()
+        for path in ("skills", "provenance"):
+            shutil.copytree(ROOT / path, self.root / path)
+        shutil.copy(ROOT / "manifest.json", self.root)
+        self.modes = json.loads((self.root / "manifest.json").read_text())["skills"]
 
-    def test_default_validation_does_not_require_provenance(self):
-        shutil.rmtree(self.root / 'provenance')
-        result = validate(self.root)
-        self.assertTrue(result['passed'], result['errors'])
-        self.assertNotIn('pinned_files', result)
+    def test_source_packages_and_pins(self):
+        self.assertEqual({name for name, mode in self.modes.items() if mode == "explicit"},
+                         {"collaborate", "work-plan", "project-context", "skill-dev"})
+        self.assertGreater(validate(self.root, full=True)["sources"], 0)
 
-    def test_full_validation_checks_provenance_records(self):
-        result = validate(self.root, full=True)
-        self.assertTrue(result['passed'], result['errors'])
-        self.assertGreater(result['method_groups'], 0)
-        self.assertGreater(result['pinned_files'], 0)
+    def test_both_invocation_modes_are_checked(self):
+        for name, flag in (("collaborate", "true"), ("diagnose", "false")):
+            with self.subTest(name=name):
+                folder = self.root / "skills" / name
+                ui = folder / "agents/openai.yaml"
+                ui.write_text(ui.read_text().split("policy:")[0]
+                              + "policy:\n  allow_implicit_invocation: " + flag + "\n")
+                with self.assertRaisesRegex(ValueError, "Codex invocation"):
+                    validate_bundle(folder, self.modes[name])
 
-    def test_full_validation_rejects_unmapped_reference(self):
-        extra_ref = self.root / 'skills/skill-dev/references/unmapped.md'
-        extra_ref.write_text('# Unmapped\n')
-        self.append_skill_links('[Unmapped](references/unmapped.md)')
-        result = validate(self.root)
-        self.assertTrue(result['passed'], result['errors'])
-        result = validate(self.root, full=True)
-        self.assertFalse(result['passed'])
-        self.assertIn('Some references have no method provenance', result['errors'])
+    def test_claude_export_and_source_independence(self):
+        target = self.root / "export"
+        export(self.root, target)
+        self.assertEqual(set(self.modes), {p.name for p in target.iterdir()})
+        validate(self.root, full=True)
+        shutil.rmtree(self.root / "skills")
+        for name, mode in self.modes.items():
+            with self.subTest(name=name):
+                self.assertFalse((target / name / "agents/openai.yaml").exists())
+                validate_bundle(target / name, mode, claude=True)
 
-    def test_missing_reference_resource_still_fails(self):
-        (self.root / 'skills/diagnose/references/reproduction.md').unlink()
-        result = validate(self.root)
-        self.assertFalse(result['passed'])
-        self.assertTrue(any('reproduction.md' in error for error in result['errors']))
+    def test_export_cannot_replace_existing_directory_or_nest_in_source(self):
+        with self.assertRaises(FileExistsError):
+            export(self.root, self.root)
+        with self.assertRaises(ValueError):
+            export(self.root, self.root / "skills" / "export")
 
-    def append_skill_links(self, text):
-        path = self.root / 'skills/skill-dev/SKILL.md'
-        path.write_text(path.read_text() + '\n' + text + '\n')
+    def test_missing_or_cross_bundle_resources(self):
+        folder = self.root / "skills" / "collaborate"
+        entry = folder / "SKILL.md"
+        original = entry.read_text()
+        for link in ("missing.md", "../diagnose/SKILL.md", "%2e%2e/diagnose/SKILL.md"):
+            with self.subTest(link=link):
+                entry.write_text(original + f"\n[Link]({link})\n")
+                with self.assertRaisesRegex(ValueError, "outside bundle"):
+                    validate(self.root)
 
-    def test_non_markdown_resources_must_stay_inside_skill(self):
-        for filename in ('checker.py', 'config.json', 'image.png'):
-            with self.subTest(filename=filename):
-                (self.root / filename).write_bytes(b'\x00\xff')
-                self.append_skill_links(f'[Required resource](../../{filename})')
-                result = validate(self.root)
-                self.assertTrue(any('resource escapes standalone folder' in error
-                                    and filename in error for error in result['errors']))
+    def test_orphan_and_unattributed_reference(self):
+        folder = self.root / "skills" / "collaborate"
+        (folder / "references/extra.md").write_text("# Extra\n")
+        with self.assertRaisesRegex(ValueError, "Unreachable"):
+            validate(self.root)
+        entry = folder / "SKILL.md"
+        entry.write_text(entry.read_text() + "\n[Extra](references/extra.md)\n")
+        validate(self.root)
+        with self.assertRaisesRegex(ValueError, "Unmapped"):
+            validate(self.root, full=True)
 
-    def test_symlink_cannot_hide_external_resource(self):
-        outside = self.root / 'checker.py'
-        outside.write_text('print(1)\n')
-        (self.root / 'skills/skill-dev/checker.py').symlink_to(outside)
-        self.append_skill_links('[Required checker](checker.py)')
-        result = validate(self.root)
-        self.assertFalse(result['passed'])
-        self.assertTrue(any('resource escapes standalone folder' in error
-                            for error in result['errors']))
+    def test_stale_attribution(self):
+        notices = self.root / "skills" / "research" / "THIRD_PARTY_NOTICES.md"
+        notices.write_text(notices.read_text().replace("/blob/", "/tree/"))
+        with self.assertRaisesRegex(ValueError, "missing attribution"):
+            validate(self.root, full=True)
 
-    def test_local_binary_and_encoded_paths_are_valid(self):
-        (self.root / 'skills/skill-dev/example image.png').write_bytes(b'\x00\xff')
-        self.append_skill_links('![Example](example%20image.png)')
-        result = validate(self.root)
-        self.assertTrue(result['passed'], result['errors'])
-
-    def test_missing_same_file_and_cross_file_anchors_fail(self):
-        self.append_skill_links('[Local](#missing-local)\n'
-                                '[Remote](references/authoring.md#missing-remote)')
-        result = validate(self.root)
-        for fragment in ('missing-local', 'missing-remote'):
-            self.assertTrue(any('Broken anchor' in error and fragment in error
-                                for error in result['errors']))
-
-    def test_heading_and_explicit_anchors_are_valid(self):
-        self.append_skill_links('''## Repeat
-## Repeat
-## Repeat-1
-## Repeat
-## A `code` & [link](#repeat)
-## Padded heading   ###
-Setext heading
---------------
-<a id="explicit-anchor"></a>
-<a name="legacy-anchor"></a>
-[First](#repeat)
-[Second](#repeat-1)
-[Collision](#repeat-1-1)
-[Third](#repeat-2)
-[Formatting](#a-code--link)
-[Padding](#padded-heading)
-[Setext](#setext-heading)
-[Explicit](#explicit-anchor)
-[Legacy](#legacy-anchor)
-[Cross-file](references/authoring.md#write-executable-guidance)
-''')
-        result = validate(self.root)
-        self.assertTrue(result['passed'], result['errors'])
-
-    def test_fenced_example_does_not_create_a_heading_anchor(self):
-        self.append_skill_links('```markdown\n## Example only\n```\n'
-                                '[Missing](#example-only)')
-        result = validate(self.root)
-        self.assertTrue(any('Broken anchor' in error and 'example-only' in error
-                            for error in result['errors']))
-
-
-if __name__ == '__main__':
-    unittest.main()
+    def test_symlink_is_not_standalone(self):
+        ref = self.root / "skills" / "collaborate" / "references/files.md"
+        ref.unlink()
+        ref.symlink_to(self.root / "manifest.json")
+        with self.assertRaisesRegex(ValueError, "symlink"):
+            validate(self.root)

@@ -1,0 +1,5 @@
+interface:
+  display_name: "Prototype"
+  short_description: "Explore a UI, state model or feasibility question"
+policy:
+  allow_implicit_invocation: true

@@ -1,3 +1,5 @@
 interface:
-  display_name: "Skill Dev"
-  short_description: "Create, improve, and review reusable Agent Skills"
+  display_name: "Skill Development"
+  short_description: "Author, audit and evaluate reusable agent skills"
+policy:
+  allow_implicit_invocation: false

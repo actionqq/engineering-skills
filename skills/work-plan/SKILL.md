@@ -1,28 +1,41 @@
 ---
 name: work-plan
-description: Use when organizing software work into unresolved decisions or verifiable delivery units, decomposing features, sequencing wide migrations, or recovering and updating an existing execution plan.
+description: "Turn an agreed outcome into verifiable tasks, order dependencies and migrations, or update an existing plan after progress, interruption or a scope change."
 ---
 
-# Engineering Planning
+# Work Plan
 
-Make the next executable work, its prerequisites, and its verification explicit. Start from the current request, governing decisions, actual files, and observed progress rather than assuming work is unstarted.
+Reuse an existing plan when available. Follow project conventions and the requested medium. Planning alone does not authorize implementation, delegation, tickets or commits. For interruptions, progress or scope changes, [resume and replan](references/replan.md) only affected work. A status request needs just evidence and next steps.
 
-## Load when decomposition or coordination is non-trivial
+## Work backward from acceptance
 
-Read [Delivery and migration planning](references/delivery.md) for multi-unit slicing, independently executable task briefs, parallel write isolation, wide migrations, or replanning.
+What must be TRUE for this goal to be achieved? What must EXIST for this to be true? What must be CONNECTED for this to function? Where is this most likely to break?
 
-## Core rules
+Trace one example through the current implementation, agreed design and project rules. Put a feasibility probe before any work that depends on its answer.
 
-- **Surface blockers before fabricating tasks.** When key choices are unresolved, list each open decision, what it blocks, known constraints, and how to resolve it. Investigate discoverable facts directly; already-unblocked work can proceed when authorized.
-- **Use the lightest useful artifact.** Small bounded edits need no plan file; related steps handled together need only a short checklist; reserve standalone task briefs for units requiring independent handoff, resumption, or context isolation.
-- **Plan outcomes and checks, not code drafts.** Link governing designs and contracts instead of copying them or prewriting full classes/tests. Put required doc updates inside the affected unit's acceptance criteria—never create a separate "docs phase".
-- **Separate write targets before parallelizing.** Instructions are not concurrency control: only mark units parallel when dependencies, mutable files/state, and harness support allow disjoint write targets or isolated checkouts, and name who runs integration checks. A plan is not authorization to launch agents or publish external tickets.
-- **Track delivery and verification separately.** Use clear states where needed: delivery (`not-started`, `in-progress`, `blocked`, `implemented`) and verification per criterion (`not-run`, `passed`, `failed`, `blocked`, `stale` + evidence/blocker). Assignment ≠ implementation ≠ verification. When code or design shifts, update dependencies and mark only affected verification `stale`.
-- **Match execution scope.** Stop at the plan for planning-only requests; continue into implementation when planning was only a step in an authorized build. Pause only for destructive actions, external publishing, security/secret boundaries, or unresolved irreversible decisions (product or architectural); decide reversible planning details and log rulings.
+## Size tasks by outcome
 
-## Output
+A completed slice is demoable or verifiable on its own. A thin working export exposes contract mistakes before every schema is finished.
 
-- **Status:** `DONE`, `DONE_WITH_CONCERNS`, `BLOCKED`, or `NEEDS_CONTEXT`
-- **Plan / checklist:** open decisions (if any), ordered/parallel units with prerequisites, write boundaries, and verifiable acceptance
-- **Next action:** next executable unit (starting point + integration checks for a cold-start executor), or the blocking decision/investigation if none is ready
-- **Assumptions / rulings:** unresolved constraints and reversible choices made
+A task is the smallest unit that carries its own test cycle and is worth a
+fresh reviewer's gate. When drawing task boundaries: fold setup,
+configuration, scaffolding, and documentation steps into the task whose
+deliverable needs them; split only where a reviewer could meaningfully
+reject one task while approving its neighbor. Each task ends with an
+independently testable deliverable.
+
+This sizing test requires no reviewer. For wide refactors, persisted data, contract changes or mixed deployments, see [Migration](references/migration.md).
+
+Give each task a scope, result, required inputs and a check with observable success. A simple chain needs only an ordered list. For detailed plans or handoffs, see [Writing an executable plan](references/implementation-plan.md).
+
+## Order by evidence
+
+For each dependency, name the output that must pass its checks or the decision that must be settled before work proceeds. Honor project gates. Mark parallel work and flag overlapping writes.
+
+In a sweep, migration, or run of similar edits, each unit is a bracket: known-good state, one change, run the check, proceed. Run the per-unit check even when a tool does the edits.
+
+Deliver in the order that proves the work: the failing test first, then the fix. The subtraction before the reshape. The baseline before the treatment.
+
+A regression test and its fix form one unit. Only the passing run unblocks dependent work.
+
+Check requirement coverage and shared contracts. End with the scenario and expected result proving the combined outcome. Planned checks remain unverified.

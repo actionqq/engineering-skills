@@ -1,28 +1,49 @@
-# Design and Plan Review
+# Review a design
 
-Use to evaluate readiness and consistency of a design doc, proposal, spec, or implementation plan at its proper abstraction level (unambiguous and feasible for an implementer, not exhaustive code detail).
+## Match the question to the maturity of the design
 
-## Read the current whole
+For an early proposal, test the premise and the allocation of responsibilities against the user's outcome. Show a scenario where the proposed boundary changes who can guarantee a required invariant. A small experiment can distinguish two factual claims. Leave choices about product intent with the user.
 
-- Read the full target document, governing goals/decisions, and enough live code to verify feasibility—selected grep hits never equal a full document review.
-- For a change review, inspect the delta and its surrounding obligations. For a complete re-review, read the entire current target, reconcile prior findings (`resolved`, `still present`, or `superseded` with evidence), and check whether edits introduced new contradictions or high-consequence defects—do not drill progressively deeper into reversible detail just to produce findings.
+For an implementation-ready design, walk a representative example from input to observable outcome. If a failure, retry or mixed-version deployment is credible in this system, check how the design handles it. Point to the actual constraint that makes the question relevant.
 
-## Match scrutiny to decision maturity
+## Builder check
 
-- **Shape before detail (unsettled designs):** for a `draft` or `proposed` design touching costly-to-reverse boundaries, check the fundamental shape first—flag an unchallenged first-draft design when a concrete caller scenario proves a cleaner ownership or contract alternative, and flag untested technical assumptions that a cheap code probe or prototype should settle instead of more prose debate. On a settled or `accepted` direction, do not reopen the chosen shape unless new evidence invalidates its premise or the document only stays coherent through repeated patches and exceptions.
-- **Builder-check filter (stop drilling):** once the shape is settled, report only gaps where a capable implementer would have to guess and a wrong guess would violate a contract, invariant, or cause material rework. Skip items explicitly marked `left to implementation`, single-module reversible details an implementer can safely choose (private helpers, local validation order, internal defaults), wording preferences, and risks requiring speculative future requirements.
-- **Audit over-specification and bloat:** flag prewritten implementation detail or code transcripts, multi-round patch layers, duplicated sections, and review Q&A/debate logs left in the design body as items to delete, consolidate, or raise back to contract level—never prompt the author to pad prose around reversible detail.
+For a design intended for implementation, imagine having to plan the work without access to the author. Apply the following filter only to missing decisions, independently of correctness findings.
 
-## Stress-test decisions, flows, and plans
+Report only the questions you'd still need answered before you could plan
+this well: places where you'd have to guess and a wrong guess would
+matter. For each, give the question and why the answer changes the plan.
+Rank them by importance.
 
-Check alignment with the goal, scenario completeness, acceptance clarity, internal consistency, feasibility, compatibility, and scope creep (do not demand empty sections from a generic template).
+Skip anything the document explicitly leaves to the builder, and anything
+you could reasonably decide yourself. Skip nitpicks about wording.
 
-- **Design behavior:** trace preconditions, action, state transitions, side effects, and failure paths—identity/lifetime/ownership, terminal states, retries/idempotency/ordering/concurrency, partial success & compensation, auth/trust boundaries, old/new coexistence & rollback vs forward recovery, and whether acceptance rejects likely wrong implementations. ("Handle errors" fails when partial success is decisive; conversely, skip distributed machinery for purely local code.)
-- **Implementation plans:** verify every task links to deliverables, concrete prerequisite release conditions, and final integrated acceptance. Flag dependency cycles, fake blockers, parallel shared-write conflicts, unowned integration checks, and claimed-ready prerequisites that contradict actual repo artifacts.
+Check the project and conversation for an existing answer first. A fully specified design can still contradict itself or violate the goal.
 
-## Classify issues and status models accurately
+For example, two teams implementing "cancel before shipping" could choose label creation and carrier pickup respectively. A labeled parcel still on the dock exposes the incompatible outcomes. Settle which event is binding. If the contract already specifies pickup, the choice of an internal helper or lookup table can stay with the implementer.
 
-- Audit the status model itself: decision state, delivery progress, and per-criterion verification must stay distinguishable. Flag conflated legacy `done` fields that mislead release/implementation decisions while respecting equivalent clear labels.
-- Separate contradictions, missing consequential decisions, over-specification/bloat, unverified assumptions, and optional improvements. Verify discoverable code/doc facts before questioning the author; cite both sides of a conflict.
-- State the triggering scenario, why the proposal fails it, and the smallest fix without rewriting governing ADRs or expanding scope (or recommend revisiting the shape when repeated patches are holding the design together). For PR inline comments, anchor only to real lines in the reviewed diff; put out-of-diff issues in the overall summary. Creating a report never authorizes external posting.
-- Conclude cleanly: `ready to implement`, `ready after named conditions`, or `blocked`—an unresolved conflict with a governing requirement or missing consequential decision precludes `ready to implement`, and design review never equals stakeholder approval or runtime acceptance. When only reversible details or optional improvements remain, conclude `ready to implement` (`No findings in the checks performed` is a valid outcome).
+## Check what a revision keeps and what it can lose
+
+Check for omissions and excess detail. In read-only reviews, propose edits only.
+
+In a [scoped re-review](re-review.md), assess every finding in scope even if the text is unchanged or the proposed remedy was rejected. For claimed fixes, check the original failure case and any effects on dependent decisions. "Attempted" is not addressed: the specific defect must no longer exist.
+
+Every section must justify its existence — cut anything that delays understanding. True redundancy is failure — but comprehension sets the floor: optimize for the minimum words that maintain understanding. Front-load value: critical information comes first; nice-to-know comes last (or goes).
+
+A claim is **load-bearing** if any consumer (downstream skill, implementing agent, verification pass) would change a decision without it.
+
+Compare the current text with the accepted changes, earlier design and cited evidence where available. Watch for a missing reason, a changed unit, a dropped condition or an assumption quietly promoted to a guarantee. Identify the exact decision an implementer or reviewer might now get wrong. Keep deliberate changes distinct from accidental loss.
+
+- **CUT** obsolete commentary. **MERGE** competing restatements of one rule after resolving any conflict.
+- **MOVE** misplaced detail to the section that owns it. **CONDENSE** repeated arguments to the deciding evidence.
+- **QUESTION** an unsupported assertion. **PRESERVE** a necessary qualification, rationale or example even if it resembles repetition.
+
+For example, trim a repeated cancellation rule but keep the table row showing that a labeled parcel still on the dock can be cancelled. It distinguishes two interpretations.
+
+Treat editorial preferences as optional. Report a substantive problem when inconsistency or loss of meaning would change the implementation or acceptance decision. Document length alone is no reason to reopen a settled design.
+
+## Overall verdict
+
+For architecture reviews, replay an actual change across the affected modules. Compare how many places own the same rule, what callers must know and where a mistake would surface. If a new layer simplifies callers, check what state or coordination it adds elsewhere. Identify any specific burden that outweighs the gain.
+
+Reconsider an accepted tradeoff when evidence undermines its rationale. Name what changed. Check that the proposed responsibilities, examples and acceptance conditions agree, including the cumulative effect of any revisions. If the remaining choices are local and reversible and the intended result can be built and checked, report readiness to implement. Keep possible enhancements separate.

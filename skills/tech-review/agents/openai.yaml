@@ -1,3 +1,5 @@
 interface:
-  display_name: "Tech Review"
-  short_description: "Assess architecture, designs, and code with concrete evidence"
+  display_name: "Technical Review"
+  short_description: "Review software designs, changes and test evidence"
+policy:
+  allow_implicit_invocation: true
