@@ -1,0 +1,5 @@
+interface:
+  display_name: "Collaborate"
+  short_description: "Divide work, compare solutions and combine agent findings"
+policy:
+  allow_implicit_invocation: false

@@ -1,3 +1,5 @@
 interface:
-  display_name: "Tech Design"
-  short_description: "Resolve requirements, choices, and software boundaries"
+  display_name: "Technical Design"
+  short_description: "Resolve requirements, contracts and architecture choices"
+policy:
+  allow_implicit_invocation: true

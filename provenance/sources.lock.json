@@ -1,1958 +1,382 @@
 {
-  "schema_version": 1,
-  "note": "Pinned source observations for v0.1 through v0.3, not claims about current upstream HEAD or complete framework evaluation. Fetched-only resources were not used as method evidence.",
-  "sources": [
-    {
-      "repo": "mattpocock/skills",
-      "commit": "c55ee46073ed923f86ce59a5eb3b6d895095d1b7",
-      "path": "skills/engineering/setup-matt-pocock-skills/SKILL.md",
-      "url": "https://raw.githubusercontent.com/mattpocock/skills/c55ee46073ed923f86ce59a5eb3b6d895095d1b7/skills/engineering/setup-matt-pocock-skills/SKILL.md",
-      "sha256": "2bcd89e97777cdb705914424e39c97d5db524c8eb4eafac8120778a07774f0ec",
-      "bytes": 6841,
-      "id": "mattpocock/skills:skills/engineering/setup-matt-pocock-skills/SKILL.md",
-      "review_scope": "fetched-only; not a method evidence claim"
-    },
-    {
-      "repo": "mattpocock/skills",
-      "commit": "c55ee46073ed923f86ce59a5eb3b6d895095d1b7",
-      "path": "skills/engineering/grill-with-docs/SKILL.md",
-      "url": "https://raw.githubusercontent.com/mattpocock/skills/c55ee46073ed923f86ce59a5eb3b6d895095d1b7/skills/engineering/grill-with-docs/SKILL.md",
-      "sha256": "7de372c13488f1ee96cc11cd8907b56b6809cc93eef776eeddd37de6b6cbe3fe",
-      "bytes": 247,
-      "id": "mattpocock/skills:skills/engineering/grill-with-docs/SKILL.md",
-      "review_scope": "full-text"
-    },
-    {
-      "repo": "mattpocock/skills",
-      "commit": "c55ee46073ed923f86ce59a5eb3b6d895095d1b7",
-      "path": "skills/engineering/domain-modeling/SKILL.md",
-      "url": "https://raw.githubusercontent.com/mattpocock/skills/c55ee46073ed923f86ce59a5eb3b6d895095d1b7/skills/engineering/domain-modeling/SKILL.md",
-      "sha256": "327a2b50620e2fd70abc6893cd6965e76b20f8d0adb0dc2c8d5eb3845efb643e",
-      "bytes": 3331,
-      "id": "mattpocock/skills:skills/engineering/domain-modeling/SKILL.md",
-      "review_scope": "full-text"
-    },
-    {
-      "repo": "mattpocock/skills",
-      "commit": "c55ee46073ed923f86ce59a5eb3b6d895095d1b7",
-      "path": "skills/engineering/to-spec/SKILL.md",
-      "url": "https://raw.githubusercontent.com/mattpocock/skills/c55ee46073ed923f86ce59a5eb3b6d895095d1b7/skills/engineering/to-spec/SKILL.md",
-      "sha256": "43ad9cf318e5e7d3d1fa360253a37021796dc87a0c2e595ad262661a10f85088",
-      "bytes": 3043,
-      "id": "mattpocock/skills:skills/engineering/to-spec/SKILL.md",
-      "review_scope": "full-text"
-    },
-    {
-      "repo": "mattpocock/skills",
-      "commit": "c55ee46073ed923f86ce59a5eb3b6d895095d1b7",
-      "path": "skills/engineering/to-tickets/SKILL.md",
-      "url": "https://raw.githubusercontent.com/mattpocock/skills/c55ee46073ed923f86ce59a5eb3b6d895095d1b7/skills/engineering/to-tickets/SKILL.md",
-      "sha256": "5c9fba69845c2519b9b35b9af42ae5142c21f8ca15ac2123dc2722002c8058ae",
-      "bytes": 5671,
-      "id": "mattpocock/skills:skills/engineering/to-tickets/SKILL.md",
-      "review_scope": "full-text"
-    },
-    {
-      "repo": "mattpocock/skills",
-      "commit": "c55ee46073ed923f86ce59a5eb3b6d895095d1b7",
-      "path": "skills/engineering/wayfinder/SKILL.md",
-      "url": "https://raw.githubusercontent.com/mattpocock/skills/c55ee46073ed923f86ce59a5eb3b6d895095d1b7/skills/engineering/wayfinder/SKILL.md",
-      "sha256": "fee6e1d0c50f0e736b4ef8a599060c959afae904c9a97d82c97f049fcc3aa0f1",
-      "bytes": 11908,
-      "id": "mattpocock/skills:skills/engineering/wayfinder/SKILL.md",
-      "review_scope": "full-text"
-    },
-    {
-      "repo": "mattpocock/skills",
-      "commit": "c55ee46073ed923f86ce59a5eb3b6d895095d1b7",
-      "path": "skills/engineering/prototype/SKILL.md",
-      "url": "https://raw.githubusercontent.com/mattpocock/skills/c55ee46073ed923f86ce59a5eb3b6d895095d1b7/skills/engineering/prototype/SKILL.md",
-      "sha256": "714de632d116bb73f65cdb5a882db15b9369a6713b9a47c0fad827848f0bfbe3",
-      "bytes": 2931,
-      "id": "mattpocock/skills:skills/engineering/prototype/SKILL.md",
-      "review_scope": "full-text"
-    },
-    {
-      "repo": "mattpocock/skills",
-      "commit": "c55ee46073ed923f86ce59a5eb3b6d895095d1b7",
-      "path": "skills/engineering/diagnosing-bugs/SKILL.md",
-      "url": "https://raw.githubusercontent.com/mattpocock/skills/c55ee46073ed923f86ce59a5eb3b6d895095d1b7/skills/engineering/diagnosing-bugs/SKILL.md",
-      "sha256": "77f3cf31bc99b2f49af943222526531fcc9fc41d047626d3640e875e85af3e84",
-      "bytes": 8529,
-      "id": "mattpocock/skills:skills/engineering/diagnosing-bugs/SKILL.md",
-      "review_scope": "full-text"
-    },
-    {
-      "repo": "mattpocock/skills",
-      "commit": "c55ee46073ed923f86ce59a5eb3b6d895095d1b7",
-      "path": "skills/engineering/code-review/SKILL.md",
-      "url": "https://raw.githubusercontent.com/mattpocock/skills/c55ee46073ed923f86ce59a5eb3b6d895095d1b7/skills/engineering/code-review/SKILL.md",
-      "sha256": "47f4e52c21694def9c7c11cbfbf891ca35eac7a93e395797515be3c8a409ae50",
-      "bytes": 6589,
-      "id": "mattpocock/skills:skills/engineering/code-review/SKILL.md",
-      "review_scope": "full-text"
-    },
-    {
-      "repo": "mattpocock/skills",
-      "commit": "c55ee46073ed923f86ce59a5eb3b6d895095d1b7",
-      "path": "skills/engineering/research/SKILL.md",
-      "url": "https://raw.githubusercontent.com/mattpocock/skills/c55ee46073ed923f86ce59a5eb3b6d895095d1b7/skills/engineering/research/SKILL.md",
-      "sha256": "985569f15739c713d6784887c3d186d4ef9ac85bec5ad9c068d25bf0739928e4",
-      "bytes": 794,
-      "id": "mattpocock/skills:skills/engineering/research/SKILL.md",
-      "review_scope": "fetched-only; not a method evidence claim"
-    },
-    {
-      "repo": "mattpocock/skills",
-      "commit": "c55ee46073ed923f86ce59a5eb3b6d895095d1b7",
-      "path": "skills/engineering/README.md",
-      "url": "https://raw.githubusercontent.com/mattpocock/skills/c55ee46073ed923f86ce59a5eb3b6d895095d1b7/skills/engineering/README.md",
-      "sha256": "713826c94f7858c28067238ce6c7021783e4da0dc0beef58a2af72cf75268fda",
-      "bytes": 3840,
-      "id": "mattpocock/skills:skills/engineering/README.md",
-      "review_scope": "fetched-only; not a method evidence claim"
-    },
-    {
-      "repo": "mattpocock/skills",
-      "commit": "c55ee46073ed923f86ce59a5eb3b6d895095d1b7",
-      "path": "skills/engineering/implement/SKILL.md",
-      "url": "https://raw.githubusercontent.com/mattpocock/skills/c55ee46073ed923f86ce59a5eb3b6d895095d1b7/skills/engineering/implement/SKILL.md",
-      "sha256": "6d3fd9e83b8f36e5213854779db49b256a457a7ebb4a503e53fa7dcff696adc3",
-      "bytes": 433,
-      "id": "mattpocock/skills:skills/engineering/implement/SKILL.md",
-      "review_scope": "full-text"
-    },
-    {
-      "repo": "mattpocock/skills",
-      "commit": "c55ee46073ed923f86ce59a5eb3b6d895095d1b7",
-      "path": "skills/engineering/tdd/SKILL.md",
-      "url": "https://raw.githubusercontent.com/mattpocock/skills/c55ee46073ed923f86ce59a5eb3b6d895095d1b7/skills/engineering/tdd/SKILL.md",
-      "sha256": "cb01f66bebfaa25fa1f88e6b7e769cd9fd9f35b1120b8563749820738814c927",
-      "bytes": 3549,
-      "id": "mattpocock/skills:skills/engineering/tdd/SKILL.md",
-      "review_scope": "full-text"
-    },
-    {
-      "repo": "mattpocock/skills",
-      "commit": "c55ee46073ed923f86ce59a5eb3b6d895095d1b7",
-      "path": "skills/productivity/grilling/SKILL.md",
-      "url": "https://raw.githubusercontent.com/mattpocock/skills/c55ee46073ed923f86ce59a5eb3b6d895095d1b7/skills/productivity/grilling/SKILL.md",
-      "sha256": "10ff989e7498b23b5acb49d5048f11dcd906757d2f79c5cdf8a00001381296f2",
-      "bytes": 1987,
-      "id": "mattpocock/skills:skills/productivity/grilling/SKILL.md",
-      "review_scope": "full-text"
-    },
-    {
-      "repo": "mattpocock/skills",
-      "commit": "c55ee46073ed923f86ce59a5eb3b6d895095d1b7",
-      "path": "skills/productivity/writing-for-agents/SKILL.md",
-      "url": "https://raw.githubusercontent.com/mattpocock/skills/c55ee46073ed923f86ce59a5eb3b6d895095d1b7/skills/productivity/writing-for-agents/SKILL.md",
-      "sha256": "551adca942227b44192edba88acd4e8db911f0121ce58ad16944ccf6a896a74a",
-      "bytes": 10886,
-      "id": "mattpocock/skills:skills/productivity/writing-for-agents/SKILL.md",
-      "review_scope": "full-text"
-    },
-    {
-      "repo": "mattpocock/skills",
-      "commit": "c55ee46073ed923f86ce59a5eb3b6d895095d1b7",
-      "path": "LICENSE",
-      "url": "https://raw.githubusercontent.com/mattpocock/skills/c55ee46073ed923f86ce59a5eb3b6d895095d1b7/LICENSE",
-      "sha256": "0e7ac423bf2c6e223b7c5b156f8cf72da49d748e56a1641402c31f22ad07dbb5",
-      "bytes": 1068,
-      "id": "mattpocock/skills:LICENSE",
-      "review_scope": "license-notice-retained"
-    },
-    {
-      "repo": "citypaul/.dotfiles",
-      "commit": "a109f9972bb46671c624fc05752031523e1cf6fc",
-      "path": "claude/.claude/skills/codebase-design/SKILL.md",
-      "url": "https://raw.githubusercontent.com/citypaul/.dotfiles/a109f9972bb46671c624fc05752031523e1cf6fc/claude/.claude/skills/codebase-design/SKILL.md",
-      "sha256": "a166cba4f15d5efef01ec0667c560d1485d578e61ee41fbaaca61098cc1ee219",
-      "bytes": 12351,
-      "id": "citypaul/.dotfiles:claude/.claude/skills/codebase-design/SKILL.md",
-      "review_scope": "full-text"
-    },
-    {
-      "repo": "citypaul/.dotfiles",
-      "commit": "a109f9972bb46671c624fc05752031523e1cf6fc",
-      "path": "claude/.claude/skills/improve-codebase-architecture/SKILL.md",
-      "url": "https://raw.githubusercontent.com/citypaul/.dotfiles/a109f9972bb46671c624fc05752031523e1cf6fc/claude/.claude/skills/improve-codebase-architecture/SKILL.md",
-      "sha256": "d871906c5d7347feebd42fcf2d740b531bfc76e845737ae3941d1ae328911dbf",
-      "bytes": 13158,
-      "id": "citypaul/.dotfiles:claude/.claude/skills/improve-codebase-architecture/SKILL.md",
-      "review_scope": "full-text"
-    },
-    {
-      "repo": "citypaul/.dotfiles",
-      "commit": "a109f9972bb46671c624fc05752031523e1cf6fc",
-      "path": "claude/.claude/skills/structure-codebase/SKILL.md",
-      "url": "https://raw.githubusercontent.com/citypaul/.dotfiles/a109f9972bb46671c624fc05752031523e1cf6fc/claude/.claude/skills/structure-codebase/SKILL.md",
-      "sha256": "4c18739e7d2f46c6ff48fa4e8b8b06e445fe78c8f1720837594a36f930ccf75c",
-      "bytes": 17736,
-      "id": "citypaul/.dotfiles:claude/.claude/skills/structure-codebase/SKILL.md",
-      "review_scope": "full-text"
-    },
-    {
-      "repo": "citypaul/.dotfiles",
-      "commit": "a109f9972bb46671c624fc05752031523e1cf6fc",
-      "path": "claude/.claude/skills/evaluate-existing-solutions/SKILL.md",
-      "url": "https://raw.githubusercontent.com/citypaul/.dotfiles/a109f9972bb46671c624fc05752031523e1cf6fc/claude/.claude/skills/evaluate-existing-solutions/SKILL.md",
-      "sha256": "92ef1ffc20e02b7cc9c45c3228bb37c64c3c0eecb5e86ed5ac271bcf38268d38",
-      "bytes": 14291,
-      "id": "citypaul/.dotfiles:claude/.claude/skills/evaluate-existing-solutions/SKILL.md",
-      "review_scope": "full-text"
-    },
-    {
-      "repo": "citypaul/.dotfiles",
-      "commit": "a109f9972bb46671c624fc05752031523e1cf6fc",
-      "path": "LICENSE",
-      "url": "https://raw.githubusercontent.com/citypaul/.dotfiles/a109f9972bb46671c624fc05752031523e1cf6fc/LICENSE",
-      "sha256": "58dcc6879ff8eb10fc3f0d269c22ada0ac50d25be578f41a6dcbc6be4a31702a",
-      "bytes": 1401,
-      "id": "citypaul/.dotfiles:LICENSE",
-      "review_scope": "license-notice-retained"
-    },
-    {
-      "repo": "arjunprabhulal/agent-skills",
-      "commit": "42dd24080fce6d731d00e2a1134f398c3da4171b",
-      "path": "skills/research/deep-research/SKILL.md",
-      "url": "https://raw.githubusercontent.com/arjunprabhulal/agent-skills/42dd24080fce6d731d00e2a1134f398c3da4171b/skills/research/deep-research/SKILL.md",
-      "sha256": "2646cdf3942d918e84febf020b289fbfb7b5cf601e43ee7e7349e6c5105941c5",
-      "bytes": 5386,
-      "id": "arjunprabhulal/agent-skills:skills/research/deep-research/SKILL.md",
-      "review_scope": "full-text"
-    },
-    {
-      "repo": "arjunprabhulal/agent-skills",
-      "commit": "42dd24080fce6d731d00e2a1134f398c3da4171b",
-      "path": "LICENSE",
-      "url": "https://raw.githubusercontent.com/arjunprabhulal/agent-skills/42dd24080fce6d731d00e2a1134f398c3da4171b/LICENSE",
-      "sha256": "3a9cf254e155282014880e9569b9039bc17ce6a43919df23741cf14d24481244",
-      "bytes": 1072,
-      "id": "arjunprabhulal/agent-skills:LICENSE",
-      "review_scope": "license-notice-retained"
-    },
-    {
-      "repo": "anthropics/skills",
-      "commit": "34040c9c568585f6929bedeaad110ad08f079624",
-      "path": "skills/skill-creator/SKILL.md",
-      "url": "https://raw.githubusercontent.com/anthropics/skills/34040c9c568585f6929bedeaad110ad08f079624/skills/skill-creator/SKILL.md",
-      "sha256": "dcd4803e61e913e6fc27294184cd3a71f09f5e924ff20c8a9a20173e7b3c2bcf",
-      "bytes": 33168,
-      "id": "anthropics/skills:skills/skill-creator/SKILL.md",
-      "review_scope": "full-text"
-    },
-    {
-      "repo": "klittle32/handoff-skill",
-      "commit": "57089b6e1ce61498ec70852e46d41b2f8f12fa00",
-      "path": "SKILL.md",
-      "url": "https://raw.githubusercontent.com/klittle32/handoff-skill/57089b6e1ce61498ec70852e46d41b2f8f12fa00/SKILL.md",
-      "sha256": "964377ed6a2d4ba4ac329c5b51aa74c9ce70fbf089918af01a8a3fc19c7da84b",
-      "bytes": 5336,
-      "id": "klittle32/handoff-skill:SKILL.md",
-      "review_scope": "full-text"
-    },
-    {
-      "repo": "klittle32/handoff-skill",
-      "commit": "57089b6e1ce61498ec70852e46d41b2f8f12fa00",
-      "path": "references/codex.md",
-      "url": "https://raw.githubusercontent.com/klittle32/handoff-skill/57089b6e1ce61498ec70852e46d41b2f8f12fa00/references/codex.md",
-      "sha256": "8820d25b6e1529ef56f69319027096ed2ab2f1352cf88a24b513b96e2d553869",
-      "bytes": 2136,
-      "id": "klittle32/handoff-skill:references/codex.md",
-      "review_scope": "fetched-only; not a method evidence claim"
-    },
-    {
-      "repo": "klittle32/handoff-skill",
-      "commit": "57089b6e1ce61498ec70852e46d41b2f8f12fa00",
-      "path": "LICENSE",
-      "url": "https://raw.githubusercontent.com/klittle32/handoff-skill/57089b6e1ce61498ec70852e46d41b2f8f12fa00/LICENSE",
-      "sha256": "bed1779d08bd5401ef688e275eb46b28ca15c444d4371e30b51968ddc364e46e",
-      "bytes": 1068,
-      "id": "klittle32/handoff-skill:LICENSE",
-      "review_scope": "license-notice-retained"
-    },
-    {
-      "repo": "obra/superpowers",
-      "commit": "5bf4e78011075bcfc0dc295f0724994cd123ee71",
-      "path": "skills/systematic-debugging/SKILL.md",
-      "url": "https://raw.githubusercontent.com/obra/superpowers/5bf4e78011075bcfc0dc295f0724994cd123ee71/skills/systematic-debugging/SKILL.md",
-      "sha256": "808fc5717aa88ad65efff312b11c186294d3e6ee301afb584e2f86599b137787",
-      "bytes": 9465,
-      "id": "obra/superpowers:skills/systematic-debugging/SKILL.md",
-      "review_scope": "full-text"
-    },
-    {
-      "repo": "obra/superpowers",
-      "commit": "5bf4e78011075bcfc0dc295f0724994cd123ee71",
-      "path": "skills/brainstorming/SKILL.md",
-      "url": "https://raw.githubusercontent.com/obra/superpowers/5bf4e78011075bcfc0dc295f0724994cd123ee71/skills/brainstorming/SKILL.md",
-      "sha256": "a32d2255354775aa124855aa7100cf276bea096fff4ebb3a0edf57be216e6c72",
-      "bytes": 17548,
-      "id": "obra/superpowers:skills/brainstorming/SKILL.md",
-      "review_scope": "full-text"
-    },
-    {
-      "repo": "obra/superpowers",
-      "commit": "5bf4e78011075bcfc0dc295f0724994cd123ee71",
-      "path": "LICENSE",
-      "url": "https://raw.githubusercontent.com/obra/superpowers/5bf4e78011075bcfc0dc295f0724994cd123ee71/LICENSE",
-      "sha256": "a37e0e9697144819e1d965176ac4ae5bc3fa02d11e7812036bbcadf6dafe2400",
-      "bytes": 1070,
-      "id": "obra/superpowers:LICENSE",
-      "review_scope": "license-notice-retained"
-    },
-    {
-      "repo": "vercel/ai",
-      "commit": "20dd00abba618d5a516e0fee40ccd3e18a2bd1fb",
-      "path": "skills/adr-skill/SKILL.md",
-      "url": "https://raw.githubusercontent.com/vercel/ai/20dd00abba618d5a516e0fee40ccd3e18a2bd1fb/skills/adr-skill/SKILL.md",
-      "sha256": "98d3ebb3d8298650a647dbda600e4b1955e65d47a6f4e21da152ffa1b5adab99",
-      "bytes": 16491,
-      "id": "vercel/ai:skills/adr-skill/SKILL.md",
-      "review_scope": "full-text"
-    },
-    {
-      "repo": "vercel/ai",
-      "commit": "20dd00abba618d5a516e0fee40ccd3e18a2bd1fb",
-      "path": "LICENSE",
-      "url": "https://raw.githubusercontent.com/vercel/ai/20dd00abba618d5a516e0fee40ccd3e18a2bd1fb/LICENSE",
-      "sha256": "b4f9adb7c568904834d0dd6cc98d16c390d21ca32fc17ae7a267715269bd5529",
-      "bytes": 552,
-      "id": "vercel/ai:LICENSE",
-      "review_scope": "license-notice-retained"
-    },
-    {
-      "repo": "warpdotdev/oz-for-oss",
-      "commit": "a2bb45f231fd56ea28c1b381999d11b277a0b0e2",
-      "path": ".agents/skills/review-spec/SKILL.md",
-      "url": "https://raw.githubusercontent.com/warpdotdev/oz-for-oss/a2bb45f231fd56ea28c1b381999d11b277a0b0e2/.agents/skills/review-spec/SKILL.md",
-      "sha256": "216edc47672a6bc922d2c4dde3b4a53413da723aec4681401119648445487519",
-      "bytes": 7697,
-      "id": "warpdotdev/oz-for-oss:.agents/skills/review-spec/SKILL.md",
-      "review_scope": "full-text"
-    },
-    {
-      "repo": "warpdotdev/oz-for-oss",
-      "commit": "a2bb45f231fd56ea28c1b381999d11b277a0b0e2",
-      "path": "LICENSE",
-      "url": "https://raw.githubusercontent.com/warpdotdev/oz-for-oss/a2bb45f231fd56ea28c1b381999d11b277a0b0e2/LICENSE",
-      "sha256": "9a10f320256635c6a2b58f9894b1f453e404142d07a6125ad788a3afbd7a7379",
-      "bytes": 1082,
-      "id": "warpdotdev/oz-for-oss:LICENSE",
-      "review_scope": "license-notice-retained"
-    },
-    {
-      "repo": "Fission-AI/OpenSpec",
-      "commit": "bae58cf61479986431bb798acbe5a688a591c18c",
-      "path": "README.md",
-      "url": "https://raw.githubusercontent.com/Fission-AI/OpenSpec/bae58cf61479986431bb798acbe5a688a591c18c/README.md",
-      "sha256": "8dfb6463a17792ef80b574b46850ae7c30fc4bae81326ef0bc0506030eda5c15",
-      "bytes": 11520,
-      "id": "Fission-AI/OpenSpec:README.md",
-      "review_scope": "fetched-only; not a method evidence claim"
-    },
-    {
-      "repo": "Fission-AI/OpenSpec",
-      "commit": "bae58cf61479986431bb798acbe5a688a591c18c",
-      "path": "docs/concepts.md",
-      "url": "https://raw.githubusercontent.com/Fission-AI/OpenSpec/bae58cf61479986431bb798acbe5a688a591c18c/docs/concepts.md",
-      "sha256": "370f8ef1a1142cd1d250588f4a27f740e4fda66c6e4e15f68bbfcb86c47cf0b7",
-      "bytes": 25013,
-      "id": "Fission-AI/OpenSpec:docs/concepts.md",
-      "review_scope": "selected-lines",
-      "reviewed_lines": [
-        [
-          1,
-          135
-        ],
-        [
-          285,
-          408
-        ]
-      ]
-    },
-    {
-      "repo": "Fission-AI/OpenSpec",
-      "commit": "bae58cf61479986431bb798acbe5a688a591c18c",
-      "path": "LICENSE",
-      "url": "https://raw.githubusercontent.com/Fission-AI/OpenSpec/bae58cf61479986431bb798acbe5a688a591c18c/LICENSE",
-      "sha256": "c3c7235bea1214ab62df643473975c2e8b8848f528901a976693f7d069713e64",
-      "bytes": 1079,
-      "id": "Fission-AI/OpenSpec:LICENSE",
-      "review_scope": "license-notice-retained"
-    },
-    {
-      "repo": "github/spec-kit",
-      "commit": "d4229c071c7ea3885b43e8a7739847300f618f13",
-      "path": "README.md",
-      "url": "https://raw.githubusercontent.com/github/spec-kit/d4229c071c7ea3885b43e8a7739847300f618f13/README.md",
-      "sha256": "e00aa27eab1c43e6e43b957adc79d458c92604247a5e6116c1f58a4f736aa6c4",
-      "bytes": 8492,
-      "id": "github/spec-kit:README.md",
-      "review_scope": "fetched-only; not a method evidence claim"
-    },
-    {
-      "repo": "github/spec-kit",
-      "commit": "d4229c071c7ea3885b43e8a7739847300f618f13",
-      "path": "spec-driven.md",
-      "url": "https://raw.githubusercontent.com/github/spec-kit/d4229c071c7ea3885b43e8a7739847300f618f13/spec-driven.md",
-      "sha256": "1517eba9868e7066541ffa484009d5eb9c7d8d04bf740dbfd86e5e88c396f0c6",
-      "bytes": 26229,
-      "id": "github/spec-kit:spec-driven.md",
-      "review_scope": "selected-lines",
-      "reviewed_lines": [
-        [
-          1,
-          103
-        ],
-        [
-          165,
-          262
-        ]
-      ]
-    },
-    {
-      "repo": "github/spec-kit",
-      "commit": "d4229c071c7ea3885b43e8a7739847300f618f13",
-      "path": "LICENSE",
-      "url": "https://raw.githubusercontent.com/github/spec-kit/d4229c071c7ea3885b43e8a7739847300f618f13/LICENSE",
-      "sha256": "2510b446bc1f0cf9702453075d20cd88631e20e5642658edb7325d9c1eb534f7",
-      "bytes": 1060,
-      "id": "github/spec-kit:LICENSE",
-      "review_scope": "license-notice-retained"
-    },
-    {
-      "repo": "anthropics/skills",
-      "commit": "34040c9c568585f6929bedeaad110ad08f079624",
-      "path": "skills/skill-creator/LICENSE.txt",
-      "url": "https://raw.githubusercontent.com/anthropics/skills/34040c9c568585f6929bedeaad110ad08f079624/skills/skill-creator/LICENSE.txt",
-      "sha256": "bc6b3af2f331cbc7fb0da1344efb2cbe5877a31498b4d70dbc7000f3405a1362",
-      "bytes": 11345,
-      "id": "anthropics/skills:skills/skill-creator/LICENSE.txt",
-      "review_scope": "license-notice-retained"
-    },
-    {
-      "repo": "anthropics/skills",
-      "commit": "34040c9c568585f6929bedeaad110ad08f079624",
-      "path": "skills/skill-creator/agents/analyzer.md",
-      "url": "https://raw.githubusercontent.com/anthropics/skills/34040c9c568585f6929bedeaad110ad08f079624/skills/skill-creator/agents/analyzer.md",
-      "sha256": "bf68f4cac5a56c673a928c2e6d619586c5b93ea364026ab37547772cb45a663a",
-      "bytes": 10376,
-      "id": "anthropics/skills:skills/skill-creator/agents/analyzer.md",
-      "review_scope": "full-text",
-      "reviewed_date": "2026-11-16",
-      "review_note": "Previously fetched-only; read in full for method-review restoration. Source content and hash unchanged."
-    },
-    {
-      "repo": "anthropics/skills",
-      "commit": "34040c9c568585f6929bedeaad110ad08f079624",
-      "path": "skills/skill-creator/agents/comparator.md",
-      "url": "https://raw.githubusercontent.com/anthropics/skills/34040c9c568585f6929bedeaad110ad08f079624/skills/skill-creator/agents/comparator.md",
-      "sha256": "fe1fc9787c495d864c5d6eada47396478572325fde1b33a96d78bf4b849b7a3e",
-      "bytes": 7287,
-      "id": "anthropics/skills:skills/skill-creator/agents/comparator.md",
-      "review_scope": "full-text",
-      "reviewed_lines": [
-        [
-          1,
-          105
-        ]
-      ]
-    },
-    {
-      "repo": "anthropics/skills",
-      "commit": "34040c9c568585f6929bedeaad110ad08f079624",
-      "path": "skills/skill-creator/agents/grader.md",
-      "url": "https://raw.githubusercontent.com/anthropics/skills/34040c9c568585f6929bedeaad110ad08f079624/skills/skill-creator/agents/grader.md",
-      "sha256": "57134da0c1a4eea33fbd74a1c9c44aa814f07d6bc64de303edb586f941e5d21a",
-      "bytes": 9049,
-      "id": "anthropics/skills:skills/skill-creator/agents/grader.md",
-      "review_scope": "full-text",
-      "reviewed_lines": [
-        [
-          1,
-          105
-        ]
-      ]
-    },
-    {
-      "repo": "anthropics/skills",
-      "commit": "34040c9c568585f6929bedeaad110ad08f079624",
-      "path": "skills/skill-creator/references/schemas.md",
-      "url": "https://raw.githubusercontent.com/anthropics/skills/34040c9c568585f6929bedeaad110ad08f079624/skills/skill-creator/references/schemas.md",
-      "sha256": "8e8876180a8989b406a4d3edddf875b04cdfd5805cc8616686d552b11ce4455f",
-      "bytes": 12061,
-      "id": "anthropics/skills:skills/skill-creator/references/schemas.md",
-      "review_scope": "fetched-only; not a method evidence claim"
-    },
-    {
-      "repo": "citypaul/.dotfiles",
-      "commit": "a109f9972bb46671c624fc05752031523e1cf6fc",
-      "path": "claude/.claude/skills/codebase-design/LICENSE",
-      "url": "https://raw.githubusercontent.com/citypaul/.dotfiles/a109f9972bb46671c624fc05752031523e1cf6fc/claude/.claude/skills/codebase-design/LICENSE",
-      "sha256": "d9d9d588b8bf8867acb9f0a9f8f5058e00ee61544c95491466eac12e98b1fd9d",
-      "bytes": 1374,
-      "id": "citypaul/.dotfiles:claude/.claude/skills/codebase-design/LICENSE",
-      "review_scope": "license-notice-retained"
-    },
-    {
-      "repo": "citypaul/.dotfiles",
-      "commit": "a109f9972bb46671c624fc05752031523e1cf6fc",
-      "path": "claude/.claude/skills/codebase-design/references/deepening.md",
-      "url": "https://raw.githubusercontent.com/citypaul/.dotfiles/a109f9972bb46671c624fc05752031523e1cf6fc/claude/.claude/skills/codebase-design/references/deepening.md",
-      "sha256": "13f26fc3232187e7ffb2ef099c07591b8e94a93a4c32e5ccae96a58162e85f0f",
-      "bytes": 7210,
-      "id": "citypaul/.dotfiles:claude/.claude/skills/codebase-design/references/deepening.md",
-      "review_scope": "full-text"
-    },
-    {
-      "repo": "citypaul/.dotfiles",
-      "commit": "a109f9972bb46671c624fc05752031523e1cf6fc",
-      "path": "claude/.claude/skills/codebase-design/references/design-it-twice.md",
-      "url": "https://raw.githubusercontent.com/citypaul/.dotfiles/a109f9972bb46671c624fc05752031523e1cf6fc/claude/.claude/skills/codebase-design/references/design-it-twice.md",
-      "sha256": "c12c4af60f80b88c40194d731fb1d2d882331781335b7de9b2454c95e2983213",
-      "bytes": 4350,
-      "id": "citypaul/.dotfiles:claude/.claude/skills/codebase-design/references/design-it-twice.md",
-      "review_scope": "full-text"
-    },
-    {
-      "repo": "citypaul/.dotfiles",
-      "commit": "a109f9972bb46671c624fc05752031523e1cf6fc",
-      "path": "claude/.claude/skills/codebase-design/references/source-notes.md",
-      "url": "https://raw.githubusercontent.com/citypaul/.dotfiles/a109f9972bb46671c624fc05752031523e1cf6fc/claude/.claude/skills/codebase-design/references/source-notes.md",
-      "sha256": "98197cd65cc39849bac14fa0609b0fcc2697d15210fe90f0941cdbc2a61f556b",
-      "bytes": 4485,
-      "id": "citypaul/.dotfiles:claude/.claude/skills/codebase-design/references/source-notes.md",
-      "review_scope": "fetched-only; not a method evidence claim"
-    },
-    {
-      "repo": "citypaul/.dotfiles",
-      "commit": "a109f9972bb46671c624fc05752031523e1cf6fc",
-      "path": "claude/.claude/skills/evaluate-existing-solutions/assets/solution-decision-template.md",
-      "url": "https://raw.githubusercontent.com/citypaul/.dotfiles/a109f9972bb46671c624fc05752031523e1cf6fc/claude/.claude/skills/evaluate-existing-solutions/assets/solution-decision-template.md",
-      "sha256": "fdbc008f0554c47fd74377efc795517922b7e9e7485644d13de957c96c0d2a7c",
-      "bytes": 2598,
-      "id": "citypaul/.dotfiles:claude/.claude/skills/evaluate-existing-solutions/assets/solution-decision-template.md",
-      "review_scope": "fetched-only; not a method evidence claim"
-    },
-    {
-      "repo": "citypaul/.dotfiles",
-      "commit": "a109f9972bb46671c624fc05752031523e1cf6fc",
-      "path": "claude/.claude/skills/evaluate-existing-solutions/references/evaluation-dimensions.md",
-      "url": "https://raw.githubusercontent.com/citypaul/.dotfiles/a109f9972bb46671c624fc05752031523e1cf6fc/claude/.claude/skills/evaluate-existing-solutions/references/evaluation-dimensions.md",
-      "sha256": "dc38f8e935df376871ecffe821eea793093998ba1738af7c553f3f5aed01fea7",
-      "bytes": 3875,
-      "id": "citypaul/.dotfiles:claude/.claude/skills/evaluate-existing-solutions/references/evaluation-dimensions.md",
-      "review_scope": "full-text"
-    },
-    {
-      "repo": "citypaul/.dotfiles",
-      "commit": "a109f9972bb46671c624fc05752031523e1cf6fc",
-      "path": "claude/.claude/skills/evaluate-existing-solutions/references/evidence-and-currentness.md",
-      "url": "https://raw.githubusercontent.com/citypaul/.dotfiles/a109f9972bb46671c624fc05752031523e1cf6fc/claude/.claude/skills/evaluate-existing-solutions/references/evidence-and-currentness.md",
-      "sha256": "63cc8413bbb069e36abe6cd51f5f7fce58edececa49dbca4b6e174379b0e1f6c",
-      "bytes": 5096,
-      "id": "citypaul/.dotfiles:claude/.claude/skills/evaluate-existing-solutions/references/evidence-and-currentness.md",
-      "review_scope": "full-text"
-    },
-    {
-      "repo": "citypaul/.dotfiles",
-      "commit": "a109f9972bb46671c624fc05752031523e1cf6fc",
-      "path": "claude/.claude/skills/improve-codebase-architecture/LICENSE",
-      "url": "https://raw.githubusercontent.com/citypaul/.dotfiles/a109f9972bb46671c624fc05752031523e1cf6fc/claude/.claude/skills/improve-codebase-architecture/LICENSE",
-      "sha256": "dd3e645a830e28962f0fc7669fca8b7038fbe90ebf643104210e43ecd0e2b3e8",
-      "bytes": 1420,
-      "id": "citypaul/.dotfiles:claude/.claude/skills/improve-codebase-architecture/LICENSE",
-      "review_scope": "license-notice-retained"
-    },
-    {
-      "repo": "citypaul/.dotfiles",
-      "commit": "a109f9972bb46671c624fc05752031523e1cf6fc",
-      "path": "claude/.claude/skills/improve-codebase-architecture/references/html-report.md",
-      "url": "https://raw.githubusercontent.com/citypaul/.dotfiles/a109f9972bb46671c624fc05752031523e1cf6fc/claude/.claude/skills/improve-codebase-architecture/references/html-report.md",
-      "sha256": "fde516fdefb90808b49b54d15e75ec795aca398f253f061d55a0c129e83937ac",
-      "bytes": 13317,
-      "id": "citypaul/.dotfiles:claude/.claude/skills/improve-codebase-architecture/references/html-report.md",
-      "review_scope": "fetched-only; not a method evidence claim"
-    },
-    {
-      "repo": "citypaul/.dotfiles",
-      "commit": "a109f9972bb46671c624fc05752031523e1cf6fc",
-      "path": "claude/.claude/skills/improve-codebase-architecture/references/source-notes.md",
-      "url": "https://raw.githubusercontent.com/citypaul/.dotfiles/a109f9972bb46671c624fc05752031523e1cf6fc/claude/.claude/skills/improve-codebase-architecture/references/source-notes.md",
-      "sha256": "e64de92b0fb3d8cfede11a2bfd3e69b7aee2138b2921651bf3d2c834acbe973c",
-      "bytes": 3835,
-      "id": "citypaul/.dotfiles:claude/.claude/skills/improve-codebase-architecture/references/source-notes.md",
-      "review_scope": "fetched-only; not a method evidence claim"
-    },
-    {
-      "repo": "citypaul/.dotfiles",
-      "commit": "a109f9972bb46671c624fc05752031523e1cf6fc",
-      "path": "claude/.claude/skills/structure-codebase/references/backend-patterns.md",
-      "url": "https://raw.githubusercontent.com/citypaul/.dotfiles/a109f9972bb46671c624fc05752031523e1cf6fc/claude/.claude/skills/structure-codebase/references/backend-patterns.md",
-      "sha256": "e353119da4225f80d5bbc2d23d20f6748a43ccd1d2b7a958cd27e93363d27382",
-      "bytes": 8816,
-      "id": "citypaul/.dotfiles:claude/.claude/skills/structure-codebase/references/backend-patterns.md",
-      "review_scope": "full-text"
-    },
-    {
-      "repo": "citypaul/.dotfiles",
-      "commit": "a109f9972bb46671c624fc05752031523e1cf6fc",
-      "path": "claude/.claude/skills/structure-codebase/references/enforcement-and-migration.md",
-      "url": "https://raw.githubusercontent.com/citypaul/.dotfiles/a109f9972bb46671c624fc05752031523e1cf6fc/claude/.claude/skills/structure-codebase/references/enforcement-and-migration.md",
-      "sha256": "7f87f026d33e4c9f7336775c9d9750db34b07dbda00b75624e7e9bd22bc7a511",
-      "bytes": 7289,
-      "id": "citypaul/.dotfiles:claude/.claude/skills/structure-codebase/references/enforcement-and-migration.md",
-      "review_scope": "full-text"
-    },
-    {
-      "repo": "citypaul/.dotfiles",
-      "commit": "a109f9972bb46671c624fc05752031523e1cf6fc",
-      "path": "claude/.claude/skills/structure-codebase/references/frontend-patterns.md",
-      "url": "https://raw.githubusercontent.com/citypaul/.dotfiles/a109f9972bb46671c624fc05752031523e1cf6fc/claude/.claude/skills/structure-codebase/references/frontend-patterns.md",
-      "sha256": "d54b1e50e258e9cfe69d903369ab6794e7d29ed012f49ff8ec97c32ed469a3d7",
-      "bytes": 12146,
-      "id": "citypaul/.dotfiles:claude/.claude/skills/structure-codebase/references/frontend-patterns.md",
-      "review_scope": "full-text"
-    },
-    {
-      "repo": "citypaul/.dotfiles",
-      "commit": "a109f9972bb46671c624fc05752031523e1cf6fc",
-      "path": "claude/.claude/skills/structure-codebase/references/research-notes.md",
-      "url": "https://raw.githubusercontent.com/citypaul/.dotfiles/a109f9972bb46671c624fc05752031523e1cf6fc/claude/.claude/skills/structure-codebase/references/research-notes.md",
-      "sha256": "80fd63c41f78002238b489670133ac8a20147cb35dcb52e62a611efbf9300372",
-      "bytes": 5600,
-      "id": "citypaul/.dotfiles:claude/.claude/skills/structure-codebase/references/research-notes.md",
-      "review_scope": "fetched-only; not a method evidence claim"
-    },
-    {
-      "repo": "citypaul/.dotfiles",
-      "commit": "a109f9972bb46671c624fc05752031523e1cf6fc",
-      "path": "claude/.claude/skills/structure-codebase/references/visible-hexagon.md",
-      "url": "https://raw.githubusercontent.com/citypaul/.dotfiles/a109f9972bb46671c624fc05752031523e1cf6fc/claude/.claude/skills/structure-codebase/references/visible-hexagon.md",
-      "sha256": "12202079d1149fbfe8f0a14936a77171d801dc1d0080b1e6154b51d399018d20",
-      "bytes": 9970,
-      "id": "citypaul/.dotfiles:claude/.claude/skills/structure-codebase/references/visible-hexagon.md",
-      "review_scope": "full-text"
-    },
-    {
-      "repo": "klittle32/handoff-skill",
-      "commit": "57089b6e1ce61498ec70852e46d41b2f8f12fa00",
-      "path": "references/destinations.md",
-      "url": "https://raw.githubusercontent.com/klittle32/handoff-skill/57089b6e1ce61498ec70852e46d41b2f8f12fa00/references/destinations.md",
-      "sha256": "b3ad617976742ca9bd4cc2bdaa8dcd634d9af1ca33776cc7b6761cd6d078b703",
-      "bytes": 2124,
-      "id": "klittle32/handoff-skill:references/destinations.md",
-      "review_scope": "full-text"
-    },
-    {
-      "repo": "klittle32/handoff-skill",
-      "commit": "57089b6e1ce61498ec70852e46d41b2f8f12fa00",
-      "path": "references/template.md",
-      "url": "https://raw.githubusercontent.com/klittle32/handoff-skill/57089b6e1ce61498ec70852e46d41b2f8f12fa00/references/template.md",
-      "sha256": "d213991def304301da32e1ade6e63fe6e36055ea43fb82d72bd76b84238696d6",
-      "bytes": 2214,
-      "id": "klittle32/handoff-skill:references/template.md",
-      "review_scope": "full-text"
-    },
-    {
-      "repo": "klittle32/handoff-skill",
-      "commit": "57089b6e1ce61498ec70852e46d41b2f8f12fa00",
-      "path": "workflows/Handoff.md",
-      "url": "https://raw.githubusercontent.com/klittle32/handoff-skill/57089b6e1ce61498ec70852e46d41b2f8f12fa00/workflows/Handoff.md",
-      "sha256": "03fffdd44bf3b4ae22a2709b3511df3d4fabf869dcb1bf1fc6fb3908c4124c3f",
-      "bytes": 3017,
-      "id": "klittle32/handoff-skill:workflows/Handoff.md",
-      "review_scope": "full-text"
-    },
-    {
-      "repo": "mattpocock/skills",
-      "commit": "c55ee46073ed923f86ce59a5eb3b6d895095d1b7",
-      "path": "skills/engineering/domain-modeling/ADR-FORMAT.md",
-      "url": "https://raw.githubusercontent.com/mattpocock/skills/c55ee46073ed923f86ce59a5eb3b6d895095d1b7/skills/engineering/domain-modeling/ADR-FORMAT.md",
-      "sha256": "944c92aa790e8fbdc9199640b170979abb8a34ba8d0fe18c2a01a63bce140ca0",
-      "bytes": 2733,
-      "id": "mattpocock/skills:skills/engineering/domain-modeling/ADR-FORMAT.md",
-      "review_scope": "full-text"
-    },
-    {
-      "repo": "mattpocock/skills",
-      "commit": "c55ee46073ed923f86ce59a5eb3b6d895095d1b7",
-      "path": "skills/engineering/domain-modeling/CONTEXT-FORMAT.md",
-      "url": "https://raw.githubusercontent.com/mattpocock/skills/c55ee46073ed923f86ce59a5eb3b6d895095d1b7/skills/engineering/domain-modeling/CONTEXT-FORMAT.md",
-      "sha256": "17ab16ce783e4d2801ee52fd9acdf550cbf44de65ae76797a93943bbedf22a13",
-      "bytes": 2290,
-      "id": "mattpocock/skills:skills/engineering/domain-modeling/CONTEXT-FORMAT.md",
-      "review_scope": "full-text"
-    },
-    {
-      "repo": "mattpocock/skills",
-      "commit": "c55ee46073ed923f86ce59a5eb3b6d895095d1b7",
-      "path": "skills/engineering/prototype/LOGIC.md",
-      "url": "https://raw.githubusercontent.com/mattpocock/skills/c55ee46073ed923f86ce59a5eb3b6d895095d1b7/skills/engineering/prototype/LOGIC.md",
-      "sha256": "f61c7d249e786a79ef289018901c348271e1798dd0b0bc5607b5c6f4d4a01ab9",
-      "bytes": 6036,
-      "id": "mattpocock/skills:skills/engineering/prototype/LOGIC.md",
-      "review_scope": "full-text"
-    },
-    {
-      "repo": "mattpocock/skills",
-      "commit": "c55ee46073ed923f86ce59a5eb3b6d895095d1b7",
-      "path": "skills/engineering/prototype/UI.md",
-      "url": "https://raw.githubusercontent.com/mattpocock/skills/c55ee46073ed923f86ce59a5eb3b6d895095d1b7/skills/engineering/prototype/UI.md",
-      "sha256": "723211e878acbc7b6ff09755263f3295cde724ba902ff0064da41eed51d45ad3",
-      "bytes": 6913,
-      "id": "mattpocock/skills:skills/engineering/prototype/UI.md",
-      "review_scope": "full-text"
-    },
-    {
-      "repo": "mattpocock/skills",
-      "commit": "c55ee46073ed923f86ce59a5eb3b6d895095d1b7",
-      "path": "skills/engineering/tdd/mocking.md",
-      "url": "https://raw.githubusercontent.com/mattpocock/skills/c55ee46073ed923f86ce59a5eb3b6d895095d1b7/skills/engineering/tdd/mocking.md",
-      "sha256": "3ceb807fdf4a47d6a93d4d9a891e5ba6d362a6247bd08adc451feebfc17361ef",
-      "bytes": 1481,
-      "id": "mattpocock/skills:skills/engineering/tdd/mocking.md",
-      "review_scope": "full-text"
-    },
-    {
-      "repo": "mattpocock/skills",
-      "commit": "c55ee46073ed923f86ce59a5eb3b6d895095d1b7",
-      "path": "skills/engineering/tdd/tests.md",
-      "url": "https://raw.githubusercontent.com/mattpocock/skills/c55ee46073ed923f86ce59a5eb3b6d895095d1b7/skills/engineering/tdd/tests.md",
-      "sha256": "859f9e592c188fda4fc7277dd180e4ce9c7a2e13f6efe1f6f29eccc9d28c106a",
-      "bytes": 2214,
-      "id": "mattpocock/skills:skills/engineering/tdd/tests.md",
-      "review_scope": "full-text"
-    },
-    {
-      "repo": "mattpocock/skills",
-      "commit": "c55ee46073ed923f86ce59a5eb3b6d895095d1b7",
-      "path": "skills/productivity/writing-for-agents/SKILL-MECHANICS.md",
-      "url": "https://raw.githubusercontent.com/mattpocock/skills/c55ee46073ed923f86ce59a5eb3b6d895095d1b7/skills/productivity/writing-for-agents/SKILL-MECHANICS.md",
-      "sha256": "c768e6307c7c10728c401c213f2c4ba71c542127eeb7ad2956aabd15a0fa0059",
-      "bytes": 2629,
-      "id": "mattpocock/skills:skills/productivity/writing-for-agents/SKILL-MECHANICS.md",
-      "review_scope": "full-text"
-    },
-    {
-      "repo": "obra/superpowers",
-      "commit": "5bf4e78011075bcfc0dc295f0724994cd123ee71",
-      "path": "skills/systematic-debugging/condition-based-waiting.md",
-      "url": "https://raw.githubusercontent.com/obra/superpowers/5bf4e78011075bcfc0dc295f0724994cd123ee71/skills/systematic-debugging/condition-based-waiting.md",
-      "sha256": "e89fec8400d6cd50f43407cec9fab50976ba4d55d0ec2eb51c0bd68036b54c26",
-      "bytes": 3516,
-      "id": "obra/superpowers:skills/systematic-debugging/condition-based-waiting.md",
-      "review_scope": "full-text"
-    },
-    {
-      "repo": "obra/superpowers",
-      "commit": "5bf4e78011075bcfc0dc295f0724994cd123ee71",
-      "path": "skills/systematic-debugging/defense-in-depth.md",
-      "url": "https://raw.githubusercontent.com/obra/superpowers/5bf4e78011075bcfc0dc295f0724994cd123ee71/skills/systematic-debugging/defense-in-depth.md",
-      "sha256": "1e175fb86fc357e58c6aebf5441e481e1b7868b4380c0456b63a17eefbd18ba7",
-      "bytes": 3650,
-      "id": "obra/superpowers:skills/systematic-debugging/defense-in-depth.md",
-      "review_scope": "full-text"
-    },
-    {
-      "repo": "obra/superpowers",
-      "commit": "5bf4e78011075bcfc0dc295f0724994cd123ee71",
-      "path": "skills/systematic-debugging/root-cause-tracing.md",
-      "url": "https://raw.githubusercontent.com/obra/superpowers/5bf4e78011075bcfc0dc295f0724994cd123ee71/skills/systematic-debugging/root-cause-tracing.md",
-      "sha256": "75b933b6a8c40bdb2031b10f21654395b56ec6ab6bc7b018c18d3fe57aeb7fb8",
-      "bytes": 5321,
-      "id": "obra/superpowers:skills/systematic-debugging/root-cause-tracing.md",
-      "review_scope": "full-text"
-    },
-    {
-      "repo": "citypaul/.dotfiles",
-      "commit": "a109f9972bb46671c624fc05752031523e1cf6fc",
-      "path": "claude/.claude/skills/expectations/SKILL.md",
-      "url": "https://raw.githubusercontent.com/citypaul/.dotfiles/a109f9972bb46671c624fc05752031523e1cf6fc/claude/.claude/skills/expectations/SKILL.md",
-      "sha256": "cef87ff03be3937692db9d7f61051fcce15a6114853896a61d15290048e59e79",
-      "bytes": 4695,
-      "id": "citypaul/.dotfiles:claude/.claude/skills/expectations/SKILL.md",
-      "review_scope": "full-text"
-    },
-    {
-      "repo": "citypaul/.dotfiles",
-      "commit": "a109f9972bb46671c624fc05752031523e1cf6fc",
-      "path": "claude/.claude/skills/ubiquitous-language/SKILL.md",
-      "url": "https://raw.githubusercontent.com/citypaul/.dotfiles/a109f9972bb46671c624fc05752031523e1cf6fc/claude/.claude/skills/ubiquitous-language/SKILL.md",
-      "sha256": "264b373ebf579bbb8c881030c234fdf63e2bd67b56932b7e02970c691a73d241",
-      "bytes": 9573,
-      "id": "citypaul/.dotfiles:claude/.claude/skills/ubiquitous-language/SKILL.md",
-      "review_scope": "full-text"
-    },
-    {
-      "repo": "citypaul/.dotfiles",
-      "commit": "a109f9972bb46671c624fc05752031523e1cf6fc",
-      "path": "claude/.claude/skills/api-design/SKILL.md",
-      "url": "https://raw.githubusercontent.com/citypaul/.dotfiles/a109f9972bb46671c624fc05752031523e1cf6fc/claude/.claude/skills/api-design/SKILL.md",
-      "sha256": "edd44e35550b03b4c9c85814d51db5a86f27f39cab8ce0d6a6f13480b4857429",
-      "bytes": 24582,
-      "id": "citypaul/.dotfiles:claude/.claude/skills/api-design/SKILL.md",
-      "review_scope": "full-text"
-    },
-    {
-      "repo": "citypaul/.dotfiles",
-      "commit": "a109f9972bb46671c624fc05752031523e1cf6fc",
-      "path": "claude/.claude/skills/api-design/resources/api-evolution.md",
-      "url": "https://raw.githubusercontent.com/citypaul/.dotfiles/a109f9972bb46671c624fc05752031523e1cf6fc/claude/.claude/skills/api-design/resources/api-evolution.md",
-      "sha256": "02d8699f579280abd104d55b745627401328fc7e34ccf104120833fdf67ceb83",
-      "bytes": 6096,
-      "id": "citypaul/.dotfiles:claude/.claude/skills/api-design/resources/api-evolution.md",
-      "review_scope": "full-text"
-    },
-    {
-      "repo": "citypaul/.dotfiles",
-      "commit": "a109f9972bb46671c624fc05752031523e1cf6fc",
-      "path": "claude/.claude/skills/api-design/resources/api-security.md",
-      "url": "https://raw.githubusercontent.com/citypaul/.dotfiles/a109f9972bb46671c624fc05752031523e1cf6fc/claude/.claude/skills/api-design/resources/api-security.md",
-      "sha256": "e4dc8d1d02c3bc889470174a30bca078c5ea535b7883201d9551963d6b341509",
-      "bytes": 13933,
-      "id": "citypaul/.dotfiles:claude/.claude/skills/api-design/resources/api-security.md",
-      "review_scope": "full-text"
-    },
-    {
-      "repo": "citypaul/.dotfiles",
-      "commit": "a109f9972bb46671c624fc05752031523e1cf6fc",
-      "path": "claude/.claude/skills/api-design/resources/source-notes.md",
-      "url": "https://raw.githubusercontent.com/citypaul/.dotfiles/a109f9972bb46671c624fc05752031523e1cf6fc/claude/.claude/skills/api-design/resources/source-notes.md",
-      "sha256": "105ad55a5e409094c2fe40a9d0186b0b8cbf7c93682ccf20080734863517003d",
-      "bytes": 2465,
-      "id": "citypaul/.dotfiles:claude/.claude/skills/api-design/resources/source-notes.md",
-      "review_scope": "full-text"
-    },
-    {
-      "repo": "citypaul/.dotfiles",
-      "commit": "a109f9972bb46671c624fc05752031523e1cf6fc",
-      "path": "claude/.claude/skills/api-design/LICENSE",
-      "url": "https://raw.githubusercontent.com/citypaul/.dotfiles/a109f9972bb46671c624fc05752031523e1cf6fc/claude/.claude/skills/api-design/LICENSE",
-      "sha256": "a2dfc0a7fea3677d6100fcabffcf9a6e2d252eab47eaf7fadbf4432d56db411a",
-      "bytes": 1385,
-      "id": "citypaul/.dotfiles:claude/.claude/skills/api-design/LICENSE",
-      "review_scope": "license-notice-retained"
-    },
-    {
-      "id": "Fission-AI/OpenSpec:skills/openspec-archive-change/SKILL.md",
-      "repo": "Fission-AI/OpenSpec",
-      "commit": "bae58cf61479986431bb798acbe5a688a591c18c",
-      "path": "skills/openspec-archive-change/SKILL.md",
-      "url": "https://raw.githubusercontent.com/Fission-AI/OpenSpec/bae58cf61479986431bb798acbe5a688a591c18c/skills/openspec-archive-change/SKILL.md",
-      "sha256": "a2d9c762a8a4398fbea6fec3a9addf0bd11df1f6efe66e66a9d8cf22581dde07",
-      "bytes": 14835,
-      "review_scope": "selected-lines",
-      "reviewed_lines": [
-        [
-          66,
-          202
-        ]
-      ],
-      "observed_date": "2026-09-21"
-    },
-    {
-      "id": "Fission-AI/OpenSpec:skills/openspec-bulk-archive-change/SKILL.md",
-      "repo": "Fission-AI/OpenSpec",
-      "commit": "bae58cf61479986431bb798acbe5a688a591c18c",
-      "path": "skills/openspec-bulk-archive-change/SKILL.md",
-      "url": "https://raw.githubusercontent.com/Fission-AI/OpenSpec/bae58cf61479986431bb798acbe5a688a591c18c/skills/openspec-bulk-archive-change/SKILL.md",
-      "sha256": "4e81622bf760c8256cbf9b6965dce2eb3bd8675cbc525ffba857be698709601f",
-      "bytes": 21327,
-      "review_scope": "selected-lines",
-      "reviewed_lines": [
-        [
-          75,
-          145
-        ]
-      ],
-      "observed_date": "2026-09-21"
-    },
-    {
-      "id": "gsd-build/get-shit-done:get-shit-done/workflows/cleanup.md",
-      "repo": "gsd-build/get-shit-done",
-      "commit": "bdcaab2c752d9a33a1a1ca9acf3a3c81fb991815",
-      "path": "get-shit-done/workflows/cleanup.md",
-      "url": "https://raw.githubusercontent.com/gsd-build/get-shit-done/bdcaab2c752d9a33a1a1ca9acf3a3c81fb991815/get-shit-done/workflows/cleanup.md",
-      "sha256": "e4b60b8cba8d24cc8afdaa3f6fe9f2db25c25708c0b52d7f87b2943464225692",
-      "bytes": 3814,
-      "review_scope": "full-text",
-      "observed_date": "2026-09-21"
-    },
-    {
-      "id": "gsd-build/get-shit-done:get-shit-done/workflows/complete-milestone.md",
-      "repo": "gsd-build/get-shit-done",
-      "commit": "bdcaab2c752d9a33a1a1ca9acf3a3c81fb991815",
-      "path": "get-shit-done/workflows/complete-milestone.md",
-      "url": "https://raw.githubusercontent.com/gsd-build/get-shit-done/bdcaab2c752d9a33a1a1ca9acf3a3c81fb991815/get-shit-done/workflows/complete-milestone.md",
-      "sha256": "5c8654ee7e2435808e1851e8784c56896c9585af459e560752ebc1d4b9e47b47",
-      "bytes": 25381,
-      "review_scope": "selected-lines",
-      "reviewed_lines": [
-        [
-          17,
-          36
-        ],
-        [
-          410,
-          450
-        ]
-      ],
-      "observed_date": "2026-09-21"
-    },
-    {
-      "id": "gsd-build/get-shit-done:LICENSE",
-      "repo": "gsd-build/get-shit-done",
-      "commit": "bdcaab2c752d9a33a1a1ca9acf3a3c81fb991815",
-      "path": "LICENSE",
-      "url": "https://raw.githubusercontent.com/gsd-build/get-shit-done/bdcaab2c752d9a33a1a1ca9acf3a3c81fb991815/LICENSE",
-      "sha256": "af0d31f2550b534c14251e14020f3378cf17bd21af7660e7d7b1a2ead4fcdfb4",
-      "bytes": 1075,
-      "review_scope": "license-retained",
-      "observed_date": "2026-09-21"
-    },
-    {
-      "id": "nvk/llm-wiki:claude-plugin/skills/wiki-manager/references/archive.md",
-      "repo": "nvk/llm-wiki",
-      "commit": "1224fbcdf3827f4ba56d225a9e359f5e8a5594e5",
-      "path": "claude-plugin/skills/wiki-manager/references/archive.md",
-      "url": "https://raw.githubusercontent.com/nvk/llm-wiki/1224fbcdf3827f4ba56d225a9e359f5e8a5594e5/claude-plugin/skills/wiki-manager/references/archive.md",
-      "sha256": "e11e5ae14ab2c1a2cca800cc480caa26d180a75f51c0b14977220a65c7645d9f",
-      "bytes": 6770,
-      "review_scope": "full-text",
-      "observed_date": "2026-09-21"
-    },
-    {
-      "id": "nvk/llm-wiki:LICENSE",
-      "repo": "nvk/llm-wiki",
-      "commit": "1224fbcdf3827f4ba56d225a9e359f5e8a5594e5",
-      "path": "LICENSE",
-      "url": "https://raw.githubusercontent.com/nvk/llm-wiki/1224fbcdf3827f4ba56d225a9e359f5e8a5594e5/LICENSE",
-      "sha256": "e598f82ef0457e69317f0e7fcaee27016886a058742f8e01b1ff4ac36eb93914",
-      "bytes": 1060,
-      "review_scope": "license-retained",
-      "observed_date": "2026-09-21"
-    },
-    {
-      "id": "DarrenBenson/sdlc-studio:.claude/skills/sdlc-studio/reference-outputs.md",
-      "repo": "DarrenBenson/sdlc-studio",
-      "commit": "e8146c63d2c9997e4d1a5d3c8de0e6a35f201122",
-      "path": ".claude/skills/sdlc-studio/reference-outputs.md",
-      "url": "https://raw.githubusercontent.com/DarrenBenson/sdlc-studio/e8146c63d2c9997e4d1a5d3c8de0e6a35f201122/.claude/skills/sdlc-studio/reference-outputs.md",
-      "sha256": "9b99f33cf3e965fc021f6d9e87a94610361ac884edc96693ac7e3ca7c1b203ef",
-      "bytes": 42812,
-      "review_scope": "selected-lines",
-      "reviewed_lines": [
-        [
-          416,
-          445
-        ]
-      ],
-      "observed_date": "2026-09-21"
-    },
-    {
-      "id": "DarrenBenson/sdlc-studio:.claude/skills/sdlc-studio/scripts/archive.py",
-      "repo": "DarrenBenson/sdlc-studio",
-      "commit": "e8146c63d2c9997e4d1a5d3c8de0e6a35f201122",
-      "path": ".claude/skills/sdlc-studio/scripts/archive.py",
-      "url": "https://raw.githubusercontent.com/DarrenBenson/sdlc-studio/e8146c63d2c9997e4d1a5d3c8de0e6a35f201122/.claude/skills/sdlc-studio/scripts/archive.py",
-      "sha256": "cc7d511a9ecac61002d480acf11b245806475322c01643c9c92fa7468035a4a0",
-      "bytes": 8850,
-      "review_scope": "full-text",
-      "observed_date": "2026-09-21"
-    },
-    {
-      "id": "DarrenBenson/sdlc-studio:LICENSE",
-      "repo": "DarrenBenson/sdlc-studio",
-      "commit": "e8146c63d2c9997e4d1a5d3c8de0e6a35f201122",
-      "path": "LICENSE",
-      "url": "https://raw.githubusercontent.com/DarrenBenson/sdlc-studio/e8146c63d2c9997e4d1a5d3c8de0e6a35f201122/LICENSE",
-      "sha256": "b8c4333d82bfe5738ea6310b0471b5dfb8bbad10fa66d3123667ff45447a3b02",
-      "bytes": 1084,
-      "review_scope": "license-retained",
-      "observed_date": "2026-09-21"
-    },
-    {
-      "id": "paceaitian/paceflow:plugin/agent-references/instructions/archive-chg.md",
-      "repo": "paceaitian/paceflow",
-      "commit": "07e8a4f626a14b656dfb21e56a759f3129295ff3",
-      "path": "plugin/agent-references/instructions/archive-chg.md",
-      "url": "https://raw.githubusercontent.com/paceaitian/paceflow/07e8a4f626a14b656dfb21e56a759f3129295ff3/plugin/agent-references/instructions/archive-chg.md",
-      "sha256": "cd19449de4e883ea9ad466dcb735edaac9d01c17333b4b32b65ba35802d6fad4",
-      "bytes": 9651,
-      "review_scope": "full-text",
-      "observed_date": "2026-09-21"
-    },
-    {
-      "id": "paceaitian/paceflow:LICENSE",
-      "repo": "paceaitian/paceflow",
-      "commit": "07e8a4f626a14b656dfb21e56a759f3129295ff3",
-      "path": "LICENSE",
-      "url": "https://raw.githubusercontent.com/paceaitian/paceflow/07e8a4f626a14b656dfb21e56a759f3129295ff3/LICENSE",
-      "sha256": "63ccc46aa002e496ddcd5b94d9c2b4adb59414515284b95640941d092f73cdf6",
-      "bytes": 1067,
-      "review_scope": "license-retained",
-      "observed_date": "2026-09-21"
-    },
-    {
-      "id": "anthropics/claude-code:plugins/frontend-design/skills/frontend-design/SKILL.md",
-      "repo": "anthropics/claude-code",
-      "commit": "dec92bc87ab6fe9c7be0fcba1f97966f902dd243",
-      "path": "plugins/frontend-design/skills/frontend-design/SKILL.md",
-      "url": "https://raw.githubusercontent.com/anthropics/claude-code/dec92bc87ab6fe9c7be0fcba1f97966f902dd243/plugins/frontend-design/skills/frontend-design/SKILL.md",
-      "sha256": "d91970639e9f5c37682ac7ab60094d35f1c7c1f38d731bd56396563aee10c1d3",
-      "bytes": 9390,
-      "review_scope": "full-text",
-      "observed_date": "2026-09-29"
-    },
-    {
-      "id": "pbakaus/impeccable:skill/SKILL.src.md",
-      "repo": "pbakaus/impeccable",
-      "commit": "114ea1d3838fca73b253af45f873b9c4f5f213c8",
-      "path": "skill/SKILL.src.md",
-      "url": "https://raw.githubusercontent.com/pbakaus/impeccable/114ea1d3838fca73b253af45f873b9c4f5f213c8/skill/SKILL.src.md",
-      "sha256": "0333d85ba408d29c7748838762b6d1e0a211dec22cd7e78ed6db987d983e91d4",
-      "bytes": 12532,
-      "review_scope": "full-text",
-      "observed_date": "2026-09-29"
-    },
-    {
-      "id": "nextlevelbuilder/ui-ux-pro-max-skill:.claude/skills/ui-ux-pro-max/SKILL.md",
-      "repo": "nextlevelbuilder/ui-ux-pro-max-skill",
-      "commit": "09170eec67eefd46a7ae85de61b40c194020f997",
-      "path": ".claude/skills/ui-ux-pro-max/SKILL.md",
-      "url": "https://raw.githubusercontent.com/nextlevelbuilder/ui-ux-pro-max-skill/09170eec67eefd46a7ae85de61b40c194020f997/.claude/skills/ui-ux-pro-max/SKILL.md",
-      "sha256": "ea087c341bfb5b23195c7302027268ede86da802554c18a5c4896a6017b439f9",
-      "bytes": 15969,
-      "review_scope": "full-text",
-      "observed_date": "2026-09-29"
-    },
-    {
-      "id": "tasteskill/tasteskill:skills/taste-skill/SKILL.md",
-      "repo": "tasteskill/tasteskill",
-      "commit": "37c8c376b92ebc02456f7c70776b514fddda88e1",
-      "path": "skills/taste-skill/SKILL.md",
-      "url": "https://raw.githubusercontent.com/tasteskill/tasteskill/37c8c376b92ebc02456f7c70776b514fddda88e1/skills/taste-skill/SKILL.md",
-      "sha256": "a23a9e4e74a87e3f458d53cbff60adbc666e7a1e8633d43f9e213111e48f69b0",
-      "bytes": 21140,
-      "review_scope": "full-text",
-      "observed_date": "2026-09-29"
-    },
-    {
-      "id": "vercel-labs/web-interface-guidelines:README.md",
-      "repo": "vercel-labs/web-interface-guidelines",
-      "commit": "e3d624baaf29dc1fc645aff3e38f03e564d2d6b1",
-      "path": "README.md",
-      "url": "https://raw.githubusercontent.com/vercel-labs/web-interface-guidelines/e3d624baaf29dc1fc645aff3e38f03e564d2d6b1/README.md",
-      "sha256": "4c46fee0b386f20e50d5e04fba2a9c5311133f430ade26309c8a2594c144cd3b",
-      "bytes": 18673,
-      "review_scope": "full-text",
-      "observed_date": "2026-09-29"
-    },
-    {
-      "id": "anthropics/claude-code:LICENSE.md",
-      "repo": "anthropics/claude-code",
-      "commit": "dec92bc87ab6fe9c7be0fcba1f97966f902dd243",
-      "path": "LICENSE.md",
-      "url": "https://raw.githubusercontent.com/anthropics/claude-code/dec92bc87ab6fe9c7be0fcba1f97966f902dd243/LICENSE.md",
-      "sha256": "728158fd1037143fad6907e8fa34804177e598b7326519503fe83cafdef849e6",
-      "bytes": 150,
-      "review_scope": "license-retained",
-      "observed_date": "2026-09-29"
-    },
-    {
-      "id": "pbakaus/impeccable:LICENSE",
-      "repo": "pbakaus/impeccable",
-      "commit": "114ea1d3838fca73b253af45f873b9c4f5f213c8",
-      "path": "LICENSE",
-      "url": "https://raw.githubusercontent.com/pbakaus/impeccable/114ea1d3838fca73b253af45f873b9c4f5f213c8/LICENSE",
-      "sha256": "02bb8c3b4e70190e3986c0404ad2fd8d639b4f534252d82379cc1b502b6d1812",
-      "bytes": 10766,
-      "review_scope": "license-retained",
-      "observed_date": "2026-09-29"
-    },
-    {
-      "id": "nextlevelbuilder/ui-ux-pro-max-skill:LICENSE",
-      "repo": "nextlevelbuilder/ui-ux-pro-max-skill",
-      "commit": "09170eec67eefd46a7ae85de61b40c194020f997",
-      "path": "LICENSE",
-      "url": "https://raw.githubusercontent.com/nextlevelbuilder/ui-ux-pro-max-skill/09170eec67eefd46a7ae85de61b40c194020f997/LICENSE",
-      "sha256": "738f69dfa83db5c347c678fb9d90e560877059f0de93a327c39001bff92dc014",
-      "bytes": 1075,
-      "review_scope": "license-retained",
-      "observed_date": "2026-09-29"
-    },
-    {
-      "id": "tasteskill/tasteskill:LICENSE",
-      "repo": "tasteskill/tasteskill",
-      "commit": "37c8c376b92ebc02456f7c70776b514fddda88e1",
-      "path": "LICENSE",
-      "url": "https://raw.githubusercontent.com/tasteskill/tasteskill/37c8c376b92ebc02456f7c70776b514fddda88e1/LICENSE",
-      "sha256": "71c2507540ad2f0ce0b14b4b9dd59d825139ecefafc9b9ab50fc3fa933cdf969",
-      "bytes": 1067,
-      "review_scope": "license-retained",
-      "observed_date": "2026-09-29"
-    },
-    {
-      "id": "vercel-labs/web-interface-guidelines:LICENSE",
-      "repo": "vercel-labs/web-interface-guidelines",
-      "commit": "e3d624baaf29dc1fc645aff3e38f03e564d2d6b1",
-      "path": "LICENSE",
-      "url": "https://raw.githubusercontent.com/vercel-labs/web-interface-guidelines/e3d624baaf29dc1fc645aff3e38f03e564d2d6b1/LICENSE",
-      "sha256": "6cd1609c9c12233507cdd2ce0d32e9a721e3c27494951be06b90090deeeb7af2",
-      "bytes": 1068,
-      "review_scope": "license-retained",
-      "observed_date": "2026-09-29"
-    },
-    {
-      "repo": "anthropics/skills",
-      "commit": "ca45fc496a3436251f191354091d557da31c15b5",
-      "path": "skills/frontend-design/SKILL.md",
-      "url": "https://raw.githubusercontent.com/anthropics/skills/ca45fc496a3436251f191354091d557da31c15b5/skills/frontend-design/SKILL.md",
-      "id": "anthropics/skills:skills/frontend-design/SKILL.md",
-      "sha256": "d91970639e9f5c37682ac7ab60094d35f1c7c1f38d731bd56396563aee10c1d3",
-      "bytes": 9390,
-      "review_scope": "full-text",
-      "observed_date": "2026-11-02"
-    },
-    {
-      "repo": "pbakaus/impeccable",
-      "commit": "e89e3ada3e875a89ac2c5d33d11e65ebef6fe285",
-      "path": ".agents/skills/impeccable/SKILL.md",
-      "url": "https://raw.githubusercontent.com/pbakaus/impeccable/e89e3ada3e875a89ac2c5d33d11e65ebef6fe285/.agents/skills/impeccable/SKILL.md",
-      "id": "pbakaus/impeccable:.agents/skills/impeccable/SKILL.md",
-      "sha256": "fab04b31f946573b00a8559db1fc070f8ea5825254d491c2b13156e5661a86d7",
-      "bytes": 11762,
-      "review_scope": "full-text",
-      "observed_date": "2026-11-02"
-    },
-    {
-      "repo": "cursor/plugins",
-      "commit": "ae5650febf4320793844c12c4adaa937f417f8da",
-      "path": "pstack/skills/technical-writing/SKILL.md",
-      "url": "https://raw.githubusercontent.com/cursor/plugins/ae5650febf4320793844c12c4adaa937f417f8da/pstack/skills/technical-writing/SKILL.md",
-      "id": "cursor/plugins:pstack/skills/technical-writing/SKILL.md",
-      "sha256": "61fe9c424a798ebf36ad94941f87be049cb8827bdf86d21474a0dde37b513c43",
-      "bytes": 9093,
-      "review_scope": "full-text",
-      "observed_date": "2026-11-02"
-    },
-    {
-      "repo": "cursor/plugins",
-      "commit": "ae5650febf4320793844c12c4adaa937f417f8da",
-      "path": "pstack/skills/unslop/SKILL.md",
-      "url": "https://raw.githubusercontent.com/cursor/plugins/ae5650febf4320793844c12c4adaa937f417f8da/pstack/skills/unslop/SKILL.md",
-      "id": "cursor/plugins:pstack/skills/unslop/SKILL.md",
-      "sha256": "ccab208e315ce05e2fab8eeee2f7879f1289b5c6844840b2d307adf31c79144f",
-      "bytes": 5827,
-      "review_scope": "full-text",
-      "observed_date": "2026-11-02"
-    },
-    {
-      "repo": "obra/superpowers",
-      "commit": "2ce8aa15d05bd57213e6f746f953aafb7ded7a8b",
-      "path": "skills/receiving-code-review/SKILL.md",
-      "url": "https://raw.githubusercontent.com/obra/superpowers/2ce8aa15d05bd57213e6f746f953aafb7ded7a8b/skills/receiving-code-review/SKILL.md",
-      "id": "obra/superpowers:skills/receiving-code-review/SKILL.md",
-      "sha256": "091df1629510af1b92fc4abd6f96732ebedb4cb2c0f3457e8f2740b0504a2438",
-      "bytes": 6203,
-      "review_scope": "full-text",
-      "observed_date": "2026-11-02"
-    },
-    {
-      "repo": "openai/skills",
-      "commit": "49f948faa9258a0c61caceaf225e179651397431",
-      "path": "skills/.curated/security-best-practices/SKILL.md",
-      "url": "https://raw.githubusercontent.com/openai/skills/49f948faa9258a0c61caceaf225e179651397431/skills/.curated/security-best-practices/SKILL.md",
-      "id": "openai/skills:skills/.curated/security-best-practices/SKILL.md",
-      "sha256": "7b3dae1ffc5434d890f3c65c8f552af52d0307fab3b35dec13013c9ca3844c4f",
-      "bytes": 8612,
-      "review_scope": "full-text",
-      "observed_date": "2026-11-02"
-    },
-    {
-      "repo": "obra/superpowers",
-      "path": "skills/writing-skills/SKILL.md",
-      "commit": "22f0b463e7a5e579904dd6211a520321035526f7",
-      "id": "obra/superpowers:skills/writing-skills/SKILL.md@22f0b46",
-      "review_scope": "full-text",
-      "url": "https://raw.githubusercontent.com/obra/superpowers/22f0b463e7a5e579904dd6211a520321035526f7/skills/writing-skills/SKILL.md",
-      "sha256": "8cb3ac68c6d8c4bb46886b998b09af7989643cab8bd0e46ee86dd62e64546bbe",
-      "bytes": 16738,
-      "observed_date": "2026-11-16"
-    },
-    {
-      "repo": "obra/superpowers",
-      "path": "LICENSE",
-      "commit": "22f0b463e7a5e579904dd6211a520321035526f7",
-      "id": "obra/superpowers:LICENSE@22f0b46",
-      "review_scope": "license-retained",
-      "url": "https://raw.githubusercontent.com/obra/superpowers/22f0b463e7a5e579904dd6211a520321035526f7/LICENSE",
-      "sha256": "a37e0e9697144819e1d965176ac4ae5bc3fa02d11e7812036bbcadf6dafe2400",
-      "bytes": 1070,
-      "observed_date": "2026-11-16"
-    },
-    {
-      "repo": "softaworks/agent-toolkit",
-      "path": "skills/skill-judge/SKILL.md",
-      "commit": "3027f20f3181758385a1bb8c022d4041dfb4de84",
-      "id": "softaworks/agent-toolkit:skills/skill-judge/SKILL.md",
-      "review_scope": "full-text",
-      "url": "https://raw.githubusercontent.com/softaworks/agent-toolkit/3027f20f3181758385a1bb8c022d4041dfb4de84/skills/skill-judge/SKILL.md",
-      "sha256": "737ef3628f0e11353114c3bd05a1c9d0c448dbfec1ae85db839253cbe93198b6",
-      "bytes": 31029,
-      "observed_date": "2026-11-16"
-    },
-    {
-      "repo": "softaworks/agent-toolkit",
-      "path": "LICENSE",
-      "commit": "3027f20f3181758385a1bb8c022d4041dfb4de84",
-      "id": "softaworks/agent-toolkit:LICENSE",
-      "review_scope": "license-retained",
-      "url": "https://raw.githubusercontent.com/softaworks/agent-toolkit/3027f20f3181758385a1bb8c022d4041dfb4de84/LICENSE",
-      "sha256": "4b4447da5344f8b2d3a8a19ba8366d1ac7a24d9ab4690bd04576dc772ddf8321",
-      "bytes": 1072,
-      "observed_date": "2026-11-16"
-    },
-    {
-      "repo": "warpdotdev/common-skills",
-      "path": "LICENSE",
-      "commit": "2a03b403b4f8d42cb54b8953697737193b2e8306",
-      "id": "warpdotdev/common-skills:LICENSE",
-      "review_scope": "license-retained",
-      "url": "https://raw.githubusercontent.com/warpdotdev/common-skills/2a03b403b4f8d42cb54b8953697737193b2e8306/LICENSE",
-      "sha256": "9a10f320256635c6a2b58f9894b1f453e404142d07a6125ad788a3afbd7a7379",
-      "bytes": 1082,
-      "observed_date": "2026-11-16"
-    },
-    {
-      "repo": "addyosmani/agent-skills",
-      "commit": "39b723ceebf81474d0557c1fecd01eddab585563",
-      "path": "skills/code-review-and-quality/SKILL.md",
-      "review_scope": "selected-lines",
-      "reviewed_lines": "1-179",
-      "id": "addyosmani/agent-skills:skills/code-review-and-quality/SKILL.md",
-      "url": "https://raw.githubusercontent.com/addyosmani/agent-skills/39b723ceebf81474d0557c1fecd01eddab585563/skills/code-review-and-quality/SKILL.md",
-      "sha256": "5dc8f98d9d23e74676091a945b2649bb52456e34f293238ee2511281104a94c0",
-      "bytes": 21312,
-      "observed_date": "2026-11-17"
-    },
-    {
-      "repo": "addyosmani/agent-skills",
-      "commit": "39b723ceebf81474d0557c1fecd01eddab585563",
-      "path": "LICENSE",
-      "review_scope": "full-text",
-      "id": "addyosmani/agent-skills:LICENSE",
-      "url": "https://raw.githubusercontent.com/addyosmani/agent-skills/39b723ceebf81474d0557c1fecd01eddab585563/LICENSE",
-      "sha256": "6f202f8bd568cd730dbb2b0d1f8e243bc74c2fa1f64dbce9b2c7ea08bd5c9fd7",
-      "bytes": 1068,
-      "observed_date": "2026-11-17"
-    },
-    {
-      "repo": "trailofbits/skills",
-      "commit": "149d7b21f4067765b82e67029730b42d228ef4b4",
-      "path": "plugins/property-based-testing/skills/property-based-testing/SKILL.md",
-      "review_scope": "full-text",
-      "id": "trailofbits/skills:plugins/property-based-testing/skills/property-based-testing/SKILL.md",
-      "url": "https://raw.githubusercontent.com/trailofbits/skills/149d7b21f4067765b82e67029730b42d228ef4b4/plugins/property-based-testing/skills/property-based-testing/SKILL.md",
-      "sha256": "9448cacb65c6237a7c22dc59602667177ecae405524079ae9ff92240590b995a",
-      "bytes": 4306,
-      "observed_date": "2026-11-17"
-    },
-    {
-      "repo": "trailofbits/skills",
-      "commit": "149d7b21f4067765b82e67029730b42d228ef4b4",
-      "path": "plugins/property-based-testing/skills/property-based-testing/references/generating.md",
-      "review_scope": "full-text",
-      "id": "trailofbits/skills:plugins/property-based-testing/skills/property-based-testing/references/generating.md",
-      "url": "https://raw.githubusercontent.com/trailofbits/skills/149d7b21f4067765b82e67029730b42d228ef4b4/plugins/property-based-testing/skills/property-based-testing/references/generating.md",
-      "sha256": "c0e72dfc89babe3c32de718b81b94044362c85e776d7475e950dfeaab78bb58e",
-      "bytes": 2634,
-      "observed_date": "2026-11-17"
-    },
-    {
-      "repo": "trailofbits/skills",
-      "commit": "149d7b21f4067765b82e67029730b42d228ef4b4",
-      "path": "plugins/property-based-testing/skills/property-based-testing/references/reviewing.md",
-      "review_scope": "full-text",
-      "id": "trailofbits/skills:plugins/property-based-testing/skills/property-based-testing/references/reviewing.md",
-      "url": "https://raw.githubusercontent.com/trailofbits/skills/149d7b21f4067765b82e67029730b42d228ef4b4/plugins/property-based-testing/skills/property-based-testing/references/reviewing.md",
-      "sha256": "110b08118a1e7b1a2566def6e9d2a0bf43fc2deefce857d2ce3b4382b07bc774",
-      "bytes": 2859,
-      "observed_date": "2026-11-17"
-    },
-    {
-      "repo": "trailofbits/skills",
-      "commit": "149d7b21f4067765b82e67029730b42d228ef4b4",
-      "path": "plugins/property-based-testing/skills/property-based-testing/references/interpreting-failures.md",
-      "review_scope": "full-text",
-      "id": "trailofbits/skills:plugins/property-based-testing/skills/property-based-testing/references/interpreting-failures.md",
-      "url": "https://raw.githubusercontent.com/trailofbits/skills/149d7b21f4067765b82e67029730b42d228ef4b4/plugins/property-based-testing/skills/property-based-testing/references/interpreting-failures.md",
-      "sha256": "dbae7db8773712ba03268a3d56ea5aa6720af0650a5189580bfd88aa2edc3f9a",
-      "bytes": 3426,
-      "observed_date": "2026-11-17"
-    },
-    {
-      "repo": "trailofbits/skills",
-      "commit": "149d7b21f4067765b82e67029730b42d228ef4b4",
-      "path": "plugins/variant-analysis/skills/variant-analysis/SKILL.md",
-      "review_scope": "full-text",
-      "id": "trailofbits/skills:plugins/variant-analysis/skills/variant-analysis/SKILL.md",
-      "url": "https://raw.githubusercontent.com/trailofbits/skills/149d7b21f4067765b82e67029730b42d228ef4b4/plugins/variant-analysis/skills/variant-analysis/SKILL.md",
-      "sha256": "7b6b78e499bcb88d05c68254ffc91ebc28edabf4e9808adcc40e2628ebb9407e",
-      "bytes": 3903,
-      "observed_date": "2026-11-17"
-    },
-    {
-      "repo": "trailofbits/skills",
-      "commit": "149d7b21f4067765b82e67029730b42d228ef4b4",
-      "path": "plugins/variant-analysis/skills/variant-analysis/references/root-cause.md",
-      "review_scope": "full-text",
-      "id": "trailofbits/skills:plugins/variant-analysis/skills/variant-analysis/references/root-cause.md",
-      "url": "https://raw.githubusercontent.com/trailofbits/skills/149d7b21f4067765b82e67029730b42d228ef4b4/plugins/variant-analysis/skills/variant-analysis/references/root-cause.md",
-      "sha256": "b4556f22adadc894b22c8df01d98bb94596d4e035386c780fbca73594014660c",
-      "bytes": 4209,
-      "observed_date": "2026-11-17"
-    },
-    {
-      "repo": "trailofbits/skills",
-      "commit": "149d7b21f4067765b82e67029730b42d228ef4b4",
-      "path": "plugins/variant-analysis/skills/variant-analysis/references/searching.md",
-      "review_scope": "full-text",
-      "id": "trailofbits/skills:plugins/variant-analysis/skills/variant-analysis/references/searching.md",
-      "url": "https://raw.githubusercontent.com/trailofbits/skills/149d7b21f4067765b82e67029730b42d228ef4b4/plugins/variant-analysis/skills/variant-analysis/references/searching.md",
-      "sha256": "22834e63e7412220feec9bd1d4cfd9298c17679489ad66d13be450928bf5d158",
-      "bytes": 4585,
-      "observed_date": "2026-11-17"
-    },
-    {
-      "repo": "trailofbits/skills",
-      "commit": "149d7b21f4067765b82e67029730b42d228ef4b4",
-      "path": "plugins/variant-analysis/skills/variant-analysis/references/triage.md",
-      "review_scope": "full-text",
-      "id": "trailofbits/skills:plugins/variant-analysis/skills/variant-analysis/references/triage.md",
-      "url": "https://raw.githubusercontent.com/trailofbits/skills/149d7b21f4067765b82e67029730b42d228ef4b4/plugins/variant-analysis/skills/variant-analysis/references/triage.md",
-      "sha256": "f1f0277096ae41641be311c783f2f7a1c677c2c6b6e8a485986d8d5ed7fa3653",
-      "bytes": 3587,
-      "observed_date": "2026-11-17"
-    },
-    {
-      "repo": "trailofbits/skills",
-      "commit": "149d7b21f4067765b82e67029730b42d228ef4b4",
-      "path": "LICENSE",
-      "review_scope": "selected-lines",
-      "reviewed_lines": "1-23,196-303",
-      "id": "trailofbits/skills:LICENSE",
-      "url": "https://raw.githubusercontent.com/trailofbits/skills/149d7b21f4067765b82e67029730b42d228ef4b4/LICENSE",
-      "sha256": "7abe19ec9bb73b36141b999b861d24ad855e808bafe0f81e84cce28556f6c297",
-      "bytes": 20131,
-      "observed_date": "2026-11-17"
-    },
-    {
-      "id": "cursor/plugins:pstack/skills/why/SKILL.md@bf0c7cd",
-      "repo": "cursor/plugins",
-      "commit": "bf0c7cd80abdbf7fe47b634978a7d1b4071f71a7",
-      "path": "pstack/skills/why/SKILL.md",
-      "url": "https://raw.githubusercontent.com/cursor/plugins/bf0c7cd80abdbf7fe47b634978a7d1b4071f71a7/pstack/skills/why/SKILL.md",
-      "sha256": "6b65b3180f1f1bd3b696d7933daf900747410c82931d220a3f57a98addb1c0fd",
-      "bytes": 551,
-      "review_scope": "full-text",
-      "observed_date": "2026-11-17"
-    },
-    {
-      "id": "cursor/plugins:pstack/LICENSE@bf0c7cd",
-      "repo": "cursor/plugins",
-      "commit": "bf0c7cd80abdbf7fe47b634978a7d1b4071f71a7",
-      "path": "pstack/LICENSE",
-      "url": "https://raw.githubusercontent.com/cursor/plugins/bf0c7cd80abdbf7fe47b634978a7d1b4071f71a7/pstack/LICENSE",
-      "sha256": "bc957ca6bee02792566a1a028d105e02e247c6e77cf057061674273da77b200e",
-      "bytes": 1067,
-      "review_scope": "license-retained",
-      "observed_date": "2026-11-17"
-    },
-    {
-      "id": "cursor/plugins:pstack/skills/principle-model-the-domain/SKILL.md",
-      "repo": "cursor/plugins",
-      "commit": "43fc4fd50d73f4f32cca95cf8563a4c7b24b80c9",
-      "path": "pstack/skills/principle-model-the-domain/SKILL.md",
-      "url": "https://raw.githubusercontent.com/cursor/plugins/43fc4fd50d73f4f32cca95cf8563a4c7b24b80c9/pstack/skills/principle-model-the-domain/SKILL.md",
-      "sha256": "97c6214dc6a18b93177dda6429185a8640878b36ddee6ec9400c23a0eb9be2d8",
-      "bytes": 1035,
-      "review_scope": "full-text",
-      "observed_date": "2026-12-01"
-    },
-    {
-      "id": "cursor/plugins:pstack/skills/typescript-best-practices/references/patterns.md",
-      "repo": "cursor/plugins",
-      "commit": "43fc4fd50d73f4f32cca95cf8563a4c7b24b80c9",
-      "path": "pstack/skills/typescript-best-practices/references/patterns.md",
-      "url": "https://raw.githubusercontent.com/cursor/plugins/43fc4fd50d73f4f32cca95cf8563a4c7b24b80c9/pstack/skills/typescript-best-practices/references/patterns.md",
-      "sha256": "12e70c9419a8b3f5d6a1ab80e272c1f00a43ac0b3bbf72d68199033570e5de77",
-      "bytes": 9287,
-      "review_scope": "selected-lines",
-      "reviewed_lines": [
-        [
-          28,
-          43
-        ]
-      ],
-      "observed_date": "2026-12-01"
-    },
-    {
-      "id": "robjsliwa/skills:skills/engineering/vertical-slice-phasing/SKILL.md",
-      "repo": "robjsliwa/skills",
-      "commit": "fabfbca7f6017fa51f00b24ccfebbf6a2f33cda1",
-      "path": "skills/engineering/vertical-slice-phasing/SKILL.md",
-      "url": "https://raw.githubusercontent.com/robjsliwa/skills/fabfbca7f6017fa51f00b24ccfebbf6a2f33cda1/skills/engineering/vertical-slice-phasing/SKILL.md",
-      "sha256": "eb187e8c21d7d80e72c0edb25ed5ea34df0cf4ade0122685bdd5f5d02a874b99",
-      "bytes": 13778,
-      "review_scope": "selected-lines",
-      "reviewed_lines": [
-        [
-          19,
-          35
-        ],
-        [
-          107,
-          160
-        ],
-        [
-          257,
-          262
-        ]
-      ],
-      "observed_date": "2026-12-01"
-    },
-    {
-      "id": "addyosmani/agent-skills:skills/source-driven-development/SKILL.md",
-      "repo": "addyosmani/agent-skills",
-      "commit": "e997ac5b9a74eab332d5e9793bb38a38c8cfdd74",
-      "path": "skills/source-driven-development/SKILL.md",
-      "url": "https://raw.githubusercontent.com/addyosmani/agent-skills/e997ac5b9a74eab332d5e9793bb38a38c8cfdd74/skills/source-driven-development/SKILL.md",
-      "sha256": "df38a852658679a67c7a9e4840160570c95094a13a63307e834045ddbf8aa287",
-      "bytes": 10104,
-      "review_scope": "selected-lines",
-      "reviewed_lines": [
-        [
-          38,
-          96
-        ]
-      ],
-      "observed_date": "2026-12-01"
-    },
-    {
-      "id": "addyosmani/agent-skills:skills/deprecation-and-migration/SKILL.md",
-      "repo": "addyosmani/agent-skills",
-      "commit": "e997ac5b9a74eab332d5e9793bb38a38c8cfdd74",
-      "path": "skills/deprecation-and-migration/SKILL.md",
-      "url": "https://raw.githubusercontent.com/addyosmani/agent-skills/e997ac5b9a74eab332d5e9793bb38a38c8cfdd74/skills/deprecation-and-migration/SKILL.md",
-      "sha256": "1896d7db836fc067e2856739664db9ff5bb642526fdff2126d08ec0d588da4b7",
-      "bytes": 12839,
-      "review_scope": "selected-lines",
-      "reviewed_lines": [
-        [
-          37,
-          75
-        ],
-        [
-          94,
-          124
-        ],
-        [
-          236,
-          252
-        ]
-      ],
-      "observed_date": "2026-12-01"
-    },
-    {
-      "id": "GSA/plainlanguage.gov:_pages/guidelines/test/usability-testing.md",
-      "repo": "GSA/plainlanguage.gov",
-      "commit": "fd7694740f19c0ed20ed71c2dd1dc92699e920fa",
-      "path": "_pages/guidelines/test/usability-testing.md",
-      "url": "https://raw.githubusercontent.com/GSA/plainlanguage.gov/fd7694740f19c0ed20ed71c2dd1dc92699e920fa/_pages/guidelines/test/usability-testing.md",
-      "sha256": "be7b9a3ed2fdf3e97624a81f249e7352630a403026ac0cc34e38e1071870581c",
-      "bytes": 6336,
-      "review_scope": "selected-lines",
-      "reviewed_lines": [
-        [
-          8,
-          17
-        ],
-        [
-          29,
-          58
-        ]
-      ],
-      "observed_date": "2026-12-01"
-    },
-    {
-      "id": "GSA/plainlanguage.gov:_pages/guidelines/test/paraphrase-testing.md",
-      "repo": "GSA/plainlanguage.gov",
-      "commit": "fd7694740f19c0ed20ed71c2dd1dc92699e920fa",
-      "path": "_pages/guidelines/test/paraphrase-testing.md",
-      "url": "https://raw.githubusercontent.com/GSA/plainlanguage.gov/fd7694740f19c0ed20ed71c2dd1dc92699e920fa/_pages/guidelines/test/paraphrase-testing.md",
-      "sha256": "16175542d6ec3a6dcec2ad4e46ceed83f5621f7a77f14e04655ef6da809eafa1",
-      "bytes": 5134,
-      "review_scope": "full-text",
-      "observed_date": "2026-12-01"
-    },
-    {
-      "id": "warpdotdev/common-skills:.agents/skills/check-impl-against-spec/SKILL.md",
-      "repo": "warpdotdev/common-skills",
-      "commit": "8792394ff1b655e0af451b8fabb68ef0cfcbd208",
-      "path": ".agents/skills/check-impl-against-spec/SKILL.md",
-      "url": "https://raw.githubusercontent.com/warpdotdev/common-skills/8792394ff1b655e0af451b8fabb68ef0cfcbd208/.agents/skills/check-impl-against-spec/SKILL.md",
-      "sha256": "c0e5d80739ae39d5081fd8b3e3b02fe96496d11c286ce241426fe5429df323ad",
-      "bytes": 2477,
-      "review_scope": "full-text",
-      "observed_date": "2026-12-01"
-    },
-    {
-      "id": "mattpocock/skills:skills/engineering/retro/SKILL.md",
-      "repo": "mattpocock/skills",
-      "commit": "fe3b143d813e0d9f0b22531e4e4c5f239745d643",
-      "path": "skills/engineering/retro/SKILL.md",
-      "url": "https://raw.githubusercontent.com/mattpocock/skills/fe3b143d813e0d9f0b22531e4e4c5f239745d643/skills/engineering/retro/SKILL.md",
-      "sha256": "33fbc28568e3146f20fd908b12998bc0ab30aa4f4c87288199a40793efa94696",
-      "bytes": 4369,
-      "review_scope": "selected-lines",
-      "reviewed_lines": [
-        [
-          11,
-          25
-        ]
-      ],
-      "observed_date": "2026-12-01"
-    },
-    {
-      "id": "Fission-AI/OpenSpec:skills/openspec-bulk-archive-change/SKILL.md@5ef1c35",
-      "repo": "Fission-AI/OpenSpec",
-      "commit": "5ef1c351f2e66fff6a15a39d61b352746afd57b0",
-      "path": "skills/openspec-bulk-archive-change/SKILL.md",
-      "url": "https://raw.githubusercontent.com/Fission-AI/OpenSpec/5ef1c351f2e66fff6a15a39d61b352746afd57b0/skills/openspec-bulk-archive-change/SKILL.md",
-      "sha256": "183a7f53fbe66473e9baa080d64dd5e202603fb02bd059ce937717b90760d190",
-      "bytes": 24352,
-      "review_scope": "selected-lines",
-      "reviewed_lines": [
-        [
-          116,
-          146
-        ],
-        [
-          185,
-          190
-        ],
-        [
-          226,
-          244
-        ]
-      ],
-      "observed_date": "2026-12-01"
-    },
-    {
-      "id": "Fission-AI/OpenSpec:skills/openspec-sync-specs/SKILL.md",
-      "repo": "Fission-AI/OpenSpec",
-      "commit": "5ef1c351f2e66fff6a15a39d61b352746afd57b0",
-      "path": "skills/openspec-sync-specs/SKILL.md",
-      "url": "https://raw.githubusercontent.com/Fission-AI/OpenSpec/5ef1c351f2e66fff6a15a39d61b352746afd57b0/skills/openspec-sync-specs/SKILL.md",
-      "sha256": "e3dceca6227f6b9f014c6f367ecc2cf6df3a8d85ac3e031b49de06878d88b224",
-      "bytes": 15782,
-      "review_scope": "selected-lines",
-      "reviewed_lines": [
-        [
-          117,
-          129
-        ]
-      ],
-      "observed_date": "2026-12-01"
-    },
-    {
-      "id": "obra/superpowers:skills/systematic-debugging/condition-based-waiting.md@22f0b46",
-      "repo": "obra/superpowers",
-      "commit": "22f0b463e7a5e579904dd6211a520321035526f7",
-      "path": "skills/systematic-debugging/condition-based-waiting.md",
-      "url": "https://raw.githubusercontent.com/obra/superpowers/22f0b463e7a5e579904dd6211a520321035526f7/skills/systematic-debugging/condition-based-waiting.md",
-      "sha256": "e89fec8400d6cd50f43407cec9fab50976ba4d55d0ec2eb51c0bd68036b54c26",
-      "bytes": 3516,
-      "review_scope": "selected-lines",
-      "reviewed_lines": [
-        [
-          23,
-          45
-        ],
-        [
-          89,
-          115
-        ]
-      ],
-      "observed_date": "2026-12-01"
-    },
-    {
-      "id": "mattpocock/skills:skills/engineering/diagnosing-bugs/SKILL.md@fe3b143",
-      "repo": "mattpocock/skills",
-      "commit": "fe3b143d813e0d9f0b22531e4e4c5f239745d643",
-      "path": "skills/engineering/diagnosing-bugs/SKILL.md",
-      "url": "https://raw.githubusercontent.com/mattpocock/skills/fe3b143d813e0d9f0b22531e4e4c5f239745d643/skills/engineering/diagnosing-bugs/SKILL.md",
-      "sha256": "849198df88cdb65fd0d97236604c1fca7ff2f22d2f705f9724a800d0266b118d",
-      "bytes": 8664,
-      "review_scope": "selected-lines",
-      "reviewed_lines": [
-        [
-          31,
-          76
-        ],
-        [
-          111,
-          138
-        ]
-      ],
-      "observed_date": "2026-12-01"
-    },
-    {
-      "id": "anthropics/skills:skills/skill-creator/agents/grader.md@e4bb5d9",
-      "repo": "anthropics/skills",
-      "commit": "e4bb5d960d87126ff3b3a8af1a104b7db67560ba",
-      "path": "skills/skill-creator/agents/grader.md",
-      "url": "https://raw.githubusercontent.com/anthropics/skills/e4bb5d960d87126ff3b3a8af1a104b7db67560ba/skills/skill-creator/agents/grader.md",
-      "sha256": "57134da0c1a4eea33fbd74a1c9c44aa814f07d6bc64de303edb586f941e5d21a",
-      "bytes": 9049,
-      "review_scope": "selected-lines",
-      "reviewed_lines": [
-        [
-          5,
-          9
-        ],
-        [
-          27,
-          79
-        ]
-      ],
-      "observed_date": "2026-12-01"
-    },
-    {
-      "id": "warpdotdev/common-skills:.agents/skills/skill-doctor/references/skill-improvements.md@8792394",
-      "repo": "warpdotdev/common-skills",
-      "commit": "8792394ff1b655e0af451b8fabb68ef0cfcbd208",
-      "path": ".agents/skills/skill-doctor/references/skill-improvements.md",
-      "url": "https://raw.githubusercontent.com/warpdotdev/common-skills/8792394ff1b655e0af451b8fabb68ef0cfcbd208/.agents/skills/skill-doctor/references/skill-improvements.md",
-      "sha256": "ec7ac264ec719380e8473a331abba5689aaf89c1e5eb6b0bf1e3198603af7d11",
-      "bytes": 1948,
-      "review_scope": "full-text",
-      "observed_date": "2026-12-01"
-    },
-    {
-      "id": "google/eng-practices:review/reviewer/navigate.md",
-      "repo": "google/eng-practices",
-      "commit": "3bb3ec25b3b0199f4940b1aa75f0ac5c5753301c",
-      "path": "review/reviewer/navigate.md",
-      "url": "https://raw.githubusercontent.com/google/eng-practices/3bb3ec25b3b0199f4940b1aa75f0ac5c5753301c/review/reviewer/navigate.md",
-      "sha256": "6742ba45208ef35af6dd5d0a70529ef5f489cfbb96fa673eb5e29f30600007ac",
-      "bytes": 4157,
-      "review_scope": "selected-lines",
-      "reviewed_lines": [
-        [
-          6,
-          13
-        ],
-        [
-          41,
-          48
-        ],
-        [
-          69,
-          77
-        ]
-      ],
-      "observed_date": "2026-12-01"
-    },
-    {
-      "id": "robjsliwa/skills:skills/kernel/spike/SKILL.md",
-      "repo": "robjsliwa/skills",
-      "commit": "fabfbca7f6017fa51f00b24ccfebbf6a2f33cda1",
-      "path": "skills/kernel/spike/SKILL.md",
-      "url": "https://raw.githubusercontent.com/robjsliwa/skills/fabfbca7f6017fa51f00b24ccfebbf6a2f33cda1/skills/kernel/spike/SKILL.md",
-      "sha256": "64eddb860d68d7cd9fb7e76a07e92b59771383ddbe75abbf3abb8886a28e61c6",
-      "bytes": 6818,
-      "review_scope": "selected-lines",
-      "reviewed_lines": [
-        [
-          25,
-          47
-        ],
-        [
-          92,
-          119
-        ]
-      ],
-      "observed_date": "2026-12-01"
-    },
-    {
-      "id": "cursor/plugins:pstack/LICENSE@43fc4fd",
-      "repo": "cursor/plugins",
-      "commit": "43fc4fd50d73f4f32cca95cf8563a4c7b24b80c9",
-      "path": "pstack/LICENSE",
-      "url": "https://raw.githubusercontent.com/cursor/plugins/43fc4fd50d73f4f32cca95cf8563a4c7b24b80c9/pstack/LICENSE",
-      "sha256": "bc957ca6bee02792566a1a028d105e02e247c6e77cf057061674273da77b200e",
-      "bytes": 1067,
-      "review_scope": "license-retained",
-      "observed_date": "2026-12-01"
-    },
-    {
-      "id": "robjsliwa/skills:LICENSE",
-      "repo": "robjsliwa/skills",
-      "commit": "fabfbca7f6017fa51f00b24ccfebbf6a2f33cda1",
-      "path": "LICENSE",
-      "url": "https://raw.githubusercontent.com/robjsliwa/skills/fabfbca7f6017fa51f00b24ccfebbf6a2f33cda1/LICENSE",
-      "sha256": "7f9beadd969d04fae7de20bb2c07a98bb2e3db9a16052e35b7552394228823d7",
-      "bytes": 1067,
-      "review_scope": "license-retained",
-      "observed_date": "2026-12-01"
-    },
-    {
-      "id": "addyosmani/agent-skills:LICENSE@e997ac5",
-      "repo": "addyosmani/agent-skills",
-      "commit": "e997ac5b9a74eab332d5e9793bb38a38c8cfdd74",
-      "path": "LICENSE",
-      "url": "https://raw.githubusercontent.com/addyosmani/agent-skills/e997ac5b9a74eab332d5e9793bb38a38c8cfdd74/LICENSE",
-      "sha256": "6f202f8bd568cd730dbb2b0d1f8e243bc74c2fa1f64dbce9b2c7ea08bd5c9fd7",
-      "bytes": 1068,
-      "review_scope": "license-retained",
-      "observed_date": "2026-12-01"
-    },
-    {
-      "id": "GSA/plainlanguage.gov:LICENSE.md",
-      "repo": "GSA/plainlanguage.gov",
-      "commit": "fd7694740f19c0ed20ed71c2dd1dc92699e920fa",
-      "path": "LICENSE.md",
-      "url": "https://raw.githubusercontent.com/GSA/plainlanguage.gov/fd7694740f19c0ed20ed71c2dd1dc92699e920fa/LICENSE.md",
-      "sha256": "30fd3d756ccb4bd0a88297a597f747a8430adde7d413847ae3446ba80fe3d8e0",
-      "bytes": 1353,
-      "review_scope": "license-reviewed",
-      "observed_date": "2026-12-01"
-    },
-    {
-      "id": "warpdotdev/common-skills:LICENSE@8792394",
-      "repo": "warpdotdev/common-skills",
-      "commit": "8792394ff1b655e0af451b8fabb68ef0cfcbd208",
-      "path": "LICENSE",
-      "url": "https://raw.githubusercontent.com/warpdotdev/common-skills/8792394ff1b655e0af451b8fabb68ef0cfcbd208/LICENSE",
-      "sha256": "9a10f320256635c6a2b58f9894b1f453e404142d07a6125ad788a3afbd7a7379",
-      "bytes": 1082,
-      "review_scope": "license-retained",
-      "observed_date": "2026-12-01"
-    },
-    {
-      "id": "mattpocock/skills:LICENSE@fe3b143",
-      "repo": "mattpocock/skills",
-      "commit": "fe3b143d813e0d9f0b22531e4e4c5f239745d643",
-      "path": "LICENSE",
-      "url": "https://raw.githubusercontent.com/mattpocock/skills/fe3b143d813e0d9f0b22531e4e4c5f239745d643/LICENSE",
-      "sha256": "0e7ac423bf2c6e223b7c5b156f8cf72da49d748e56a1641402c31f22ad07dbb5",
-      "bytes": 1068,
-      "review_scope": "license-retained",
-      "observed_date": "2026-12-01"
-    },
-    {
-      "id": "Fission-AI/OpenSpec:LICENSE@5ef1c35",
-      "repo": "Fission-AI/OpenSpec",
-      "commit": "5ef1c351f2e66fff6a15a39d61b352746afd57b0",
-      "path": "LICENSE",
-      "url": "https://raw.githubusercontent.com/Fission-AI/OpenSpec/5ef1c351f2e66fff6a15a39d61b352746afd57b0/LICENSE",
-      "sha256": "2351e1e9ba9604dfdd59e4fe588bbe98ee227057094ba72be40b94357d6fcbb2",
-      "bytes": 1072,
-      "review_scope": "license-retained",
-      "observed_date": "2026-12-01"
-    },
-    {
-      "id": "cursor/plugins:pstack/skills/principle-subtract-before-you-add/SKILL.md",
-      "repo": "cursor/plugins",
-      "commit": "398a4386fc824cb5e5aa538b156fccc93c73857a",
-      "path": "pstack/skills/principle-subtract-before-you-add/SKILL.md",
-      "url": "https://raw.githubusercontent.com/cursor/plugins/398a4386fc824cb5e5aa538b156fccc93c73857a/pstack/skills/principle-subtract-before-you-add/SKILL.md",
-      "review_scope": "full-text",
-      "sha256": "8c93bb9d1a7f38e2ef37655d93f0e790fa59903105af3d500cc8a663ebe45f3f",
-      "bytes": 909,
-      "observed_date": "2026-12-02"
-    },
-    {
-      "id": "cursor/plugins:pstack/skills/principle-boundary-discipline/SKILL.md",
-      "repo": "cursor/plugins",
-      "commit": "398a4386fc824cb5e5aa538b156fccc93c73857a",
-      "path": "pstack/skills/principle-boundary-discipline/SKILL.md",
-      "url": "https://raw.githubusercontent.com/cursor/plugins/398a4386fc824cb5e5aa538b156fccc93c73857a/pstack/skills/principle-boundary-discipline/SKILL.md",
-      "review_scope": "full-text",
-      "sha256": "c02c26cca3906bfd57829535f8fa7ee9e00df037b4dbb24e5f85ec9e12710b48",
-      "bytes": 911,
-      "observed_date": "2026-12-02"
-    },
-    {
-      "id": "cursor/plugins:pstack/skills/principle-migrate-callers-then-delete-legacy-apis/SKILL.md",
-      "repo": "cursor/plugins",
-      "commit": "398a4386fc824cb5e5aa538b156fccc93c73857a",
-      "path": "pstack/skills/principle-migrate-callers-then-delete-legacy-apis/SKILL.md",
-      "url": "https://raw.githubusercontent.com/cursor/plugins/398a4386fc824cb5e5aa538b156fccc93c73857a/pstack/skills/principle-migrate-callers-then-delete-legacy-apis/SKILL.md",
-      "review_scope": "full-text",
-      "sha256": "580ad9bb1a0994ecb924321ba49efc38a2f85c64e22c76fb133f57a78272a2e6",
-      "bytes": 637,
-      "observed_date": "2026-12-02"
-    },
-    {
-      "id": "cursor/plugins:pstack/LICENSE@398a438",
-      "repo": "cursor/plugins",
-      "commit": "398a4386fc824cb5e5aa538b156fccc93c73857a",
-      "path": "pstack/LICENSE",
-      "url": "https://raw.githubusercontent.com/cursor/plugins/398a4386fc824cb5e5aa538b156fccc93c73857a/pstack/LICENSE",
-      "review_scope": "license-retained",
-      "sha256": "bc957ca6bee02792566a1a028d105e02e247c6e77cf057061674273da77b200e",
-      "bytes": 1067,
-      "observed_date": "2026-12-02"
-    },
-    {
-      "id": "mattpocock/skills:skills/engineering/triage/SKILL.md",
-      "repo": "mattpocock/skills",
-      "commit": "fe3b143d813e0d9f0b22531e4e4c5f239745d643",
-      "path": "skills/engineering/triage/SKILL.md",
-      "url": "https://raw.githubusercontent.com/mattpocock/skills/fe3b143d813e0d9f0b22531e4e4c5f239745d643/skills/engineering/triage/SKILL.md",
-      "review_scope": "selected-lines",
-      "reviewed_lines": [[68, 85]],
-      "sha256": "917b0baf74be583e74f110857ed45df2766617f75c00baf61fd136d7af515edf",
-      "bytes": 6558,
-      "observed_date": "2026-12-02"
-    },
-    {
-      "id": "cursor/plugins:pstack/skills/principle-minimize-reader-load/SKILL.md",
-      "repo": "cursor/plugins",
-      "commit": "398a4386fc824cb5e5aa538b156fccc93c73857a",
-      "path": "pstack/skills/principle-minimize-reader-load/SKILL.md",
-      "url": "https://raw.githubusercontent.com/cursor/plugins/398a4386fc824cb5e5aa538b156fccc93c73857a/pstack/skills/principle-minimize-reader-load/SKILL.md",
-      "review_scope": "full-text",
-      "sha256": "22d27deffb0a3726858d0d4b02d71acd4a3eb4d44e218bc89b66e49dc9823937",
-      "bytes": 1004,
-      "observed_date": "2026-12-02"
-    },
-    {
-      "id": "cursor/plugins:pstack/skills/tdd/SKILL.md",
-      "repo": "cursor/plugins",
-      "commit": "398a4386fc824cb5e5aa538b156fccc93c73857a",
-      "path": "pstack/skills/tdd/SKILL.md",
-      "url": "https://raw.githubusercontent.com/cursor/plugins/398a4386fc824cb5e5aa538b156fccc93c73857a/pstack/skills/tdd/SKILL.md",
-      "review_scope": "full-text",
-      "sha256": "eeb868e2dfebee528d730a67d7b17498fac4bb85dec2e38bc5c5176aca4d5d2f",
-      "bytes": 3143,
-      "observed_date": "2026-12-02"
-    },
-    {
-      "id": "obra/superpowers:skills/brainstorming/SKILL.md@22f0b46",
-      "repo": "obra/superpowers",
-      "commit": "22f0b463e7a5e579904dd6211a520321035526f7",
-      "path": "skills/brainstorming/SKILL.md",
-      "url": "https://raw.githubusercontent.com/obra/superpowers/22f0b463e7a5e579904dd6211a520321035526f7/skills/brainstorming/SKILL.md",
-      "review_scope": "full-text",
-      "sha256": "2c9ca71f94886f9ca9f4aef055f7cafb3e1a9bdf3aeebf8f4cb547c69405d207",
-      "bytes": 15190,
-      "observed_date": "2026-12-07"
-    },
-    {
-      "id": "obra/superpowers:skills/brainstorming/builder-check-prompt.md@22f0b46",
-      "repo": "obra/superpowers",
-      "commit": "22f0b463e7a5e579904dd6211a520321035526f7",
-      "path": "skills/brainstorming/builder-check-prompt.md",
-      "url": "https://raw.githubusercontent.com/obra/superpowers/22f0b463e7a5e579904dd6211a520321035526f7/skills/brainstorming/builder-check-prompt.md",
-      "review_scope": "full-text",
-      "sha256": "36d51a4723d6f0a3ce5811a0ea3b3a8424f07533947e1355f5d8cb8cce40c55e",
-      "bytes": 881,
-      "observed_date": "2026-12-07"
-    },
-    {
-      "id": "cursor/plugins:pstack/skills/architect/SKILL.md@dc596cc",
-      "repo": "cursor/plugins",
-      "commit": "dc596cc050ee187d0a3d67360e764e4c8238f543",
-      "path": "pstack/skills/architect/SKILL.md",
-      "url": "https://raw.githubusercontent.com/cursor/plugins/dc596cc050ee187d0a3d67360e764e4c8238f543/pstack/skills/architect/SKILL.md",
-      "review_scope": "full-text",
-      "sha256": "aea83d7aa109eb73402182701b14c289844663ad9c8f959fedbef2df66787ce0",
-      "bytes": 722,
-      "observed_date": "2026-12-07"
-    },
-    {
-      "id": "cursor/plugins:pstack/skills/arena/SKILL.md@dc596cc",
-      "repo": "cursor/plugins",
-      "commit": "dc596cc050ee187d0a3d67360e764e4c8238f543",
-      "path": "pstack/skills/arena/SKILL.md",
-      "url": "https://raw.githubusercontent.com/cursor/plugins/dc596cc050ee187d0a3d67360e764e4c8238f543/pstack/skills/arena/SKILL.md",
-      "review_scope": "full-text",
-      "sha256": "24366948a9546dcb7dfc15a5cf7a4571edd917a8c1efef060b458a0fad608053",
-      "bytes": 4601,
-      "observed_date": "2026-12-07"
-    },
-    {
-      "id": "cursor/plugins:pstack/docs/guide/04-design.md@dc596cc",
-      "repo": "cursor/plugins",
-      "commit": "dc596cc050ee187d0a3d67360e764e4c8238f543",
-      "path": "pstack/docs/guide/04-design.md",
-      "url": "https://raw.githubusercontent.com/cursor/plugins/dc596cc050ee187d0a3d67360e764e4c8238f543/pstack/docs/guide/04-design.md",
-      "review_scope": "full-text",
-      "sha256": "e41952810df24c07a21ad10ebc2674a3350a03d4961a273fb6f681de87150a13",
-      "bytes": 8553,
-      "observed_date": "2026-12-07"
-    },
-    {
-      "id": "cursor/plugins:pstack/LICENSE@dc596cc",
-      "repo": "cursor/plugins",
-      "commit": "dc596cc050ee187d0a3d67360e764e4c8238f543",
-      "path": "pstack/LICENSE",
-      "url": "https://raw.githubusercontent.com/cursor/plugins/dc596cc050ee187d0a3d67360e764e4c8238f543/pstack/LICENSE",
-      "review_scope": "license-retained",
-      "sha256": "bc957ca6bee02792566a1a028d105e02e247c6e77cf057061674273da77b200e",
-      "bytes": 1067,
-      "observed_date": "2026-12-07"
-    },
-    {
-      "id": "obra/superpowers:skills/subagent-driven-development/task-reviewer-prompt.md@522986d",
-      "repo": "obra/superpowers",
-      "commit": "522986dabe61efd8bee711a6ffe30df679cf6195",
-      "path": "skills/subagent-driven-development/task-reviewer-prompt.md",
-      "url": "https://raw.githubusercontent.com/obra/superpowers/522986dabe61efd8bee711a6ffe30df679cf6195/skills/subagent-driven-development/task-reviewer-prompt.md",
-      "review_scope": "full-text",
-      "sha256": "61a04c2fb29907887d8babee1594f5e35ae26d461e7e584f5b7c283215165e08",
-      "bytes": 9175,
-      "observed_date": "2026-12-18"
-    },
-    {
-      "id": "obra/superpowers:skills/subagent-driven-development/re-review-prompt.md@522986d",
-      "repo": "obra/superpowers",
-      "commit": "522986dabe61efd8bee711a6ffe30df679cf6195",
-      "path": "skills/subagent-driven-development/re-review-prompt.md",
-      "url": "https://raw.githubusercontent.com/obra/superpowers/522986dabe61efd8bee711a6ffe30df679cf6195/skills/subagent-driven-development/re-review-prompt.md",
-      "review_scope": "full-text",
-      "sha256": "ad54d0a10f1c2c8e656456e0a46e654af5dfe5ee6bcef63428cfd69b8dcd9311",
-      "bytes": 4833,
-      "observed_date": "2026-12-18"
-    },
-    {
-      "id": "obra/superpowers:skills/subagent-driven-development/SKILL.md@522986d",
-      "repo": "obra/superpowers",
-      "commit": "522986dabe61efd8bee711a6ffe30df679cf6195",
-      "path": "skills/subagent-driven-development/SKILL.md",
-      "url": "https://raw.githubusercontent.com/obra/superpowers/522986dabe61efd8bee711a6ffe30df679cf6195/skills/subagent-driven-development/SKILL.md",
-      "review_scope": "full-text",
-      "sha256": "f1fb1d55d7d3b98b35c6991851fbdcb8183ea9c72fa95e87513e3e643eb6d25c",
-      "bytes": 19980,
-      "observed_date": "2026-12-18"
-    },
-    {
-      "id": "obra/superpowers:LICENSE@522986d",
-      "repo": "obra/superpowers",
-      "commit": "522986dabe61efd8bee711a6ffe30df679cf6195",
-      "path": "LICENSE",
-      "url": "https://raw.githubusercontent.com/obra/superpowers/522986dabe61efd8bee711a6ffe30df679cf6195/LICENSE",
-      "review_scope": "license-retained",
-      "sha256": "a37e0e9697144819e1d965176ac4ae5bc3fa02d11e7812036bbcadf6dafe2400",
-      "bytes": 1070,
-      "observed_date": "2026-12-18"
-    }
-  ]
+  "mattpocock/skills:skills/productivity/grilling/SKILL.md": {
+    "commit": "6634aff3416b6cd9cc6ac825ab68349096ff35eb",
+    "sha256": "f0596f6b01bf15857a2f237f1243cb70e38663d6bf44f13955c83fb0263ca5bb",
+    "scope": "full-text"
+  },
+  "mattpocock/skills:skills/engineering/domain-modeling/SKILL.md": {
+    "commit": "6634aff3416b6cd9cc6ac825ab68349096ff35eb",
+    "sha256": "d0ad21ef16c6d77ef309b24916c4a0fa38f54fed61b9ec07d31e6f26ac967092",
+    "scope": "selected-lines"
+  },
+  "bmad-code-org/BMAD-METHOD:skills/method/bmad-project-context/SKILL.md": {
+    "commit": "466d3822ba28eeff215d08a52500b2aa4df06cf3",
+    "sha256": "4b0160656c5b405bc2d5220d99fdcfef05f8be5ad4807d13b16f8c7b069d8221",
+    "scope": "selected-lines"
+  },
+  "mattpocock/skills:skills/engineering/codebase-design/SKILL.md": {
+    "commit": "6634aff3416b6cd9cc6ac825ab68349096ff35eb",
+    "sha256": "2c20617f87ec8af6a434859f381b2f061a69b530444e74eb39e78bb016a6d1e2",
+    "scope": "full-text"
+  },
+  "mattpocock/skills:skills/engineering/codebase-design/DEEPENING.md": {
+    "commit": "6634aff3416b6cd9cc6ac825ab68349096ff35eb",
+    "sha256": "f3dd099ce99289bd213914d8ee3e2429b78309c3957ca4583f7659551b1d53c1",
+    "scope": "full-text"
+  },
+  "cursor/plugins:pstack/skills/principle-model-the-domain/SKILL.md": {
+    "commit": "0e62c9820c8b4a4b755e5fd3d7942635298fdd4d",
+    "sha256": "97c6214dc6a18b93177dda6429185a8640878b36ddee6ec9400c23a0eb9be2d8",
+    "scope": "full-text"
+  },
+  "cursor/plugins:pstack/skills/principle-sequence-verifiable-units/SKILL.md": {
+    "commit": "0e62c9820c8b4a4b755e5fd3d7942635298fdd4d",
+    "sha256": "ab0cc331cf317c07bb0ed6dd13ee9f618338b36e4e851521977bc5c4a8d429e1",
+    "scope": "full-text"
+  },
+  "cursor/plugins:pstack/skills/poteto-mode/playbooks/multi-phase-plan.md": {
+    "commit": "0e62c9820c8b4a4b755e5fd3d7942635298fdd4d",
+    "sha256": "98e0ed1acc5410fd23ed52cc399346c7c3f83f9f6f7068f8cc52d95ff84ab653",
+    "scope": "full-text"
+  },
+  "open-gsd/gsd-core:agents/gsd-planner.md": {
+    "commit": "83604648bcfb09ff72c706d214ba37ced47e0df9",
+    "sha256": "37056b33f796135effb8b3bdc9a9be0f263e512f945000fa4660254e1d814604",
+    "scope": "selected-lines"
+  },
+  "open-gsd/gsd-core:gsd-core/references/planner-interface-context.md": {
+    "commit": "83604648bcfb09ff72c706d214ba37ced47e0df9",
+    "sha256": "b28fa3da6ae739a81de4287e3fe893133e46ec406a8ee73355ec46145a9d9b15",
+    "scope": "full-text"
+  },
+  "mattpocock/skills:skills/engineering/to-tickets/SKILL.md": {
+    "commit": "6634aff3416b6cd9cc6ac825ab68349096ff35eb",
+    "sha256": "d952e2e773ace0bf72e06356d37e375f06e7e89c6071668699b3f6dffb3543c1",
+    "scope": "full-text"
+  },
+  "bmad-code-org/BMAD-METHOD:skills/method/bmad-agent-po/references/replan.md": {
+    "commit": "466d3822ba28eeff215d08a52500b2aa4df06cf3",
+    "sha256": "506d66b9172d7d08d01d6581b0c20cb4911cc1ea04dfbf962c05e732a957b3e5",
+    "scope": "full-text"
+  },
+  "open-gsd/gsd-core:docs/explanation/context-engineering.md": {
+    "commit": "83604648bcfb09ff72c706d214ba37ced47e0df9",
+    "sha256": "ab69ce6fe028b81fa6a2ecf2cb01555010168cb347f099aa9ff93fb4a61904ec",
+    "scope": "selected-lines"
+  },
+  "cursor/plugins:pstack/skills/principle-migrate-callers-then-delete-legacy-apis/SKILL.md": {
+    "commit": "0e62c9820c8b4a4b755e5fd3d7942635298fdd4d",
+    "sha256": "580ad9bb1a0994ecb924321ba49efc38a2f85c64e22c76fb133f57a78272a2e6",
+    "scope": "full-text"
+  },
+  "addyosmani/agent-skills:skills/deprecation-and-migration/SKILL.md": {
+    "commit": "6d9652ef3c1d10676d2bd61284e66c86cd3c6b41",
+    "sha256": "fc2f6ecbd3d8e23bbbc9cee8f6d0041e0b6cfce8a13942f1f18a6ef61706dba7",
+    "scope": "selected-lines"
+  },
+  "OthmanAdi/planning-with-files:skills/planning-with-files/SKILL.md": {
+    "commit": "c4f7d19c38c5459c7e37c4ac66399a403963338a",
+    "sha256": "d22db0a379b10bb51a745019257574db3078660c4d1056aaa23f47050bd9f8f6",
+    "scope": "selected-lines"
+  },
+  "mattpocock/skills:skills/productivity/handoff/SKILL.md": {
+    "commit": "6634aff3416b6cd9cc6ac825ab68349096ff35eb",
+    "sha256": "b6976f8159ee2d55c4810f955bbf6e16183c80ffcaff6f9627c0d7b6fa96fb05",
+    "scope": "selected-lines"
+  },
+  "cursor/plugins:pstack/skills/swarm/SKILL.md": {
+    "commit": "0e62c9820c8b4a4b755e5fd3d7942635298fdd4d",
+    "sha256": "8558089df5320e4ddf61126ca3d638404341584c8307dd6d20f8984e5ae3bbd1",
+    "scope": "full-text"
+  },
+  "cursor/plugins:pstack/skills/arena/SKILL.md": {
+    "commit": "0e62c9820c8b4a4b755e5fd3d7942635298fdd4d",
+    "sha256": "24366948a9546dcb7dfc15a5cf7a4571edd917a8c1efef060b458a0fad608053",
+    "scope": "full-text"
+  },
+  "cursor/plugins:pstack/skills/interrogate/SKILL.md": {
+    "commit": "0e62c9820c8b4a4b755e5fd3d7942635298fdd4d",
+    "sha256": "3f3c2e9b8cf6b180dba9f32a4aff85e5691b09805232468e37a0ba45437a9984",
+    "scope": "full-text"
+  },
+  "cursor/plugins:pstack/skills/principle-prove-it-works/SKILL.md": {
+    "commit": "0e62c9820c8b4a4b755e5fd3d7942635298fdd4d",
+    "sha256": "3d6c482e341974cfcb8d19ebf66fb1d4274d8673af35e36d3c231a6aa9e03f25",
+    "scope": "full-text"
+  },
+  "cursor/plugins:pstack/skills/principle-separate-before-serializing-shared-state/SKILL.md": {
+    "commit": "0e62c9820c8b4a4b755e5fd3d7942635298fdd4d",
+    "sha256": "2e5625d686b657e0b607c329fd8043bf50261b808239308fe4c6776e2817e95a",
+    "scope": "full-text"
+  },
+  "mattpocock/skills:skills/engineering/diagnosing-bugs/SKILL.md": {
+    "commit": "6634aff3416b6cd9cc6ac825ab68349096ff35eb",
+    "sha256": "849198df88cdb65fd0d97236604c1fca7ff2f22d2f705f9724a800d0266b118d",
+    "scope": "full-text"
+  },
+  "obra/superpowers:skills/systematic-debugging/SKILL.md": {
+    "commit": "522986dabe61efd8bee711a6ffe30df679cf6195",
+    "sha256": "4dde5f76c1be1fa303299b7396dfe628ea91ed46e77287886894192647ef7ea8",
+    "scope": "full-text"
+  },
+  "obra/superpowers:skills/systematic-debugging/condition-based-waiting.md": {
+    "commit": "522986dabe61efd8bee711a6ffe30df679cf6195",
+    "sha256": "e8318032f57e4c93727f426a4a54c7ece688b5e5303061f8bf987d0c926918bd",
+    "scope": "full-text"
+  },
+  "cursor/plugins:pstack/skills/principle-fix-root-causes/SKILL.md": {
+    "commit": "0e62c9820c8b4a4b755e5fd3d7942635298fdd4d",
+    "sha256": "79afd7e67d8951203231f6f1ccfc7b4a1f30d8d6cdb68e92755c80012414dbeb",
+    "scope": "full-text"
+  },
+  "cursor/plugins:pstack/skills/poteto-mode/playbooks/bug-fix.md": {
+    "commit": "0e62c9820c8b4a4b755e5fd3d7942635298fdd4d",
+    "sha256": "eef68686ea0128d36979c39ce88f5cd5c248eb4e58f1ca3229692b9902961170",
+    "scope": "full-text"
+  },
+  "cursor/plugins:pstack/skills/principle-attack-the-premise/SKILL.md": {
+    "commit": "0e62c9820c8b4a4b755e5fd3d7942635298fdd4d",
+    "sha256": "831e916c540f4b6b720b7472aeea6e6ef93996655e36cc2517221f6f2081b480",
+    "scope": "full-text"
+  },
+  "cursor/plugins:pstack/skills/tdd/SKILL.md": {
+    "commit": "0e62c9820c8b4a4b755e5fd3d7942635298fdd4d",
+    "sha256": "eeb868e2dfebee528d730a67d7b17498fac4bb85dec2e38bc5c5176aca4d5d2f",
+    "scope": "full-text"
+  },
+  "mattpocock/skills:skills/engineering/code-review/SKILL.md": {
+    "commit": "6634aff3416b6cd9cc6ac825ab68349096ff35eb",
+    "sha256": "a3f74e069e9f8fc81fd11471dd16f4002f81bd7abb84c4879a4461b5f17bba81",
+    "scope": "full-text"
+  },
+  "cursor/plugins:pstack/skills/blast-radius/SKILL.md": {
+    "commit": "0e62c9820c8b4a4b755e5fd3d7942635298fdd4d",
+    "sha256": "4248d03e22365207d2e5f90c9542720f80a88a6b42fd542ef88dde3cf9f9223f",
+    "scope": "selected-lines"
+  },
+  "obra/superpowers:skills/receiving-code-review/SKILL.md": {
+    "commit": "522986dabe61efd8bee711a6ffe30df679cf6195",
+    "sha256": "091df1629510af1b92fc4abd6f96732ebedb4cb2c0f3457e8f2740b0504a2438",
+    "scope": "full-text"
+  },
+  "mattpocock/skills:skills/engineering/tdd/SKILL.md": {
+    "commit": "6634aff3416b6cd9cc6ac825ab68349096ff35eb",
+    "sha256": "b180fc844c93498d5b159496f6b6a8c70c91fcf758119b3a1d3137d67c3c55de",
+    "scope": "selected-lines"
+  },
+  "mattpocock/skills:skills/engineering/research/SKILL.md": {
+    "commit": "6634aff3416b6cd9cc6ac825ab68349096ff35eb",
+    "sha256": "1f629e18ab899412683bc6a1c4efb4339999e27c2fdac328f26ee10a8c031d33",
+    "scope": "selected-lines"
+  },
+  "addyosmani/agent-skills:skills/source-driven-development/SKILL.md": {
+    "commit": "6d9652ef3c1d10676d2bd61284e66c86cd3c6b41",
+    "sha256": "36d95022095067b424c533041132e03577be99d4eb8165d30d76f1bb719e04c8",
+    "scope": "selected-lines"
+  },
+  "cursor/plugins:pstack/skills/why/SKILL.md": {
+    "commit": "0e62c9820c8b4a4b755e5fd3d7942635298fdd4d",
+    "sha256": "6b65b3180f1f1bd3b696d7933daf900747410c82931d220a3f57a98addb1c0fd",
+    "scope": "full-text"
+  },
+  "cursor/plugins:pstack/skills/benchmark-checklist/SKILL.md": {
+    "commit": "0e62c9820c8b4a4b755e5fd3d7942635298fdd4d",
+    "sha256": "5efd79495e3eebf3b53814861330fe812458212958f8f009492e866c329161f6",
+    "scope": "selected-lines"
+  },
+  "mattpocock/skills:skills/engineering/prototype/SKILL.md": {
+    "commit": "6634aff3416b6cd9cc6ac825ab68349096ff35eb",
+    "sha256": "04a5df3294f0af9d45607555c356cb80853ae13c6e93cfa5eb7eb8f8e22aff7a",
+    "scope": "selected-lines"
+  },
+  "mattpocock/skills:skills/engineering/prototype/LOGIC.md": {
+    "commit": "6634aff3416b6cd9cc6ac825ab68349096ff35eb",
+    "sha256": "f61c7d249e786a79ef289018901c348271e1798dd0b0bc5607b5c6f4d4a01ab9",
+    "scope": "selected-lines"
+  },
+  "mattpocock/skills:skills/engineering/prototype/UI.md": {
+    "commit": "6634aff3416b6cd9cc6ac825ab68349096ff35eb",
+    "sha256": "723211e878acbc7b6ff09755263f3295cde724ba902ff0064da41eed51d45ad3",
+    "scope": "selected-lines"
+  },
+  "cursor/plugins:pstack/skills/poteto-mode/playbooks/prototype.md": {
+    "commit": "0e62c9820c8b4a4b755e5fd3d7942635298fdd4d",
+    "sha256": "7aa1f52c691c3d46d5afc527b23f90977fce869ce33573c73c81a4c7f0cde962",
+    "scope": "selected-lines"
+  },
+  "anthropics/skills:skills/frontend-design/SKILL.md": {
+    "commit": "c82f95bc9d46711013adb11f692bcd915f559ce0",
+    "sha256": "d91970639e9f5c37682ac7ab60094d35f1c7c1f38d731bd56396563aee10c1d3",
+    "scope": "selected-lines"
+  },
+  "mattpocock/skills:skills/engineering/retro/SKILL.md": {
+    "commit": "6634aff3416b6cd9cc6ac825ab68349096ff35eb",
+    "sha256": "627dbb53d8d985bac9c0b13013e0f343ae975edd8ab0a213f6a18c649f2ff0e1",
+    "scope": "selected-lines"
+  },
+  "Fission-AI/OpenSpec:skills/openspec-update-change/SKILL.md": {
+    "commit": "4f28a56a994ddbcdd647c1639036ab8c8b6d62a6",
+    "sha256": "1351cbf78f8662eeab888848a0f210ebddcb0bb3bbf7a94a978b4f93bff9fa6a",
+    "scope": "selected-lines"
+  },
+  "cursor/plugins:pstack/skills/correct/SKILL.md": {
+    "commit": "0e62c9820c8b4a4b755e5fd3d7942635298fdd4d",
+    "sha256": "e347045d00c967a0b831ef883cc6ac79d21329aa10b5968637df95de7febf0ba",
+    "scope": "selected-lines"
+  },
+  "cursor/plugins:pstack/skills/no-prose/SKILL.md": {
+    "commit": "0e62c9820c8b4a4b755e5fd3d7942635298fdd4d",
+    "sha256": "95434ab1187858c5f8025a2186d8dbef1b0791d3ea184e246fc1e6b8bbb8d070",
+    "scope": "full-text"
+  },
+  "cursor/plugins:pstack/skills/principle-encode-lessons-in-structure/SKILL.md": {
+    "commit": "0e62c9820c8b4a4b755e5fd3d7942635298fdd4d",
+    "sha256": "228963799189f481827d6f28065f278bc2008ffa37030b1234cbd5814d36b9e9",
+    "scope": "full-text"
+  },
+  "mattpocock/skills:.agents/invocation.md": {
+    "commit": "6634aff3416b6cd9cc6ac825ab68349096ff35eb",
+    "sha256": "a8ee3ff9cab8fe247c5de4312320117c001df548960970a2769856349ec09402",
+    "scope": "selected-lines"
+  },
+  "anthropics/skills:skills/skill-creator/SKILL.md": {
+    "commit": "c82f95bc9d46711013adb11f692bcd915f559ce0",
+    "sha256": "dcd4803e61e913e6fc27294184cd3a71f09f5e924ff20c8a9a20173e7b3c2bcf",
+    "scope": "selected-lines"
+  },
+  "cursor/plugins:pstack/skills/poteto-mode/playbooks/eval.md": {
+    "commit": "0e62c9820c8b4a4b755e5fd3d7942635298fdd4d",
+    "sha256": "196940939bf05151705705e333ef73e12beabe8c362f4a4593aa69fe6705cb9f",
+    "scope": "selected-lines"
+  },
+  "obra/superpowers:skills/writing-skills/SKILL.md": {
+    "commit": "522986dabe61efd8bee711a6ffe30df679cf6195",
+    "sha256": "cbcc3623470fe1a73b81c5f67fd61856e7fe9318129661949355976872bab233",
+    "scope": "selected-lines"
+  },
+  "obra/superpowers:skills/brainstorming/SKILL.md": {
+    "commit": "522986dabe61efd8bee711a6ffe30df679cf6195",
+    "sha256": "76fc1645fc9f1d0945e523808d7cbcc4df5edc03dfa6b634f52bc20d7f7733d3",
+    "scope": "selected-lines"
+  },
+  "obra/superpowers:skills/brainstorming/builder-check-prompt.md": {
+    "commit": "522986dabe61efd8bee711a6ffe30df679cf6195",
+    "sha256": "36d51a4723d6f0a3ce5811a0ea3b3a8424f07533947e1355f5d8cb8cce40c55e",
+    "scope": "full-text"
+  },
+  "cursor/plugins:pstack/skills/architect/SKILL.md": {
+    "commit": "0e62c9820c8b4a4b755e5fd3d7942635298fdd4d",
+    "sha256": "aea83d7aa109eb73402182701b14c289844663ad9c8f959fedbef2df66787ce0",
+    "scope": "full-text"
+  },
+  "cursor/plugins:pstack/skills/principle-redesign-from-first-principles/SKILL.md": {
+    "commit": "0e62c9820c8b4a4b755e5fd3d7942635298fdd4d",
+    "sha256": "170e0a658783e43fee8ec5a8c2422a4abb8f69cef621dd1819a95910b8207034",
+    "scope": "full-text"
+  },
+  "cursor/plugins:pstack/docs/guide/04-design.md": {
+    "commit": "0e62c9820c8b4a4b755e5fd3d7942635298fdd4d",
+    "sha256": "e41952810df24c07a21ad10ebc2674a3350a03d4961a273fb6f681de87150a13",
+    "scope": "selected-lines"
+  },
+  "mattpocock/skills:skills/engineering/improve-codebase-architecture/SKILL.md": {
+    "commit": "6634aff3416b6cd9cc6ac825ab68349096ff35eb",
+    "sha256": "8617e4fe3fcbf5d5bcdd21999165cf72573c25b61e545779c84acdd76c8309f2",
+    "scope": "full-text"
+  },
+  "bmad-code-org/BMAD-METHOD:skills/method/bmad-code-review/step-03-triage.md": {
+    "commit": "466d3822ba28eeff215d08a52500b2aa4df06cf3",
+    "sha256": "950b8c0faa9ede279a16aa5c741f903792b849836413ac7ee79a4b57503e29cf",
+    "scope": "full-text"
+  },
+  "bmad-code-org/BMAD-METHOD:skills/method/bmad-code-review/step-04-route.md": {
+    "commit": "466d3822ba28eeff215d08a52500b2aa4df06cf3",
+    "sha256": "554d56a219c27a32336f1d6c5ca21acc7bebdba7bb53e85e0537cc858a19a04d",
+    "scope": "selected-lines"
+  },
+  "obra/superpowers:skills/subagent-driven-development/task-reviewer-prompt.md": {
+    "commit": "522986dabe61efd8bee711a6ffe30df679cf6195",
+    "sha256": "61a04c2fb29907887d8babee1594f5e35ae26d461e7e584f5b7c283215165e08",
+    "scope": "selected-lines"
+  },
+  "addyosmani/agent-skills:skills/code-review-and-quality/SKILL.md": {
+    "commit": "6d9652ef3c1d10676d2bd61284e66c86cd3c6b41",
+    "sha256": "56a436f56ccc9863081f57ea779f7a8c5b043eab13c3031240d23582d849313d",
+    "scope": "selected-lines"
+  },
+  "obra/superpowers:skills/subagent-driven-development/re-review-prompt.md": {
+    "commit": "522986dabe61efd8bee711a6ffe30df679cf6195",
+    "sha256": "ad54d0a10f1c2c8e656456e0a46e654af5dfe5ee6bcef63428cfd69b8dcd9311",
+    "scope": "selected-lines"
+  },
+  "obra/superpowers:skills/subagent-driven-development/references/final-review.md": {
+    "commit": "522986dabe61efd8bee711a6ffe30df679cf6195",
+    "sha256": "800f8f406660c859b2d5d2a24e5100d5f567e2e32f0a1063da92489d568184cb",
+    "scope": "full-text"
+  },
+  "bmad-code-org/BMAD-METHOD:skills/method/bmod-method/doc-templates/template-arch-spine.md": {
+    "commit": "466d3822ba28eeff215d08a52500b2aa4df06cf3",
+    "sha256": "618b1004f48dd4b48cfd84bc0baca21896c6b45e74613c53071921707e5269c3",
+    "scope": "selected-lines"
+  },
+  "bmad-code-org/BMAD-METHOD:skills/method/bmad-agent-po/references/spec.md": {
+    "commit": "466d3822ba28eeff215d08a52500b2aa4df06cf3",
+    "sha256": "f0ecd1cc025595635875e641ef3fa42914b9590876f522dbf8f9b90d6226df74",
+    "scope": "selected-lines"
+  },
+  "bmad-code-org/BMAD-METHOD:skills/core-tools/bmad-review/references/lens-structure.md": {
+    "commit": "466d3822ba28eeff215d08a52500b2aa4df06cf3",
+    "sha256": "cf15ae0caa4fc1c42f6fd07659baa5bf29510f8fb7c0cfb6b71ff3b6d23cfa1e",
+    "scope": "full-text"
+  },
+  "bmad-code-org/BMAD-METHOD:skills/core-tools/bmad-review/references/editorial-common.md": {
+    "commit": "466d3822ba28eeff215d08a52500b2aa4df06cf3",
+    "sha256": "3baa6f796f191a925d377a1e91774c2d03ea68df1744c8dc2eddfd3227218787",
+    "scope": "selected-lines"
+  },
+  "addyosmani/agent-skills:skills/documentation-and-adrs/SKILL.md": {
+    "commit": "6d9652ef3c1d10676d2bd61284e66c86cd3c6b41",
+    "sha256": "e346deb22a9aa12f1983663a8c36b463f6a3ab4281d9005f3a03f86b99e5cad9",
+    "scope": "selected-lines"
+  },
+  "mattpocock/skills:skills/engineering/domain-modeling/ADR-FORMAT.md": {
+    "commit": "6634aff3416b6cd9cc6ac825ab68349096ff35eb",
+    "sha256": "76f8be226ec34c6dbc298f6cdecade75f012b30001ff13cf0ca3a620761656b4",
+    "scope": "full-text"
+  },
+  "bmad-code-org/BMAD-METHOD:skills/method/bmad-project-context/references/best-practices.md": {
+    "commit": "466d3822ba28eeff215d08a52500b2aa4df06cf3",
+    "sha256": "850c45d2e1de44b1cd8e3b06b8175df53aac8983326d73351eab547bfacc532b",
+    "scope": "full-text"
+  },
+  "bmad-code-org/BMAD-METHOD:skills/method/bmad-project-context/references/template.md": {
+    "commit": "466d3822ba28eeff215d08a52500b2aa4df06cf3",
+    "sha256": "5e2bc291e734a481fd2925877adfbe82b03313f300baf67dfdb6fa22a1181601",
+    "scope": "full-text"
+  },
+  "addyosmani/agent-skills:skills/constraint-driven-development/SKILL.md": {
+    "commit": "6d9652ef3c1d10676d2bd61284e66c86cd3c6b41",
+    "sha256": "d0828c321be248912c0475b596b2270b6cdbb5d6c06988e54f8639e3033f34cf",
+    "scope": "selected-lines"
+  },
+  "addyosmani/agent-skills:skills/context-engineering/SKILL.md": {
+    "commit": "6d9652ef3c1d10676d2bd61284e66c86cd3c6b41",
+    "sha256": "aaa46e0956c9c46a303772134fde44aab75db05a36b851b0b72526fb545650a7",
+    "scope": "selected-lines"
+  },
+  "obra/superpowers:skills/writing-plans/SKILL.md": {
+    "commit": "522986dabe61efd8bee711a6ffe30df679cf6195",
+    "sha256": "8b9dc99f47da6f61983203fe4dc0f47d4ca7bdb75bfe81964b2ccbf3b32e3b3b",
+    "scope": "full-text"
+  },
+  "obra/superpowers:skills/subagent-driven-development/implementer-prompt.md": {
+    "commit": "522986dabe61efd8bee711a6ffe30df679cf6195",
+    "sha256": "b8ddb561a3a0e881be025f89f96978d9bacd9c07e117a4f75104362534f8b2f0",
+    "scope": "selected-lines"
+  },
+  "open-gsd/gsd-core:agents/gsd-executor.md": {
+    "commit": "83604648bcfb09ff72c706d214ba37ced47e0df9",
+    "sha256": "919a74667ea6a7a365ad2ac8bdc61e1a52bf5462872c9fa637bb33a460cf7e80",
+    "scope": "selected-lines"
+  }
 }

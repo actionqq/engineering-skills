@@ -1,635 +1,358 @@
-{
-  "schema_version": 1,
-  "methods": [
-    {
-      "id": "requirements",
-      "destinations": [
-        "skills/tech-design/references/requirements.md",
-        "skills/tech-design/SKILL.md"
-      ],
-      "sources": [
-        "mattpocock/skills:skills/productivity/grilling/SKILL.md",
-        "mattpocock/skills:skills/engineering/grill-with-docs/SKILL.md",
-        "mattpocock/skills:skills/engineering/to-spec/SKILL.md",
-        "Fission-AI/OpenSpec:docs/concepts.md",
-        "obra/superpowers:skills/brainstorming/SKILL.md"
-      ],
-      "retained": "沿决策依赖澄清，区分现状与行为变更，用可观察场景形成验收。 设计保持行为、关键决策和验收的完整性，文档组织与实施拆解分别判断。",
-      "adaptation_or_rejection": "不把每个事实变成用户访谈，不要求已授权工作重新审批，也不强制固定规格目录或 CLI。 单篇设计的拆分尊重用户选择及既有授权；代码只保留消除关键歧义的最小示例，不堆叠完整实现。",
-      "eval_cases": [
-        "design-requirements",
-        "design-preserve-single-document"
-      ]
-    },
-    {
-      "id": "domain",
-      "destinations": [
-        "skills/tech-design/references/domain.md"
-      ],
-      "sources": [
-        "mattpocock/skills:skills/engineering/domain-modeling/SKILL.md",
-        "mattpocock/skills:skills/engineering/domain-modeling/ADR-FORMAT.md",
-        "mattpocock/skills:skills/engineering/domain-modeling/CONTEXT-FORMAT.md",
-        "vercel/ai:skills/adr-skill/SKILL.md",
-        "cursor/plugins:pstack/skills/principle-model-the-domain/SKILL.md",
-        "cursor/plugins:pstack/skills/typescript-best-practices/references/patterns.md"
-      ],
-      "retained": "概念身份、生命周期、不变量、决策原因与被拒方案；以现有上下文减少重新推理。对互斥生命周期写明各状态携带的数据，并用合法的部分结果、独立属性和旧记录检验模型。",
-      "adaptation_or_rejection": "沿用有效文档位置与明确语义；对混淆的旧状态按授权范围改进。保留决策历史，不把建议或写代码自动标记为接受，也不越过明确只读或文件范围。",
-      "eval_cases": [
-        "design-domain"
-      ]
-    },
-    {
-      "id": "selection",
-      "destinations": [
-        "skills/tech-design/references/selection.md"
-      ],
-      "sources": [
-        "citypaul/.dotfiles:claude/.claude/skills/evaluate-existing-solutions/SKILL.md",
-        "citypaul/.dotfiles:claude/.claude/skills/evaluate-existing-solutions/references/evaluation-dimensions.md",
-        "citypaul/.dotfiles:claude/.claude/skills/evaluate-existing-solutions/references/evidence-and-currentness.md"
-      ],
-      "retained": "区分轻量预查、指定技术尽调、完整选型；硬约束、现有方案、构建成本、退出路径与证据时效。",
-      "adaptation_or_rejection": "不以功能打分覆盖硬约束；不把用户指定技术改成无边界市场调查。",
-      "eval_cases": [
-        "design-options",
-        "design-prescribed"
-      ]
-    },
-    {
-      "id": "module-depth",
-      "destinations": [
-        "skills/tech-design/references/architecture.md",
-        "skills/tech-review/references/architecture.md"
-      ],
-      "sources": [
-        "citypaul/.dotfiles:claude/.claude/skills/codebase-design/SKILL.md",
-        "citypaul/.dotfiles:claude/.claude/skills/codebase-design/references/deepening.md",
-        "citypaul/.dotfiles:claude/.claude/skills/improve-codebase-architecture/SKILL.md"
-      ],
-      "retained": "以接口背后隐藏的复杂度衡量模块深度；把调用顺序、失败、所有权等完整调用方负担计入；用反事实内联检查薄封装。",
-      "adaptation_or_rejection": "保留有独立授权、观测、兼容责任的薄边界，不以减少类数或统一层次为目标。",
-      "eval_cases": [
-        "design-caller-burden",
-        "review-architecture"
-      ]
-    },
-    {
-      "id": "alternatives",
-      "destinations": [
-        "skills/tech-design/references/alternatives.md"
-      ],
-      "sources": [
-        "citypaul/.dotfiles:claude/.claude/skills/codebase-design/references/design-it-twice.md",
-        "cursor/plugins:pstack/skills/architect/SKILL.md@dc596cc",
-        "cursor/plugins:pstack/skills/arena/SKILL.md@dc596cc",
-        "cursor/plugins:pstack/docs/guide/04-design.md@dc596cc"
-      ],
-      "retained": "同一中性题目下构造实质不同接口，用相同场景评估并寻找最强反对理由；当设计反复靠补丁和例外自洽时回退重审形态，将兼容亮点融入统一心智模型而非机械拼贴，可实证分叉交给最小探针或原型验证。",
-      "adaptation_or_rejection": "只有已授权且可用时采用独立代理；单作者方案比较不冒充独立探索；小改动不强制多个方案。吸收 pstack 重审形态、统一心智模型嫁接与探针/原型实证思路，不引入多模型 arena 面板、固定 worktree 编排或 Cursor 宿主配置。",
-      "eval_cases": [
-        "design-caller-burden",
-        "review-independence"
-      ]
-    },
-    {
-      "id": "structure",
-      "destinations": [
-        "skills/tech-design/references/structure.md"
-      ],
-      "sources": [
-        "citypaul/.dotfiles:claude/.claude/skills/structure-codebase/SKILL.md",
-        "citypaul/.dotfiles:claude/.claude/skills/structure-codebase/references/backend-patterns.md",
-        "citypaul/.dotfiles:claude/.claude/skills/structure-codebase/references/visible-hexagon.md",
-        "citypaul/.dotfiles:claude/.claude/skills/structure-codebase/references/enforcement-and-migration.md"
-      ],
-      "retained": "按真实变化归属决定目录；保留模块深度；依据真实内外边界显式隔离；检查依赖、源码根、深层目录和迁移阶段。 迁移计划包含包索引、架构记录、术语、图示及入门文档的同步和链接检查。",
-      "adaptation_or_rejection": "不把 hexagon 或 DDD 层次作为全项目模板，不用编译通过替代包路径规范检查。",
-      "eval_cases": [
-        "design-architecture",
-        "design-deep-path",
-        "plan-migration",
-        "docs-plan-maintenance"
-      ]
-    },
-    {
-      "id": "frontend",
-      "destinations": [
-        "skills/tech-design/references/frontend.md"
-      ],
-      "sources": [
-        "citypaul/.dotfiles:claude/.claude/skills/structure-codebase/references/frontend-patterns.md"
-      ],
-      "retained": "区分路由编排、领域特性、真正共享元素；显式判断数据/状态和服务端/客户端边界。",
-      "adaptation_or_rejection": "组件行数或 shared 名字不足以证明抽取合理；不把前端硬塞进后端分层。",
-      "eval_cases": [
-        "design-frontend"
-      ]
-    },
-    {
-      "id": "research",
-      "destinations": [
-        "skills/research/references/evidence.md",
-        "skills/research/SKILL.md"
-      ],
-      "sources": [
-        "arjunprabhulal/agent-skills:skills/research/deep-research/SKILL.md",
-        "citypaul/.dotfiles:claude/.claude/skills/evaluate-existing-solutions/references/evidence-and-currentness.md",
-        "cursor/plugins:pstack/skills/why/SKILL.md@bf0c7cd",
-        "addyosmani/agent-skills:skills/source-driven-development/SKILL.md"
-      ],
-      "retained": "拆解问题、优先一手来源、寻找反证、比较矛盾资料、区分观察与推断。 区分实现机制、可归属的历史动机和当前判断；沿引入及相关后续变更核对记录，保留提议与采纳、观察与推断的区别。对具体环境的能力问题，分别核对声明范围、解析版本、实际运行构建及对应发行版的证据。",
-      "adaptation_or_rejection": "不强制来源数量和统一长报告；同源转述不算独立证据；离线结论明确版本范围。 将 pstack why 的历史查证方法限定到历史动机问题，不把所有 why 问题强制变成全仓考古；缓存例为本地说明，缺少动机证据不编造历史。",
-      "eval_cases": [
-        "research-conflict",
-        "research-unavailable"
-      ]
-    },
-    {
-      "id": "faithful-experiment",
-      "destinations": [
-        "skills/research/references/experiments.md",
-        "skills/implement/references/fidelity.md"
-      ],
-      "sources": [
-        "mattpocock/skills:skills/engineering/prototype/LOGIC.md",
-        "mattpocock/skills:skills/engineering/tdd/mocking.md",
-        "citypaul/.dotfiles:claude/.claude/skills/codebase-design/references/deepening.md"
-      ],
-      "retained": "依赖替身按行为保真度选择；明确观察与结论的适用边界。",
-      "adaptation_or_rejection": "补充数据库、并发、性能及迁移实验的真实关键边界；模拟器不能证明目标数据库保证。 v0.2 将通用工程实验方法保留在 research 的条件参考中；原 prototype 用例已移除，不声明为 research 或前端能力的行为验证。",
-      "eval_cases": [
-        "implement-test-plan"
-      ]
-    },
-    {
-      "id": "planning",
-      "destinations": [
-        "skills/work-plan/references/delivery.md",
-        "skills/work-plan/SKILL.md",
-        "skills/implement/SKILL.md"
-      ],
-      "sources": [
-        "mattpocock/skills:skills/engineering/wayfinder/SKILL.md",
-        "mattpocock/skills:skills/engineering/to-tickets/SKILL.md",
-        "github/spec-kit:spec-driven.md",
-        "Fission-AI/OpenSpec:docs/concepts.md",
-        "robjsliwa/skills:skills/engineering/vertical-slice-phasing/SKILL.md"
-      ],
-      "retained": "先画决策依赖，决策具备后按可验证行为切片，并让意图、任务和验收保持关联。可协调切换时一次迁完，支持的版本或数据格式需要共存时按扩展、迁移、收缩排序。按独立执行和接续需求选择清单或任务说明，明确依赖解除条件和整体验收。在前置条件已满足的切片中，优先验证一旦失败会改变后续工作的假设，并分别验收恢复能力与容量。",
-      "adaptation_or_rejection": "不强制外部 tracker、每次会话一个工单、token 估算、library-first 或完整框架流程。 轻量 task spec、按需细化及上下文恢复规则是本集合的综合设计；不把设计拆文档作为拆任务前提，不强制每步独立文件、新会话或代理，不预写完整实现与测试。",
-      "eval_cases": [
-        "plan-decisions",
-        "plan-migration",
-        "plan-lightweight-checklist",
-        "plan-independent-briefs",
-        "implement-small-without-spec",
-        "implement-stale-unit-brief"
-      ]
-    },
-    {
-      "id": "implementation",
-      "destinations": [
-        "skills/implement/SKILL.md",
-        "skills/implement/references/testing.md"
-      ],
-      "sources": [
-        "mattpocock/skills:skills/engineering/implement/SKILL.md",
-        "mattpocock/skills:skills/engineering/tdd/SKILL.md",
-        "mattpocock/skills:skills/engineering/tdd/tests.md",
-        "trailofbits/skills:plugins/property-based-testing/skills/property-based-testing/SKILL.md",
-        "trailofbits/skills:plugins/property-based-testing/skills/property-based-testing/references/generating.md",
-        "trailofbits/skills:plugins/property-based-testing/skills/property-based-testing/references/reviewing.md",
-        "trailofbits/skills:plugins/property-based-testing/skills/property-based-testing/references/interpreting-failures.md",
-        "cursor/plugins:pstack/skills/principle-subtract-before-you-add/SKILL.md",
-        "cursor/plugins:pstack/skills/principle-boundary-discipline/SKILL.md",
-        "citypaul/.dotfiles:claude/.claude/skills/codebase-design/SKILL.md",
-        "mattpocock/skills:skills/engineering/triage/SKILL.md"
-      ],
-      "retained": "有意义的 red/green、逐个行为切片、通过稳定行为边界验证、成功与失败路径、独立期望值。 完成前对照验收追踪实际成功与失败行为，不以测试成功替代自审。 按契约选择属性，生成有效输入并保留边界例，解释缩减后的反例及其归因。当前调用方的责任和输入边界决定是否需要抽象或校验；按所需行为选择反馈范围。新增能力前按领域术语追踪已有入口及契约，判断是已有能力可复用，还是目标入口缺少连接。",
-      "adaptation_or_rejection": "不要求为机械小改制造测试，不排斥确有价值的内部算法测试，不自动提交；测试设计可独立交付。 属性测试仅用于有实质输入空间缺口的任务；不照搬统一性质强弱排序、固定样本数或截止时间，不为测试凭空增加生产接口。幂等恒等实现、空排序结果、共同错误的编解码器是本地补充的性质不足反例。",
-      "eval_cases": [
-        "implement-feature",
-        "implement-test-plan",
-        "implement-test-code",
-        "implement-baseline"
-      ]
-    },
-    {
-      "id": "refactor",
-      "destinations": [
-        "skills/implement/references/refactoring.md"
-      ],
-      "sources": [
-        "mattpocock/skills:skills/engineering/tdd/SKILL.md",
-        "citypaul/.dotfiles:claude/.claude/skills/structure-codebase/references/enforcement-and-migration.md",
-        "addyosmani/agent-skills:skills/code-review-and-quality/SKILL.md",
-        "cursor/plugins:pstack/skills/principle-minimize-reader-load/SKILL.md"
-      ],
-      "retained": "相关行为有保护时整理结构；将机械迁移与行为变更分开，逐步验证真实依赖。 授权迁移后同步反映当前结构的文档，保留历史决策理由。 从具体修改或理解成本选择控制流、规则归属、类型边界、转发层或计算与编排的调整，并核对每种调整的保留条件。 用共享导入规则的完整示例说明调用方决策如何集中、协议边界为何保留，以及行为等价和职责改进如何分别验证。沿读取追到状态来源及写入者，优先推导含义相同的值，为独立事实保留明确写入者。",
-      "adaptation_or_rejection": "补充失败语义等价、用户脏工作区保护、源码根路径和基线区分，不把全部重构推迟到仪式性末尾。 上游简化候选作为条件方法；不采用固定行数、第三次使用才抽象、每次完整测试或所有重构必须拆 PR 的要求。 导入例为本地假设场景，不是仓库实测结果；允许部分导入与全有或全无导入的差异用于检验合并前提。",
-      "eval_cases": [
-        "review-code-regression",
-        "design-deep-path",
-        "implement-baseline"
-      ]
-    },
-    {
-      "id": "reproduce",
-      "destinations": [
-        "skills/diagnose/references/reproduction.md"
-      ],
-      "sources": [
-        "mattpocock/skills:skills/engineering/diagnosing-bugs/SKILL.md",
-        "obra/superpowers:skills/systematic-debugging/SKILL.md",
-        "obra/superpowers:skills/systematic-debugging/condition-based-waiting.md"
-      ],
-      "retained": "构建能抓住目标症状的反馈回路；缩减、重放、差分、二分、性能基线；间歇问题记录发生率和条件。",
-      "adaptation_or_rejection": "拒绝无回路禁止读代码/提出假设、必须完全最小化、固定 3–5 假设；不可复现仍能给有边界的静态证据。 本轮补回正文缺失的二分边界方法；跳过环境失败，保留候选范围，因果确认与定位分开。",
-      "eval_cases": [
-        "debug-wrong-theory",
-        "debug-intermittent",
-        "debug-no-repro",
-        "debug-bisect-unknown"
-      ]
-    },
-    {
-      "id": "causal-tracing",
-      "destinations": [
-        "skills/diagnose/references/tracing.md",
-        "skills/diagnose/SKILL.md"
-      ],
-      "sources": [
-        "obra/superpowers:skills/systematic-debugging/root-cause-tracing.md",
-        "obra/superpowers:skills/systematic-debugging/defense-in-depth.md",
-        "mattpocock/skills:skills/engineering/diagnosing-bugs/SKILL.md",
-        "trailofbits/skills:plugins/variant-analysis/skills/variant-analysis/SKILL.md",
-        "trailofbits/skills:plugins/variant-analysis/skills/variant-analysis/references/root-cause.md",
-        "trailofbits/skills:plugins/variant-analysis/skills/variant-analysis/references/searching.md",
-        "trailofbits/skills:plugins/variant-analysis/skills/variant-analysis/references/triage.md"
-      ],
-      "retained": "从坏值向来源回溯，比较正常路径，对可证伪预测逐次探测，根因修复后重跑原场景并清理探针。 在确认缺陷且任务或扩散证据支持时，校准已知实例、逐维扩大搜索，并用调用条件和保护机制排除误报。修复入口把额外防护限定在可绕过原修复的实际路径。",
-      "adaptation_or_rejection": "不把三次失败等同架构错误；校验放在实际责任边界，不要求每层重复；区分紧急缓解和根因证明。 仅在授权范围内沿真实传播机制搜索；不强制全仓扫描、多代理、误报百分比、CI 规则或固定报告模板。不可达隐患与已证实缺陷分开；相同读写形状但受有效事务约束的反例为本地说明。",
-      "eval_cases": [
-        "debug-wrong-theory",
-        "debug-intermittent",
-        "debug-no-repro"
-      ]
-    },
-    {
-      "id": "design-review",
-      "destinations": [
-        "skills/tech-review/references/design.md"
-      ],
-      "sources": [
-        "warpdotdev/oz-for-oss:.agents/skills/review-spec/SKILL.md",
-        "vercel/ai:skills/adr-skill/SKILL.md",
-        "mattpocock/skills:skills/engineering/to-tickets/SKILL.md",
-        "obra/superpowers:skills/brainstorming/builder-check-prompt.md@22f0b46",
-        "cursor/plugins:pstack/docs/guide/04-design.md@dc596cc"
-      ],
-      "retained": "检查需求、接口、依赖、缺项、矛盾与可实施性，以具体位置和场景提出建议。按决策成熟度分层审查：未定型方案先审形态并推动可实证假设走最小探针/原型，定型后采用 builder 视角只报猜错会破契约/不变量或引发返工的缺口，并反向指出过度细化、补丁堆叠与正文评审流水账。对实施计划检查任务产物、依赖释放条件、循环或多余阻塞、并行写入冲突及整体集成验收归属。",
-      "adaptation_or_rejection": "完整复审重读全文及治理材料，但不为凑发现向可逆实现细节无限钻探，仅剩可逆细节或可选改进即判 ready to implement；默认只读，已有修订授权则落实；不借评审擅自重写治理文件。吸收 superpowers v7 builder-check 止钻过滤与 pstack 原型实证思路，但不强制单轮上限、不要求必须先写代码才评审、不引入宿主子代理编排。",
-      "eval_cases": [
-        "review-design-full"
-      ]
-    },
-    {
-      "id": "code-review",
-      "destinations": [
-        "skills/tech-review/references/code.md",
-        "skills/tech-review/references/independence.md"
-      ],
-      "sources": [
-        "mattpocock/skills:skills/engineering/code-review/SKILL.md",
-        "citypaul/.dotfiles:claude/.claude/skills/improve-codebase-architecture/SKILL.md",
-        "addyosmani/agent-skills:skills/code-review-and-quality/SKILL.md",
-        "warpdotdev/common-skills:.agents/skills/check-impl-against-spec/SKILL.md",
-        "obra/superpowers:skills/receiving-code-review/SKILL.md",
-        "obra/superpowers:skills/subagent-driven-development/task-reviewer-prompt.md@522986d",
-        "obra/superpowers:skills/subagent-driven-development/re-review-prompt.md@522986d",
-        "obra/superpowers:skills/subagent-driven-development/SKILL.md@522986d"
-      ],
-      "retained": "规范与需求双维度；审查真实变更及上下文；独立上下文可以减轻作者锚定。 将可维护性问题对应到具体责任或控制流调整，并核对保留现状的理由与全路径成本。从需求追到真实行为，并从变更带来的副作用回查范围，计入未改动代码已经实现的承诺。把新增防护或兼容建议追到现有调用方或已发布的承诺，保留仓外消费者的证据边界。默认静态审查、复用同快照新鲜可核对测试/CI证据并审视测试质量与输出噪音；不重跑已验证套件，不因证据截断/未读到而重跑补日志；仅对现有运行无法回答的具体怀疑跑单条聚焦验证，重型校验（整包套件、race detector、压力循环）在报告中建议而非直接执行。",
-      "adaptation_or_rejection": "修正 HEAD diff 无法覆盖 WIP 的问题；不强制 tracker/两个代理/代码坏味道清单；保留双维度并合并去重、按影响排序。 简化候选不是自动缺陷；不以行数和文件数判定收益，不为只读评审强制修改源码进行变异实验。吸收 superpowers 不重跑已有套件、截断证据不靠重跑再生、重型校验改为报告建议与审查输出噪音等规则，剥离其 controller/REPORT_FILE/TDD 编排脚手架。",
-      "eval_cases": [
-        "review-code-regression",
-        "review-mixed-wip",
-        "review-independence"
-      ]
-    },
-    {
-      "id": "authoring",
-      "destinations": [
-        "skills/skill-dev/SKILL.md",
-        "skills/skill-dev/references/authoring.md"
-      ],
-      "sources": [
-        "anthropics/skills:skills/skill-creator/SKILL.md",
-        "mattpocock/skills:skills/productivity/writing-for-agents/SKILL.md",
-        "mattpocock/skills:skills/productivity/writing-for-agents/SKILL-MECHANICS.md",
-        "cursor/plugins:pstack/skills/principle-boundary-discipline/SKILL.md",
-        "obra/superpowers:skills/systematic-debugging/defense-in-depth.md"
-      ],
-      "retained": "围绕用途、触发边界和交付定义入口；按分支组织可达资源；新建交付实际文件，修改定位原因并保留无关有效行为。 解释关键判断的作用机制和适用假设，用起点、选择依据及结果构成完整示例，保留影响理解的边界。在执行者选择动作的位置交代启用条件，区分日常实现和可绕过根因修复的特殊路径。",
-      "adaptation_or_rejection": "主流程聚焦创建与修改；上游对照可用于补缺，也可改善已覆盖任务的判断、解释或例子。保留必要来源与许可，不强制每次建研究档案或评估用例。独立运行不依赖作者私有路径或另一 Skill。解释不替代真实约束；不要求每条指令配例子，不从一次成功归因模型收益，不以字数压缩有效方法。",
-      "eval_cases": [
-        "skill-dev-create",
-        "skill-dev-collision"
-      ]
-    },
-    {
-      "id": "evaluation",
-      "destinations": [
-        "skills/skill-dev/references/review.md",
-        "skills/skill-dev/references/authoring.md"
-      ],
-      "sources": [
-        "anthropics/skills:skills/skill-creator/SKILL.md",
-        "anthropics/skills:skills/skill-creator/agents/grader.md",
-        "anthropics/skills:skills/skill-creator/agents/comparator.md"
-      ],
-      "retained": "需要新执行证据时，使用真实请求、轨迹和产物检验行为；修改以旧版检查相关回归，效果比较采用公平基线；可按请求独立设计评估。任务是否完成与失败原因分别记录，原因不足时保留未知。已有执行证据的归因和方法推演由默认内容审查承接。",
-      "adaptation_or_rejection": "新模型实验先确认问题、机制和授权，按当前问题、受影响模式及可信回归选择范围；完整能力评估才覆盖全部模式。缺少条件时继续内容审查与已有证据分析，不生成待运行材料，也不用作者推演冒充独立运行。未知原因的超时不默认归为环境故障；结果与归因的分离是本地综合修正，不是上游固定状态协议。不要求 Claude Code、固定代理或跨宿主评测。",
-      "eval_cases": [
-        "skill-dev-create",
-        "skill-dev-collision",
-        "skill-dev-eval-leak"
-      ]
-    },
-    {
-      "id": "document-ownership",
-      "destinations": [
-        "skills/diagnose/SKILL.md",
-        "skills/implement/SKILL.md",
-        "skills/frontend-prototype/SKILL.md",
-        "skills/research/SKILL.md",
-        "skills/skill-dev/SKILL.md",
-        "skills/tech-design/SKILL.md",
-        "skills/tech-review/SKILL.md",
-        "skills/work-plan/SKILL.md"
-      ],
-      "sources": [
-        "citypaul/.dotfiles:claude/.claude/skills/expectations/SKILL.md"
-      ],
-      "retained": "重要变更中及时保留有效发现，按信息归属写入现有正式文档；临时进度与长期规则分开，避免重复记录。",
-      "adaptation_or_rejection": "不新增文档入口，不强制每次修改全部文档；读取项目对 CONTEXT 的定义，遵守只读和指定文件边界。将检查落实到各入口职责，非依赖安装 expectations。",
-      "eval_cases": [
-        "docs-design-context",
-        "docs-design-supersede",
-        "docs-implement-sync",
-        "docs-implement-no-churn",
-        "docs-implement-file-limit",
-        "docs-research-evidence",
-        "docs-plan-maintenance",
-        "docs-diagnose-readonly",
-        "docs-review-consistency",
-        "docs-handover-pending",
-        "docs-skill-dev-source-chain",
-        "docs-design-lazy-create"
-      ]
-    },
-    {
-      "id": "document-lifecycle",
-      "destinations": [
-        "skills/tech-design/references/domain.md",
-        "skills/implement/references/documents.md",
-        "skills/tech-design/references/requirements.md",
-        "skills/work-plan/SKILL.md",
-        "skills/tech-review/SKILL.md",
-        "skills/tech-review/references/design.md"
-      ],
-      "sources": [
-        "mattpocock/skills:skills/engineering/domain-modeling/SKILL.md",
-        "citypaul/.dotfiles:claude/.claude/skills/ubiquitous-language/SKILL.md",
-        "vercel/ai:skills/adr-skill/SKILL.md",
-        "Fission-AI/OpenSpec:docs/concepts.md"
-      ],
-      "retained": "术语确定后即时记录、材料按需创建；设计随约束和方案变化更新；ADR 状态、替代关联、索引及实施证据持续维护，保留历史理由。 明确接受、替代、进度变化和检查结果产生时的维护触发点，保留过往验证的实际适用范围。",
-      "adaptation_or_rejection": "CONTEXT 不固定为术语表；轻量 ADR 链接计划与证据，不强制复制实施细节或引入 OpenSpec 目录/CLI；已授权决策不重复审批，未验证结果不得写为通过。 决策、实施、验证三类状态的分离及失效检查是本集合基于这些来源的综合设计，并非上游共同规定的状态机；经用户确认采用明确的默认状态及最小状态记录要求；具体枚举、三维分离和 stale 语义是本集合的综合设计，不冒充上游原文。允许语义等价标签，授权范围内改进误导性的旧格式；历史或证据不足时保留未知，不推断批准或通过。",
-      "eval_cases": [
-        "docs-design-context",
-        "docs-design-supersede",
-        "docs-design-lazy-create",
-        "docs-implement-sync",
-        "docs-implement-no-churn",
-        "docs-implement-file-limit",
-        "docs-review-consistency",
-        "docs-legacy-status"
-      ]
-    },
-    {
-      "id": "published-contracts",
-      "destinations": [
-        "skills/tech-design/references/contracts.md"
-      ],
-      "sources": [
-        "citypaul/.dotfiles:claude/.claude/skills/api-design/SKILL.md",
-        "citypaul/.dotfiles:claude/.claude/skills/api-design/resources/api-evolution.md",
-        "citypaul/.dotfiles:claude/.claude/skills/api-design/resources/api-security.md"
-      ],
-      "retained": "按实际消费者、序列化、未知值和旧新版本检查兼容；明确重试身份、对象与属性授权、边界资源约束。先看重复操作的可观察效果，已有操作语义或业务身份能满足承诺时可以直接复用。",
-      "adaptation_or_rejection": "不强制 HTTP、特定版本策略或框架；拒绝规则高于用户要求的措辞。允许明确授权的协调破坏性变更；宽容解析不等于任意字段可写。",
-      "eval_cases": [
-        "design-wire-compatibility",
-        "design-authorized-break"
-      ]
-    },
-    {
-      "id": "runtime-systems",
-      "destinations": [
-        "skills/tech-design/references/systems.md",
-        "skills/tech-design/SKILL.md"
-      ],
-      "sources": [
-        "citypaul/.dotfiles:claude/.claude/skills/api-design/SKILL.md",
-        "citypaul/.dotfiles:claude/.claude/skills/codebase-design/references/deepening.md"
-      ],
-      "retained": "把跨进程依赖、重试和副作用边界补到系统设计，而不止画模块目录。能按契约直接返回错误时沿用现有错误路径；部分提交或重投会改变承诺结果时再设计恢复。",
-      "adaptation_or_rejection": "综合工程补强：按持久化转移检查故障窗口，结合容量、恢复、可观察性。不是上游完整分布式系统方法的逐条转录；不强制队列、微服务或虚构容量目标。",
-      "eval_cases": [
-        "design-worker-crash"
-      ]
-    },
-    {
-      "id": "migration-recovery",
-      "destinations": [
-        "skills/implement/references/evolution.md",
-        "skills/implement/SKILL.md"
-      ],
-      "sources": [
-        "citypaul/.dotfiles:claude/.claude/skills/structure-codebase/references/enforcement-and-migration.md",
-        "mattpocock/skills:skills/engineering/prototype/LOGIC.md",
-        "citypaul/.dotfiles:claude/.claude/skills/api-design/resources/api-evolution.md",
-        "addyosmani/agent-skills:skills/deprecation-and-migration/SKILL.md",
-        "cursor/plugins:pstack/skills/principle-migrate-callers-then-delete-legacy-apis/SKILL.md"
-      ],
-      "retained": "保留渐进迁移、真实边界实验和兼容演进，实施入口可独立获得所需方法。退役依赖实际迁移情况时，核对使用信号能看见的消费者及其运行周期，区别迁移完成与获准结束支持。内部调用方能同时切换且旧数据仍有效时直接迁完；一次事务验证回滚，分批提交才设计续跑。",
-      "adaptation_or_rejection": "综合工程补强：历史数据、检查点、并发写入、值级不变量、发布顺序及代码回滚/数据恢复。条件加载；本地实现不意味着生产操作已获授权。",
-      "eval_cases": [
-        "implement-backfill-restart"
-      ]
-    },
-    {
-      "id": "frontend-design-foundation",
-      "destinations": [
-        "skills/frontend-prototype/references/design-foundation.md",
-        "skills/implement/references/frontend.md",
-        "skills/tech-review/references/frontend.md"
-      ],
-      "sources": [
-        "anthropics/claude-code:plugins/frontend-design/skills/frontend-design/SKILL.md",
-        "pbakaus/impeccable:skill/SKILL.src.md",
-        "nextlevelbuilder/ui-ux-pro-max-skill:.claude/skills/ui-ux-pro-max/SKILL.md",
-        "tasteskill/tasteskill:skills/taste-skill/SKILL.md",
-        "citypaul/.dotfiles:claude/.claude/skills/structure-codebase/references/frontend-patterns.md",
-        "mattpocock/skills:skills/engineering/prototype/UI.md"
-      ],
-      "retained": "Share task-relevant hierarchy, layout, content, and visual principles across delivery profiles. The prototype uses a readable sketch; implementation and review retain their production design-system and quality concerns.",
-      "adaptation_or_rejection": "Existing conventions and explicit briefs outrank novelty. Prototype styling stops at what changes the decision: no full visual system, brand polish, or fixed aesthetic recipes by default. Role-specific references remain local and need not have identical content. Production guidance is not copied wholesale into prototype work. These delivery and packaging boundaries are local synthesis, not an upstream mandate or measured model advantage.",
-      "eval_cases": []
-    },
-    {
-      "id": "frontend-interaction-states",
-      "destinations": [
-        "skills/frontend-prototype/references/interaction.md",
-        "skills/implement/references/frontend.md",
-        "skills/tech-review/references/frontend.md"
-      ],
-      "sources": [
-        "pbakaus/impeccable:skill/SKILL.src.md",
-        "nextlevelbuilder/ui-ux-pro-max-skill:.claude/skills/ui-ux-pro-max/SKILL.md",
-        "vercel-labs/web-interface-guidelines:README.md",
-        "mattpocock/skills:skills/engineering/prototype/LOGIC.md",
-        "mattpocock/skills:skills/engineering/prototype/UI.md"
-      ],
-      "retained": "Preserve meaningful controls, state visibility, representative content, and comparable scenarios. Prototype only the decisive interaction; implementation and review consider the actual production flow and applicable failure states.生产界面按操作含义区分独立点击、同意图重发及过期响应覆盖。",
-      "adaptation_or_rejection": "A frontend prototype defaults to local data, in-memory state, and simulated effects. Use browser-local sample state when recovery after reload or return is the behavior being judged. Include loading, errors, responsiveness, focus, and other states only when they affect the question. Default variant counts and mandatory integration into an existing route are not adopted.",
-      "eval_cases": []
-    },
-    {
-      "id": "frontend-prototype-evidence",
-      "destinations": [
-        "skills/frontend-prototype/SKILL.md",
-        "skills/frontend-prototype/references/verification.md"
-      ],
-      "sources": [
-        "mattpocock/skills:skills/engineering/prototype/SKILL.md",
-        "mattpocock/skills:skills/engineering/prototype/LOGIC.md",
-        "pbakaus/impeccable:skill/SKILL.src.md",
-        "anthropics/claude-code:plugins/frontend-design/skills/frontend-design/SKILL.md",
-        "mattpocock/skills:skills/engineering/prototype/UI.md",
-        "GSA/plainlanguage.gov:_pages/guidelines/test/usability-testing.md"
-      ],
-      "retained": "A disposable, easy-to-run prototype answers a concrete question. Keep local state, expose the relevant effect, walk through the result, and distinguish observed behavior from user preference or production readiness. Use a realistic goal to observe discovery. Record any hint and account for learning when comparing alternatives.",
-      "adaptation_or_rejection": "For this frontend scope, standalone work prefers HTML/CSS and minimal JavaScript; project reuse is conditional on lower effort or necessary context. This is our chosen adaptation: the upstream single-file HTML rule targets logic demos, while its UI branch prefers existing pages and multiple variants. We retain question-driven, low-cost work but reject mandatory variants, full-app architecture, automated tests, production QA, automatic commits, and automatic promotion. Technical experiments remain outside this entry.",
-      "eval_cases": []
-    },
-    {
-      "id": "prototype-visual-direction-conditional",
-      "destinations": [
-        "skills/frontend-prototype/references/design-foundation.md"
-      ],
-      "sources": [
-        "anthropics/skills:skills/frontend-design/SKILL.md",
-        "pbakaus/impeccable:.agents/skills/impeccable/SKILL.md"
-      ],
-      "retained": "When visual direction is genuinely being compared, ground the direction in the subject, audience, and interface job; make typography, palette, information hierarchy, and density deliberate and visible.",
-      "adaptation_or_rejection": "The local prototype is a low-cost decision sketch, not a production-grade redesign. Borrow only the relevant visual-choice and surface-mode reasoning; reject upstream runtime launcher, full polish floor, default motion, and automatic design-system work.",
-      "eval_cases": []
-    },
-    {
-      "id": "technical-document-prose",
-      "destinations": [
-        "skills/tech-design/references/documentation.md",
-        "skills/work-plan/SKILL.md"
-      ],
-      "sources": [
-        "cursor/plugins:pstack/skills/technical-writing/SKILL.md",
-        "cursor/plugins:pstack/skills/unslop/SKILL.md",
-        "obra/superpowers:skills/brainstorming/SKILL.md@22f0b46",
-        "cursor/plugins:pstack/docs/guide/04-design.md@dc596cc"
-      ],
-      "retained": "Choose the purpose of a document section, write explicit actor-condition-outcome statements, preserve stable terminology, put prerequisites before instructions, avoid vague claims and filler. Keep design docs unambiguous rather than exhaustive: mark reversible internal detail explicitly as left to implementation, settle overall shape and empirical technical forks before polishing prose, and consolidate revisions in place instead of layering review patches.",
-      "adaptation_or_rejection": "Keep the v0.3 prose check in design documentation and planning. Adapt superpowers v7's explicit builder-delegation boundary and pstack's prototype-over-untested-prose discipline without importing hard single-round gates, mandatory writing-plans handoffs, English-only vocabulary bans, or plugin-specific invocation settings.",
-      "eval_cases": []
-    },
-    {
-      "id": "external-review-feedback-handling",
-      "destinations": [
-        "skills/tech-design/SKILL.md"
-      ],
-      "sources": [
-        "obra/superpowers:skills/receiving-code-review/SKILL.md",
-        "cursor/plugins:pstack/skills/architect/SKILL.md@dc596cc",
-        "cursor/plugins:pstack/docs/guide/04-design.md@dc596cc"
-      ],
-      "retained": "Understand and verify review feedback in project context before accepting it, provide technical reasons for disagreement, keep per-finding dispositions in the review thread/reply while consolidating accepted changes into the design prose in place, settle empirical forks with cheap probes/prototypes, and reopen shape comparison when repeated patches or exceptions are needed.",
-      "adaptation_or_rejection": "Upstream receiving-code-review is explicitly code-review reception; design/ADR disposition routing and in-place consolidation are local adaptations combining pstack's redesign-over-patching and empirical-probe principles. Reject universal stop-on-any-ambiguity, unconditional implementation steps, and Cursor-specific orchestration.",
-      "eval_cases": []
-    },
-    {
-      "id": "conditional-security-implementation",
-      "destinations": [
-        "skills/implement/SKILL.md"
-      ],
-      "sources": [
-        "openai/skills:skills/.curated/security-best-practices/SKILL.md"
-      ],
-      "retained": "Identify actual language/framework and trust boundary, consult matching security guidance, prefer secure defaults during implementation, and be candid about unsupported checks.",
-      "adaptation_or_rejection": "Upstream source explicitly supports Python, JavaScript/TypeScript, and Go. Do not copy language-specific rules into a universal implement Skill or imply coverage for Java/Spring. Security risk prompts are conditional, without automatically triggering a full audit.",
-      "eval_cases": []
-    },
-    {
-      "id": "v03-local-verification-method",
-      "destinations": [
-        "skills/implement/references/verification.md"
-      ],
-      "sources": [
-        "cursor/plugins:pstack/skills/tdd/SKILL.md"
-      ],
-      "retained": "Local evidence-to-claim mapping. Reuse a faithful reproduction for a regression and add coverage when a meaningful gap warrants it. Expand checks when the affected contract, integration, or project requirement calls for them.",
-      "adaptation_or_rejection": "The December 2 regression guidance adapts pstack's choice of a proportionate check. The existing evidence-to-claim mapping remains locally authored.",
-      "eval_cases": []
-    },
-    {
-      "id": "v03-local-security-review-method",
-      "destinations": [
-        "skills/tech-review/references/security.md"
-      ],
-      "sources": [],
-      "retained": "Local v0.3 security review lens for boundaries, authorization, secrets, and evidenced findings.",
-      "adaptation_or_rejection": "This bookkeeping group records a previously unmapped reference. No new specialist security audit capability or upstream provenance claim is implied.",
-      "eval_cases": []
-    },
-    {
-      "id": "v03-local-upstream-integration-method",
-      "destinations": [
-        "skills/skill-dev/references/upstream-sync.md"
-      ],
-      "sources": [],
-      "retained": "Local v0.3 capability-package discovery and disposition method; inspect useful unchanged methods as well as deltas and gaps, including decision models, explanations and worked success examples for already-covered tasks.",
-      "adaptation_or_rejection": "Positive method value is a valid reason for adaptation or replacement without first demonstrating a defect. Keep task value and applicability explicit; no duplicate material, mandatory broad sweep, or unsupported effectiveness claim. This is local integration guidance, not a claim that the earlier breadth of discovery was absent.",
-      "eval_cases": []
-    },
-    {
-      "id": "skill-method-review",
-      "destinations": [
-        "skills/skill-dev/SKILL.md",
-        "skills/skill-dev/references/review.md"
-      ],
-      "sources": [
-        "anthropics/skills:skills/skill-creator/SKILL.md",
-        "anthropics/skills:skills/skill-creator/agents/analyzer.md",
-        "mattpocock/skills:skills/productivity/writing-for-agents/SKILL.md",
-        "warpdotdev/common-skills:.agents/skills/skill-doctor/references/skill-improvements.md",
-        "obra/superpowers:skills/writing-skills/SKILL.md@22f0b46",
-        "softaworks/agent-toolkit:skills/skill-judge/SKILL.md"
-      ],
-      "retained": "Review task outcomes and consequential method decisions before packaging; walk through prerequisites, domain correctness, failure recovery, completion, and cost. Choose checks by capability type, analyze available artifacts and execution traces, and attribute failures before proposing the smallest reusable correction.",
-      "adaptation_or_rejection": "Static walkthroughs and existing-evidence analysis are default review methods, not new model experiments. Do not import mandatory TDD or agent runs, fixed scores or knowledge ratios, automatic transcript collection, universal prohibition lists, automatic deployment, or assumptions about what a model already knows. The serialized-field counterexample is a local illustration, not an executed benchmark.",
-      "eval_cases": []
-    }
-  ]
-}
+[
+  {
+    "destinations": [
+      "skills/tech-design/SKILL.md",
+      "skills/tech-design/references/requirements.md"
+    ],
+    "sources": [
+      "mattpocock/skills:skills/productivity/grilling/SKILL.md",
+      "mattpocock/skills:skills/engineering/domain-modeling/SKILL.md",
+      "bmad-code-org/BMAD-METHOD:skills/method/bmad-project-context/SKILL.md",
+      "obra/superpowers:skills/brainstorming/SKILL.md",
+      "obra/superpowers:skills/brainstorming/builder-check-prompt.md"
+    ],
+    "decision": "面向实施的设计有初稿后、判定就绪前，使用 Builder Check 第 14–20 行原文自检。按决策依赖澄清，项目可回答的事实自行查证，实施者能决定的细节留给实施阶段。省去固定结束语、访谈、派发和写文档的要求。"
+  },
+  {
+    "destinations": [
+      "skills/tech-design/references/codebase-design.md"
+    ],
+    "sources": [
+      "mattpocock/skills:skills/engineering/codebase-design/SKILL.md",
+      "mattpocock/skills:skills/engineering/codebase-design/DEEPENING.md",
+      "mattpocock/skills:skills/engineering/improve-codebase-architecture/SKILL.md",
+      "cursor/plugins:pstack/skills/architect/SKILL.md"
+    ],
+    "decision": "保留 Matt 的深度、调用收益、变更局部性、删除测试、接口测试及架构痛点原文。只在有实际取舍时比较方案，结合总成本判断。无需指定代理数、HTML 报告或强制抽象。"
+  },
+  {
+    "destinations": [
+      "skills/tech-design/references/domain-modeling.md"
+    ],
+    "sources": [
+      "cursor/plugins:pstack/skills/principle-model-the-domain/SKILL.md"
+    ],
+    "decision": "以明确状态替代分散条件。保留 pstack 正文和维持局部简单逻辑的适用边界。"
+  },
+  {
+    "destinations": [
+      "skills/tech-design/references/feedback.md"
+    ],
+    "sources": [
+      "obra/superpowers:skills/receiving-code-review/SKILL.md",
+      "mattpocock/skills:skills/engineering/improve-codebase-architecture/SKILL.md",
+      "cursor/plugins:pstack/skills/principle-attack-the-premise/SKILL.md",
+      "cursor/plugins:pstack/skills/principle-redesign-from-first-principles/SKILL.md",
+      "cursor/plugins:pstack/docs/guide/04-design.md"
+    ],
+    "decision": "保留 Superpowers 反对建议的判据。将代码反馈适配到设计，分开核实问题、影响与解法。重开决策需给出依据，实证分歧优先做小实验，修订融入整体。跨 Bot 通过已有材料交付版本和裁决。"
+  },
+  {
+    "destinations": [
+      "skills/tech-design/references/decisions.md"
+    ],
+    "sources": [
+      "bmad-code-org/BMAD-METHOD:skills/method/bmod-method/doc-templates/template-arch-spine.md",
+      "bmad-code-org/BMAD-METHOD:skills/method/bmad-agent-po/references/spec.md",
+      "mattpocock/skills:skills/engineering/domain-modeling/ADR-FORMAT.md",
+      "addyosmani/agent-skills:skills/documentation-and-adrs/SKILL.md"
+    ],
+    "decision": "按 BMAD 架构模板就地修订，沿用已有标识并引用权威来源。保留 BMAD 判断信息必要性的原文、Matt 对备选方案与后果的筛选条件、Addy 的精简前后核对步骤。按项目约定保留决策历史，无强制拆分或另建 ADR。"
+  },
+  {
+    "destinations": [
+      "skills/work-plan/SKILL.md"
+    ],
+    "sources": [
+      "mattpocock/skills:skills/engineering/to-tickets/SKILL.md",
+      "obra/superpowers:skills/writing-plans/SKILL.md",
+      "open-gsd/gsd-core:agents/gsd-planner.md",
+      "cursor/plugins:pstack/skills/principle-sequence-verifiable-units/SKILL.md",
+      "cursor/plugins:pstack/skills/poteto-mode/playbooks/multi-phase-plan.md"
+    ],
+    "decision": "保留 GSD 从目标反推的四个问题、Matt 的切片验收标准、Superpowers 的任务粒度和 pstack 的验证顺序原文。按实际依赖设验证条件，区分输入依赖和写入冲突。计划明确可并行范围与整体验收，分派与集成留给执行者。"
+  },
+  {
+    "destinations": [
+      "skills/work-plan/references/implementation-plan.md"
+    ],
+    "sources": [
+      "obra/superpowers:skills/writing-plans/SKILL.md",
+      "mattpocock/skills:skills/engineering/to-tickets/SKILL.md",
+      "open-gsd/gsd-core:agents/gsd-planner.md",
+      "open-gsd/gsd-core:gsd-core/references/planner-interface-context.md",
+      "cursor/plugins:pstack/skills/poteto-mode/playbooks/multi-phase-plan.md"
+    ],
+    "decision": "保留 Superpowers 交接对象、全局约束、接口片段、计划详略与自检原文。结合 Matt 对过时细节的提醒和 GSD 的接口上下文，按执行距离引用真实约束，不强制生成骨架、固定数量的失败场景或逐步提交。按验收目标选择运行与性能证据。"
+  },
+  {
+    "destinations": [
+      "skills/work-plan/references/replan.md"
+    ],
+    "sources": [
+      "bmad-code-org/BMAD-METHOD:skills/method/bmad-agent-po/references/replan.md",
+      "OthmanAdi/planning-with-files:skills/planning-with-files/SKILL.md",
+      "open-gsd/gsd-core:docs/explanation/context-engineering.md"
+    ],
+    "decision": "按 BMAD 区分已完成、进行中和未开始的工作。保留已验收历史，修订未开始任务，移除过时任务及依赖，仍需其产出的任务等待替代结果。借鉴 GSD 的上下文恢复及 Planning with Files 的单一计划维护者，按实际产物和证据更新原计划，保留可接续位置，无需另建台账。"
+  },
+  {
+    "destinations": [
+      "skills/work-plan/references/migration.md"
+    ],
+    "sources": [
+      "mattpocock/skills:skills/engineering/to-tickets/SKILL.md",
+      "cursor/plugins:pstack/skills/principle-migrate-callers-then-delete-legacy-apis/SKILL.md",
+      "addyosmani/agent-skills:skills/deprecation-and-migration/SKILL.md"
+    ],
+    "decision": "保留 pstack 内部迁移正文和 Matt 大范围重构分批迁移的原文。能同步更新时一起改，无法分批验证时以集成结果为准。混合部署按实际消费者和回滚要求确定删除条件。"
+  },
+  {
+    "destinations": [
+      "skills/collaborate/SKILL.md",
+      "skills/collaborate/references/files.md"
+    ],
+    "sources": [
+      "OthmanAdi/planning-with-files:skills/planning-with-files/SKILL.md",
+      "mattpocock/skills:skills/productivity/handoff/SKILL.md",
+      "cursor/plugins:pstack/skills/swarm/SKILL.md",
+      "open-gsd/gsd-core:docs/explanation/context-engineering.md",
+      "obra/superpowers:skills/writing-plans/SKILL.md",
+      "obra/superpowers:skills/subagent-driven-development/implementer-prompt.md",
+      "open-gsd/gsd-core:agents/gsd-executor.md"
+    ],
+    "decision": "复用计划或直接交接，跨 Bot 用项目文件传递任务版本、实际快照、专业方法、项目规范和交付要求，接手者无需另装 Skill。核实版本漂移与组合结果，仅由获授权的负责人将证据和接续位置写回原计划。"
+  },
+  {
+    "destinations": [
+      "skills/collaborate/SKILL.md"
+    ],
+    "sources": [
+      "cursor/plugins:pstack/skills/swarm/SKILL.md",
+      "cursor/plugins:pstack/skills/principle-prove-it-works/SKILL.md"
+    ],
+    "decision": "保留 swarm 分工、同题竞争和混合选择、独立任务说明、版本与测量方法、覆盖缺口的原文。直接核验所依赖的结果，首个通过只结束对应竞争，不免除其他必需分项和集成检查。可选检查本身不阻塞验收。"
+  },
+  {
+    "destinations": [
+      "skills/collaborate/references/candidates.md"
+    ],
+    "sources": [
+      "cursor/plugins:pstack/skills/swarm/SKILL.md",
+      "cursor/plugins:pstack/skills/arena/SKILL.md"
+    ],
+    "decision": "首个通过须验证原始验收条件，收尾时隔离迟到写入。全量排名和择优融合保留 arena 同题约束、逐项比较、可维护性与选择性吸收的原文。分歧先辨明事实和取舍，合成后重放验收场景。"
+  },
+  {
+    "destinations": [
+      "skills/collaborate/references/review.md"
+    ],
+    "sources": [
+      "cursor/plugins:pstack/skills/swarm/SKILL.md",
+      "cursor/plugins:pstack/skills/interrogate/SKILL.md"
+    ],
+    "decision": "保留 swarm 第 31 行逐人报全已证实问题的要求，省去固定状态格式。采用 interrogate 的复现证据、逐项核实与同因合并原则。接受设计反例、可达性推导和项目强制规范，按授权隔离验证。"
+  },
+  {
+    "destinations": [
+      "skills/collaborate/references/standards.md"
+    ],
+    "sources": [
+      "obra/superpowers:skills/writing-plans/SKILL.md",
+      "obra/superpowers:skills/subagent-driven-development/implementer-prompt.md",
+      "open-gsd/gsd-core:agents/gsd-executor.md",
+      "addyosmani/agent-skills:skills/context-engineering/SKILL.md"
+    ],
+    "decision": "保留 Superpowers 全局约束模板，将自检问题和 Addy 的上下文清单收拢为任务范围、测试和接口核对。适配 GSD 的执行前读取和交付前核查。独立 Bot 核实来源、版本与共享约束。"
+  },
+  {
+    "destinations": [
+      "skills/collaborate/references/shared-state.md"
+    ],
+    "sources": [
+      "cursor/plugins:pstack/skills/principle-separate-before-serializing-shared-state/SKILL.md"
+    ],
+    "decision": "并发写入优先分离，保留正文。"
+  },
+  {
+    "destinations": [
+      "skills/diagnose/SKILL.md"
+    ],
+    "sources": [
+      "cursor/plugins:pstack/skills/principle-fix-root-causes/SKILL.md",
+      "cursor/plugins:pstack/skills/poteto-mode/playbooks/bug-fix.md",
+      "mattpocock/skills:skills/engineering/diagnosing-bugs/SKILL.md"
+    ],
+    "decision": "保留 pstack 判断异常状态是否合法、撤销被证伪假设引入的改动、回到原场景验证的原文，以及 Matt 对可证伪假设的要求。区分只读诊断、只补测试与授权修复，允许在现场不可达时给出有限结论。"
+  },
+  {
+    "destinations": [
+      "skills/diagnose/references/reproduction.md"
+    ],
+    "sources": [
+      "mattpocock/skills:skills/engineering/diagnosing-bugs/SKILL.md",
+      "obra/superpowers:skills/systematic-debugging/SKILL.md",
+      "obra/superpowers:skills/systematic-debugging/condition-based-waiting.md"
+    ],
+    "decision": "保留 Matt 的复现判据、逐项缩小场景和单变量实验，以及 Superpowers 的正常路径对照、逆向追踪和条件等待原文。按实际边界定位首次偏差，无固定假设数、复现次数或强制插桩。"
+  },
+  {
+    "destinations": [
+      "skills/diagnose/references/premise.md"
+    ],
+    "sources": [
+      "obra/superpowers:skills/systematic-debugging/SKILL.md",
+      "cursor/plugins:pstack/skills/principle-attack-the-premise/SKILL.md"
+    ],
+    "decision": "保留 pstack 共同前提检查正文和 Superpowers 的三个架构问题信号。用共享状态、耦合和修复引入的新故障判断是否需要重新审视边界，失败次数不直接触发架构重构。"
+  },
+  {
+    "destinations": [
+      "skills/diagnose/references/tdd.md"
+    ],
+    "sources": [
+      "mattpocock/skills:skills/engineering/diagnosing-bugs/SKILL.md",
+      "cursor/plugins:pstack/skills/tdd/SKILL.md"
+    ],
+    "decision": "保留 pstack 的先失败后通过、测试质量判断和防止削弱断言的原文，补入 Matt 对测试位置的判断。仅可选测试允许按成本改用替代验证。用户或项目要求的测试无法完成时保留缺口，单独补测不授权修改生产代码。"
+  },
+  {
+    "destinations": [
+      "skills/tech-review/SKILL.md",
+      "skills/tech-review/references/blast-radius.md"
+    ],
+    "sources": [
+      "mattpocock/skills:skills/engineering/code-review/SKILL.md",
+      "cursor/plugins:pstack/skills/blast-radius/SKILL.md",
+      "obra/superpowers:skills/receiving-code-review/SKILL.md",
+      "obra/superpowers:skills/subagent-driven-development/re-review-prompt.md",
+      "mattpocock/skills:skills/engineering/tdd/SKILL.md"
+    ],
+    "decision": "分别核对需求缺漏、偏离、扩张和项目规则，按调用方判断影响，检查测试的错误检出能力。保留 Superpowers 核对测试输出与实际改动的原文，按版本、范围和环境判断能否复用结果，遵守必需检查，按证据缺口定向验证。"
+  },
+  {
+    "destinations": [
+      "skills/tech-review/references/code.md"
+    ],
+    "sources": [
+      "mattpocock/skills:skills/engineering/code-review/SKILL.md"
+    ],
+    "decision": "保留 Matt 需求与规范双维度及反例原文。将全仓搜索适配为按评审路径查阅适用规则，覆盖仓库级要求、目录规则、引用与例外。分别说明结论与证据，规范缺失时标明局限。"
+  },
+  {
+    "destinations": [
+      "skills/tech-review/references/design.md"
+    ],
+    "sources": [
+      "obra/superpowers:skills/brainstorming/builder-check-prompt.md",
+      "obra/superpowers:skills/subagent-driven-development/re-review-prompt.md",
+      "obra/superpowers:skills/brainstorming/SKILL.md",
+      "cursor/plugins:pstack/docs/guide/04-design.md",
+      "mattpocock/skills:skills/engineering/codebase-design/SKILL.md",
+      "bmad-code-org/BMAD-METHOD:skills/core-tools/bmad-review/references/lens-structure.md",
+      "bmad-code-org/BMAD-METHOD:skills/method/bmad-agent-po/references/spec.md",
+      "bmad-code-org/BMAD-METHOD:skills/core-tools/bmad-review/references/editorial-common.md",
+      "addyosmani/agent-skills:skills/documentation-and-adrs/SKILL.md"
+    ],
+    "decision": "保留 Builder Check 第 14–20 行作为缺失决策的筛选标准。区分早期方案与可实施设计，另查已有决定是否矛盾或违反需求。架构评审从调用和维护两端检验总体成本。复审覆盖范围内未改动或未采纳的意见，沿用 Superpowers 对修复成立的判据。采用 BMAD 的理解底线、删减判断与六种结构处理方式，核对修订是否丢失限定条件或决策依据，不按篇幅或固定格式评分。"
+  },
+  {
+    "destinations": [
+      "skills/tech-review/references/triage.md"
+    ],
+    "sources": [
+      "bmad-code-org/BMAD-METHOD:skills/method/bmad-code-review/step-03-triage.md",
+      "bmad-code-org/BMAD-METHOD:skills/method/bmad-code-review/step-04-route.md",
+      "obra/superpowers:skills/subagent-driven-development/task-reviewer-prompt.md",
+      "addyosmani/agent-skills:skills/code-review-and-quality/SKILL.md",
+      "obra/superpowers:skills/receiving-code-review/SKILL.md"
+    ],
+    "decision": "保留 BMAD 的可达性检查、后果分级及低收益修复过滤原文，保留 Addy Osmani 的整体质量标准。对多方意见先核实再按根因归并。已证实的缺陷、证据缺口、需用户决策的取舍分开处理。省去强制台账、自动修改和固定模板。"
+  },
+  {
+    "destinations": [
+      "skills/tech-review/references/re-review.md"
+    ],
+    "sources": [
+      "obra/superpowers:skills/subagent-driven-development/re-review-prompt.md",
+      "obra/superpowers:skills/subagent-driven-development/references/final-review.md",
+      "obra/superpowers:skills/subagent-driven-development/task-reviewer-prompt.md"
+    ],
+    "decision": "区分修订复核与最终整体评审。按请求逐项核实，包括指定的非阻塞项，核对间接影响。只复核局部时不判定整体就绪。适配设计、多 Bot 交接和未提交成果，剩余分歧需证据或裁决。"
+  },
+  {
+    "destinations": [
+      "skills/research/SKILL.md",
+      "skills/research/references/why.md",
+      "skills/research/references/benchmark-checklist.md"
+    ],
+    "sources": [
+      "mattpocock/skills:skills/engineering/research/SKILL.md",
+      "addyosmani/agent-skills:skills/source-driven-development/SKILL.md",
+      "cursor/plugins:pstack/skills/why/SKILL.md",
+      "cursor/plugins:pstack/skills/benchmark-checklist/SKILL.md"
+    ],
+    "decision": "保留 Matt 的一手来源原则、Addy 对官方资料冲突的处理和 pstack 历史动机追查正文。区分声明、锁定与运行版本。保留 pstack 对计时范围、错误、调优、瓶颈和端到端影响的判断，区分快速估算与选型，按波动和决策需要确定测量次数。"
+  },
+  {
+    "destinations": [
+      "skills/prototype/SKILL.md",
+      "skills/prototype/references/interface.md",
+      "skills/prototype/references/behavior.md"
+    ],
+    "sources": [
+      "mattpocock/skills:skills/engineering/prototype/SKILL.md",
+      "mattpocock/skills:skills/engineering/prototype/LOGIC.md",
+      "mattpocock/skills:skills/engineering/prototype/UI.md",
+      "cursor/plugins:pstack/skills/poteto-mode/playbooks/prototype.md",
+      "anthropics/skills:skills/frontend-design/SKILL.md"
+    ],
+    "decision": "保留 Matt 关于界面结构差异、场景选择与重置的原文和 pstack 的切换方式。按问题还原项目环境，比较文案或对比度时保持布局不变。用可重放事件检验状态约束，隔离真实写入，无固定方案数、路由、提交或技术栈要求。"
+  },
+  {
+    "destinations": [
+      "skills/project-context/SKILL.md",
+      "skills/project-context/references/retro.md"
+    ],
+    "sources": [
+      "bmad-code-org/BMAD-METHOD:skills/method/bmad-project-context/SKILL.md",
+      "mattpocock/skills:skills/engineering/domain-modeling/SKILL.md",
+      "mattpocock/skills:skills/engineering/retro/SKILL.md",
+      "Fission-AI/OpenSpec:skills/openspec-update-change/SKILL.md",
+      "cursor/plugins:pstack/skills/correct/SKILL.md",
+      "cursor/plugins:pstack/skills/principle-encode-lessons-in-structure/SKILL.md"
+    ],
+    "decision": "维护已核实的约定、术语与决策，区分当前事实与提案。复盘保留 pstack Correct 第 19–22 行及 Encode Lessons in Structure 第 9 行。需要判断时在决策位置保留失败示例和合法例外。沿用 Matt 先核查已有检查的做法，以实际失败和相邻合法情形检查干预效果。"
+  },
+  {
+    "destinations": [
+      "skills/project-context/references/instructions.md"
+    ],
+    "sources": [
+      "bmad-code-org/BMAD-METHOD:skills/method/bmad-project-context/SKILL.md",
+      "bmad-code-org/BMAD-METHOD:skills/method/bmad-project-context/references/best-practices.md",
+      "bmad-code-org/BMAD-METHOD:skills/method/bmad-project-context/references/template.md",
+      "addyosmani/agent-skills:skills/context-engineering/SKILL.md",
+      "addyosmani/agent-skills:skills/constraint-driven-development/SKILL.md",
+      "mattpocock/skills:skills/engineering/retro/SKILL.md",
+      "cursor/plugins:pstack/skills/no-prose/SKILL.md",
+      "cursor/plugins:pstack/skills/poteto-mode/playbooks/eval.md"
+    ],
+    "decision": "保留 BMAD 的指令价值判断、可观察触发条件、嵌套加载限制、工具替代门槛和实例。采用 Addy 的按需阅读与禁止降低约束原文。保留 pstack no-prose 的逐条分类、真实违规验证和运行约束保护原文。按发现成本和使用时机保留必要指引，移动前确认各端可达。仅在重要指令价值有争议时考虑 Eval 对照方法，不按字数、固定轮次或评分自动删减。"
+  },
+  {
+    "destinations": [
+      "skills/skill-dev/SKILL.md",
+      "skills/skill-dev/references/authoring.md",
+      "skills/skill-dev/references/evaluation.md",
+      "skills/skill-dev/references/upstream.md"
+    ],
+    "sources": [
+      "mattpocock/skills:.agents/invocation.md",
+      "anthropics/skills:skills/skill-creator/SKILL.md",
+      "cursor/plugins:pstack/skills/poteto-mode/playbooks/eval.md",
+      "obra/superpowers:skills/writing-skills/SKILL.md"
+    ],
+    "decision": "保留 Superpowers 按失败类型选择指令形式的判断表及条件写法，去除跨包引用。采用 Anthropic 关于解释理由和相邻反例、pstack 关于评估规模、真实提示与顺序偏差的原文。区分触发、方法和结果，检查过拟合，按实际改动选择验证，无固定运行器或模型要求。"
+  }
+]

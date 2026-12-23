@@ -1,31 +1,35 @@
-# Reproduction, Timing, and Observability
+# Reproduction and tracing
 
-Use when the feedback loop is missing, flaky, slow, order-dependent, or performance-related.
+## Check the failure signal
 
-## Build a faithful minimal loop
+Preserve failing inputs, version and environment before resetting state. A successful exit alone cannot prove the command produced the right file.
 
-- Capture input, version, config, state, expected behavior, and observed failure. Observe the actual symptom ("did not crash" is insufficient when data or side effects are wrong).
-- Pick the shortest reliable loop (unit/API call, replay, reduced harness, differential run, or trace). Shrink inputs one at a time, rerunning each step; restore any condition whose removal changes the error.
-- Separate behavioral failures from setup/environment failures (missing creds, down services, broken runners).
-- **Verify forced-red integrity.** When mutating code, fixtures, or config to verify a test catches the bug, confirm via diff or direct check that the mutation actually landed—and verify the failure matches the injected fault so no-op edits, stale builds, baseline failures, or setup errors cannot masquerade as detection.
+- The loop produces the failure mode the **user** described, not a different failure that happens to be nearby. Wrong bug = wrong fix.
+- The failure is reproducible across multiple runs (or, for non-deterministic bugs, reproducible at a high enough rate to debug against).
+- You have captured the exact symptom (error message, wrong output, slow timing) so later phases can verify the fix actually addresses it.
 
-## Intermittent and order-dependent bugs
+Once it's red, shrink the repro to the **smallest scenario that still goes red**. Cut inputs, callers, config, data, and steps **one at a time**, re-running the loop after each cut, and keep only what's load-bearing for the failure.
 
-- Record sample count, failure rate, seeds, concurrency, and environment. Force suspected races with explicit barriers or controlled scheduling instead of blind stress loops.
-- For order-dependent test failures, compare isolated vs ordered runs and bisect the preceding test sequence for leaked globals, mutable defaults, shared files/DB state, env vars, timers, or dangling tasks.
-- **Wait on conditions, not sleeps.** Poll fresh state against an observable condition with a bounded deadline and clear diagnostics. When elapsed time *is* the contract (debounce, lease expiry, rate limit), control the clock or assert the real deadline—never let polling mask a broken timeout.
+Save the original for final verification. Stop reducing when cuts no longer distinguish causes or improve the regression test.
 
-## Bisect regressions cleanly
+## Find the divergence
 
-- When a reliable check separates known-good from known-bad revisions, bisect in an isolated checkout without touching the user's working tree.
-- Skip build/harness failures as untestable (not as bug occurrences). Watch for flaky runs or revert-and-reintroduce cycles that violate single-transition assumptions. Confirm the candidate commit by tracing the changed path and targeted repro—bisect finds a boundary, not the explanation.
+Locate similar working code in same codebase. What's different between working and broken? Compare versions, inputs, dependencies and effective settings.
 
-## Performance regressions
+For a bad value, trace back from the consumer.
 
-- Measure user-relevant metrics (latency, throughput, error rate, resource cost) under matched workload, data size, cache state, and warm-up against a known-good baseline.
-- Profile or inspect query plans/targeted timings before broad logging that distorts timings. Watch for shifts that improve one path while worsening tail latency or downstream load.
+- Where does bad value originate?
+- What called this with bad value?
+- Keep tracing up until you find the source
 
-## Verify the original scenario or state limits
+For missing events, follow one operation forward by identifier. Compare both sides of the suspect boundary. A successful enqueue proves little about consumption.
 
-- Rerun the original captured scenario after the fix; a focused unit test proves the repaired boundary, not the full symptom. Report narrower checks as partial verification.
-- When reproduction is unavailable, narrow hypotheses from traces and source, state what was tried and excluded, and name the exact next artifact/access required. Production probes require explicit authorization and a removal plan.
+If a saved value reverts, compare the write response, stored record and next read. A stale read and an incorrect stored value suggest different causes.
+
+Prefer existing traces. Tie authorized probes to predictions, redact secrets and mark temporary changes. **Change one variable at a time.**
+
+## Intermittent failures and regressions
+
+Record the event order and failures per attempt. Wait for the actual condition you care about, not a guess about how long it takes. When ordering matters, use a controllable barrier. For a stale response, hold A, complete B, then release A and inspect the selected state. Reverse the schedule as a control. If instrumentation changes timing, prefer existing traces or repeat with the probe removed. A clean run alone cannot disprove a race.
+
+Baseline slowdowns under comparable conditions. Narrow a known regression range on isolated revisions only with a reliable check. Confirm the suspected change explains the observed path.

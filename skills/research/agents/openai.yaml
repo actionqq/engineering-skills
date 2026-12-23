@@ -1,3 +1,5 @@
 interface:
   display_name: "Research"
-  short_description: "Investigate technical questions with traceable evidence"
+  short_description: "Resolve disputed facts with sources or experiments"
+policy:
+  allow_implicit_invocation: true
