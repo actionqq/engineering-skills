@@ -1,43 +1,14 @@
-# Writing an executable plan
+# Clarify shared decisions
 
-Write implementation plans for an engineer who has not seen this codebase or this spec. Assume they write idiomatic code in the project's language once they know the exact interface and the exact test, and that they will make a reasonable choice wherever the plan leaves one open. What they cannot know is what you decided: which files, which names and signatures, which values from the spec, which tests prove each task. Document those.
-
-## Keep common decisions in one place
-
-Link authoritative design and project rules by section. Preserve exact constraints and exceptions shared across tasks.
-
-```markdown
-## Global Constraints
-
-[The spec's project-wide requirements — version floors, dependency limits,
-naming and copy rules, platform requirements — one line each, with exact
-values copied verbatim from the spec. Every task's requirements implicitly
-include this section.]
-```
-
-Use stable contract references for a backlog. For immediate work, verify paths, tests and shared write targets against the checkout. Identify the revision if inputs can differ.
+Ask what two implementers could reasonably do differently after reading the referenced design, rules and tests. If both choices work together and pass acceptance, leave the choice open.
 
 ## Cross-task interfaces
 
-An earlier position in a list creates no dependency. Where tasks share a boundary, use the agreed names and types.
+An earlier position in a list creates no dependency. Name the output a consumer needs and the check that makes it usable. If the contract is unsettled, identify the decision or probe that unblocks the consumer.
 
-```markdown
-**Interfaces:**
-- Consumes: [what this task uses from earlier tasks — exact signatures]
-- Produces: [what later tasks rely on — exact function names, parameter
-  and return types. A task's implementer sees only their own task; this
-  block is how they learn the names and types neighboring tasks use.]
-```
+Link a shared contract once. If the recipient cannot access it, include the exact values and exceptions they need. Pin a signature when separate implementations must agree on it. Private helpers can evolve within the task.
 
-If guessing would invalidate downstream work, name the decision or probe needed first.
-
-A plan is the set of decisions the implementer cannot make alone. A plan
-longer than the code it describes has written the code instead. Lines that
-decide nothing ("TBD", "handle edge cases", "add appropriate validation",
-"write tests for the above", a type or function no task defines) are the
-opposite failure, and the self-review catches both.
-
-Give known check commands, prerequisites and expected signals. Use the actual surface for interaction checks and a baseline and threshold for performance requirements.
+Prefer stable references for a backlog. For immediate work, verify any cited paths, commands and shared write targets against the checkout. Identify the revision if inputs can differ.
 
 ## Example of a shared contract
 
@@ -55,6 +26,4 @@ Match signatures, types and property names across tasks. A function called `clea
 
 For each input class or failure mode the spec implies, is there a task whose tests exercise it? Attach gaps to the owning task.
 
-If code blocks are most of the document, replace bodies with signatures, test names and assertions, and check that each step is still unambiguous.
-
-Can someone start and verify a task using only its references?
+Can someone start and verify the task with its references? Replace vague checks like "add appropriate validation" with an example and expected result. Use the actual surface for interaction checks and a baseline and threshold for performance requirements.

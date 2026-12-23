@@ -70,7 +70,7 @@
       "cursor/plugins:pstack/skills/principle-sequence-verifiable-units/SKILL.md",
       "cursor/plugins:pstack/skills/poteto-mode/playbooks/multi-phase-plan.md"
     ],
-    "decision": "保留 GSD 从目标反推的四个问题、Matt 的切片验收标准、Superpowers 的任务粒度和 pstack 的验证顺序原文。按实际依赖设验证条件，区分输入依赖和写入冲突。计划明确可并行范围与整体验收，分派与集成留给执行者。"
+    "decision": "先判断拆分能否改善交付、验收或接续，已有设计可直接实施时允许省略计划。保留 Matt 的独立验收判据、GSD 从目标反推的四个问题和 Superpowers 的任务边界与必要决策原文。将 pstack 的验证顺序落实到前置依赖和验收条件，区分依赖和写入冲突，单元内步骤、分派与协调留给执行者。"
   },
   {
     "destinations": [
@@ -83,7 +83,7 @@
       "open-gsd/gsd-core:gsd-core/references/planner-interface-context.md",
       "cursor/plugins:pstack/skills/poteto-mode/playbooks/multi-phase-plan.md"
     ],
-    "decision": "保留 Superpowers 交接对象、全局约束、接口片段、计划详略与自检原文。结合 Matt 对过时细节的提醒和 GSD 的接口上下文，按执行距离引用真实约束，不强制生成骨架、固定数量的失败场景或逐步提交。按验收目标选择运行与性能证据。"
+    "decision": "保留 Superpowers 的跨任务一致性与验收覆盖自检，结合 Matt 对过时细节的提醒和 GSD 的接口适用条件，优先引用已有契约。仅在会造成实现分歧或实质返工时补充必要的共享决定。按验收目标选择运行与性能证据。"
   },
   {
     "destinations": [
@@ -131,7 +131,7 @@
       "cursor/plugins:pstack/skills/swarm/SKILL.md",
       "cursor/plugins:pstack/skills/principle-prove-it-works/SKILL.md"
     ],
-    "decision": "保留 swarm 分工、同题竞争和混合选择、独立任务说明、版本与测量方法、覆盖缺口的原文。直接核验所依赖的结果，首个通过只结束对应竞争，不免除其他必需分项和集成检查。可选检查本身不阻塞验收。"
+    "decision": "保留 swarm 分工、同题竞争和混合选择、独立任务说明、版本与测量方法、覆盖缺口的原文。直接核验所依赖的结果，按预先声明的规则选取候选。可选检查本身不阻塞验收。"
   },
   {
     "destinations": [
@@ -141,7 +141,7 @@
       "cursor/plugins:pstack/skills/swarm/SKILL.md",
       "cursor/plugins:pstack/skills/arena/SKILL.md"
     ],
-    "decision": "首个通过须验证原始验收条件，收尾时隔离迟到写入。全量排名和择优融合保留 arena 同题约束、逐项比较、可维护性与选择性吸收的原文。分歧先辨明事实和取舍，合成后重放验收场景。"
+    "decision": "首个通过须验证原始验收条件，只结束对应竞争，保留其他必需分项和集成检查，收尾时隔离迟到写入。全量排名和择优融合保留 arena 同题约束、逐项比较、可维护性与选择性吸收的原文。分歧先辨明事实和取舍，合成后重放验收场景。"
   },
   {
     "destinations": [
@@ -224,11 +224,13 @@
     "sources": [
       "mattpocock/skills:skills/engineering/code-review/SKILL.md",
       "cursor/plugins:pstack/skills/blast-radius/SKILL.md",
+      "cursor/plugins:pstack/skills/swarm/SKILL.md",
+      "cursor/plugins:pstack/skills/interrogate/SKILL.md",
       "obra/superpowers:skills/receiving-code-review/SKILL.md",
       "obra/superpowers:skills/subagent-driven-development/re-review-prompt.md",
       "mattpocock/skills:skills/engineering/tdd/SKILL.md"
     ],
-    "decision": "分别核对需求缺漏、偏离、扩张和项目规则，按调用方判断影响，检查测试的错误检出能力。保留 Superpowers 核对测试输出与实际改动的原文，按版本、范围和环境判断能否复用结果，遵守必需检查，按证据缺口定向验证。"
+    "decision": "采用 pstack 集中报告已核实问题的要求，保留允许无发现的原文。关联场景逐项证明行为可达且违背适用契约或造成具体损害。分别核对需求和项目规则，按调用方追查影响，检查测试能否检出错误。按主张选择证据，设计修订回放争议场景，链接修复核对目标。引用修复报告中的测试结果时保留 Superpowers 核对测试输出与实际改动的原文，按版本、范围和环境复用结果，遵守必需检查，按证据缺口定向验证。"
   },
   {
     "destinations": [
@@ -263,11 +265,13 @@
     "sources": [
       "bmad-code-org/BMAD-METHOD:skills/method/bmad-code-review/step-03-triage.md",
       "bmad-code-org/BMAD-METHOD:skills/method/bmad-code-review/step-04-route.md",
+      "cursor/plugins:pstack/skills/interrogate/SKILL.md",
+      "mattpocock/skills:skills/engineering/code-review/SKILL.md",
       "obra/superpowers:skills/subagent-driven-development/task-reviewer-prompt.md",
       "addyosmani/agent-skills:skills/code-review-and-quality/SKILL.md",
       "obra/superpowers:skills/receiving-code-review/SKILL.md"
     ],
-    "decision": "保留 BMAD 的可达性检查、后果分级及低收益修复过滤原文，保留 Addy Osmani 的整体质量标准。对多方意见先核实再按根因归并。已证实的缺陷、证据缺口、需用户决策的取舍分开处理。省去强制台账、自动修改和固定模板。"
+    "decision": "保留 BMAD 独立核实、判断行为是否违背意图、后果分级及低收益修复过滤原文。采用 pstack 复现后核对意图的判据，允许契约和控制流证据。保留 Matt 检查范围扩张的原文。用导出示例区分分支约束和全局承诺，说明同一决策衍生的代码、文档和测试无法独立证明新增约束的必要性。将 Superpowers 的实际用途和兼容性检查前移到建议修复时。保留按根因合并、区分缺陷与证据缺口，以及 Addy Osmani 的通过标准。"
   },
   {
     "destinations": [
@@ -276,9 +280,10 @@
     "sources": [
       "obra/superpowers:skills/subagent-driven-development/re-review-prompt.md",
       "obra/superpowers:skills/subagent-driven-development/references/final-review.md",
+      "obra/superpowers:skills/subagent-driven-development/references/fix-loop.md",
       "obra/superpowers:skills/subagent-driven-development/task-reviewer-prompt.md"
     ],
-    "decision": "区分修订复核与最终整体评审。按请求逐项核实，包括指定的非阻塞项，核对间接影响。只复核局部时不判定整体就绪。适配设计、多 Bot 交接和未提交成果，剩余分歧需证据或裁决。"
+    "decision": "保留 Superpowers 核实实施报告和设计理由、检查修复引入的问题、轻微问题不延长修复循环的原文。前提有争议或修复扩大范围时按修复前的要求复核原意见，独立评估修复及后续兼容性承诺。按请求逐项核实并追查间接影响，局部复核只给局部结论。整体通过前完整评审最终设计或原始基线以来的全部相关改动。终审后集中修复、定向复核，整体依据失效或用户要求时重做完整评审。保留分歧裁决，不绑定轮次、模型或台账。"
   },
   {
     "destinations": [
@@ -350,9 +355,10 @@
     "sources": [
       "mattpocock/skills:.agents/invocation.md",
       "anthropics/skills:skills/skill-creator/SKILL.md",
+      "cursor/plugins:pstack/skills/no-prose/SKILL.md",
       "cursor/plugins:pstack/skills/poteto-mode/playbooks/eval.md",
       "obra/superpowers:skills/writing-skills/SKILL.md"
     ],
-    "decision": "保留 Superpowers 按失败类型选择指令形式的判断表及条件写法，去除跨包引用。采用 Anthropic 关于解释理由和相邻反例、pstack 关于评估规模、真实提示与顺序偏差的原文。区分触发、方法和结果，检查过拟合，按实际改动选择验证，无固定运行器或模型要求。"
+    "decision": "保留 Superpowers 按失败类型选择指令形式的判断表及条件写法，去除跨包引用。采用 Anthropic 关于解释理由和相邻反例、pstack 关于评估规模、真实提示与顺序偏差的原文。保留 no-prose 逐条分类、真实违规验证和运行约束保护原文。结合模型原生能力、指令可达性和独立安装判断去留。区分触发、方法和结果，按需对照有争议的指令，不设固定轮次、评分或删减目标。"
   }
 ]

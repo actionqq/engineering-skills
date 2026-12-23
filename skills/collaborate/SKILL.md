@@ -32,8 +32,6 @@ When workers verify or measure commits, each brief names the exact SHAs. A measu
 
 A gap does not count as a pass. For coverage, every required slice needs a result. For a race, apply the selection rule declared up front.
 
-For `first pass`, stop checking candidates in that race once one meets the original acceptance criteria. Other required slices and integration checks still apply.
-
 Verify each result you rely on at the agreed revision by checking the real thing directly: run the feature, read the actual value, inspect the diff. Proxies (file mtimes, self-reports, cached output, "it compiles") do not count. When a check fails, suspect the observation method before the system.
 
 Verify the combined path against the goal and shared constraints. Recover stale or missing required evidence where authorized. Failed or missing required checks leave the affected outcome open. Optional checks do not gate acceptance, but investigate any evidence of a violation. Report the decision and gaps, separating individual results from integration.

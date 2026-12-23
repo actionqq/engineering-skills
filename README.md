@@ -9,14 +9,14 @@
 | 入口 | 调用 | 适用任务 | 主要参考 |
 | --- | --- | --- | --- |
 | [tech-design](skills/tech-design/SKILL.md) | 按需 | 澄清需求，设计领域模型与接口，优化架构，评估反馈并修订方案 | Matt Pocock、pstack、Superpowers、BMAD、Addy Osmani |
-| [work-plan](skills/work-plan/SKILL.md) | 显式 | 拆分可验收成果，安排依赖与迁移，按实际进展接续或重排计划 | Superpowers、Matt Pocock、BMAD、GSD、pstack、Addy Osmani、Planning with Files |
+| [work-plan](skills/work-plan/SKILL.md) | 显式 | 判断是否需要拆分任务，安排依赖与验收，规划迁移，接续或重排已有计划 | Matt Pocock、Superpowers、BMAD、GSD、pstack、Addy Osmani、Planning with Files |
 | [collaborate](skills/collaborate/SKILL.md) | 显式 | 分工与集成、方案比较、独立评审、跨 Bot 交接 | pstack、Planning with Files、Superpowers、GSD、Addy Osmani、Matt Pocock |
 | [diagnose](skills/diagnose/SKILL.md) | 按需 | 定位不明原因、间歇性故障和反复修复失败，验证已授权的修复 | Matt Pocock、Superpowers、pstack |
 | [tech-review](skills/tech-review/SKILL.md) | 按需 | 评审设计、代码和测试，核实争议，复审修订与整体结果 | BMAD、Superpowers、Matt Pocock、Addy Osmani、pstack |
 | [research](skills/research/SKILL.md) | 按需 | 核实有争议的工程事实、历史决策、版本差异和性能结论 | Matt Pocock、pstack、Addy Osmani |
 | [prototype](skills/prototype/SKILL.md) | 按需 | 用可操作的界面、状态模拟或技术实验验证方案 | Matt Pocock、pstack、Anthropic |
 | [project-context](skills/project-context/SKILL.md) | 显式 | 建立、核查和更新项目指令与规范索引，维护术语和决策，复盘重复失误 | BMAD、Addy Osmani、Matt Pocock、OpenSpec、pstack |
-| [skill-dev](skills/skill-dev/SKILL.md) | 显式 | 开发、审查和评估 Skill，复核上游方法 | Matt Pocock、Anthropic、pstack、Superpowers |
+| [skill-dev](skills/skill-dev/SKILL.md) | 显式 | 开发、审查、精简和评估 Skill，复核上游方法 | Matt Pocock、Anthropic、pstack、Superpowers |
 
 例如，查清某版本是否支持流式读取用 `research`，实做一个可重放的验证程序用 `prototype`，结合项目约束决定是否换库用 `tech-design`。已有明确结论时即可直接实施。
 
@@ -26,7 +26,9 @@
 
 多轮修订时，[在原处更新决策](skills/tech-design/references/decisions.md)，合并重复表述，保留关键理由、约束和依据。[设计评审](skills/tech-review/references/design.md)同时检查遗漏与冗余，避免删掉会改变实施或验收判断的限定条件。
 
-用 `$tech-review 复核上轮问题` 时，逐项说明处理结果和依据，包括非阻塞项。只点名复核某项时，检查该项及修订引入的影响，结论限于该范围。用 `$tech-review 整体评审修订后的方案` 时，回到原始目标检查完整方案。多项修订收尾时需核对整体结果，局部小改可以一次完成。
+首次评审覆盖约定范围，集中报告有证据的问题。用 `$tech-review 复核上轮问题` 时，逐项说明处理结果和依据，包括非阻塞项。只要求复核某项时，检查该项及修订引入的影响，结论限于该范围。
+
+修订完成后，[最终完整评审](skills/tech-review/references/re-review.md)回到原始需求，重读完整设计或检查从原始基线到当前的全部相关改动。首轮完整评审直接通过即可结束，局部小改可以合并复核与终审。终审发现的问题集中处理，修复后定向复核。若变更或新证据使整体结论失效，或用户明确要求，再做完整评审。
 
 [代码评审](skills/tech-review/references/code.md)按评审路径查阅适用的项目规范，涵盖用户指定规则、仓库级要求、目录规则及其引用，测试和复审也适用。分别说明规范符合性和需求实现情况，违规时引用条款和代码位置。找不到规范、无法读取或规范冲突时说明核查边界。
 
@@ -41,7 +43,9 @@
 
 ## 制定和接续计划
 
-`$work-plan 根据设计拆分 CSV 导出与预览，说明哪些能并行、最后怎么验收，只给计划`。简单任务用有序列表即可。[详细计划](skills/work-plan/references/implementation-plan.md)写清共享约束、规范来源、任务输入和验收依据。比如约定空值和空字符串的样例后，编码器和预览可以并行开发，最终用真实导出内容验证预览。
+`$work-plan 看看是否需要拆任务，需要就直接拆`。已有设计足以让一个 Bot 连续完成开发和验收时，可以直接建议按设计实施。需要分阶段交付、跨会话接续或独立分工时，优先复用设计中已有的拆分。默认在对话中列出每项成果、前置依赖和验收方式，用户或项目要求时再写计划文件。
+
+`$work-plan 根据设计拆分 CSV 导出与预览，说明哪些能并行、最后怎么验收`。设计中已有空值和空字符串的样例，直接引用即可。若双方可能采用互不兼容的编码方式，先[明确共享约定](skills/work-plan/references/implementation-plan.md)，再并行开发，最终用真实导出内容验证预览。
 
 同一份计划可以由一个 Bot 顺序执行，也可以交给 `$collaborate` 分派和集成。只要求规划时不启动执行。中断或需求变化后，可用 `$work-plan 对照当前改动更新 plan.md，保留已验收结果，标出需要重验的任务和下一步`。[接续与重排](skills/work-plan/references/replan.md)复用原计划，无需另建进度文件。
 
@@ -78,6 +82,8 @@ python3 tooling/export_claude.py ../engineering-skills-claude
 命令不安装任何 Skill，也不覆盖已有目录。其他宿主需核实各自的显式调用机制。[manifest.json](manifest.json) 记录预期策略，运行时不依赖该文件。
 
 ## 方法与验证
+
+`$skill-dev 整体审查这套 Skill，说明哪些指令可以精简，哪些必须保留，先不改文件`。审查时逐条核对模型和工具已覆盖的行为，保留影响判断的理由、例外和反例。跨 Skill 合并重复内容前，确认单独安装时仍能读到必要指引。
 
 v0.5 从上游原始材料重新选取方法。保留 pstack 专项正文时移除独立入口元数据，其中内部 API 迁移调整了标题层级，并补充混合部署的适用边界。协作另保留 pstack 的 `swarm`、`arena`、`interrogate` 和直接验证成果的原文选段。设计与评审另保留 Matt Pocock、Superpowers、BMAD 和 Addy Osmani 的原文选段，按任务适配调用条件、协作和收尾方式。
 

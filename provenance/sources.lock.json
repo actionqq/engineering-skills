@@ -314,6 +314,11 @@
     "sha256": "800f8f406660c859b2d5d2a24e5100d5f567e2e32f0a1063da92489d568184cb",
     "scope": "full-text"
   },
+  "obra/superpowers:skills/subagent-driven-development/references/fix-loop.md": {
+    "commit": "522986dabe61efd8bee711a6ffe30df679cf6195",
+    "sha256": "1938ce707915efc44021e563ebc29666329e20ad861b6c50b89f305b8f4e8d8b",
+    "scope": "full-text"
+  },
   "bmad-code-org/BMAD-METHOD:skills/method/bmod-method/doc-templates/template-arch-spine.md": {
     "commit": "466d3822ba28eeff215d08a52500b2aa4df06cf3",
     "sha256": "618b1004f48dd4b48cfd84bc0baca21896c6b45e74613c53071921707e5269c3",

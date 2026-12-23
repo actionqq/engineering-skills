@@ -12,7 +12,9 @@ For example, with `tech-design`, ask each worker to trace a checkout retry throu
 
 ## First pass
 
-Stop at the first verified match to the original acceptance criteria. Skip scoring and waiting for other candidates. Cancel or notify remaining workers when safe, authorized and supported. Report active attempts. Keep their writes isolated and leave their workspaces untouched until ownership is confirmed. Never let a late return overwrite the winner. Recheck if new evidence undermines it.
+The first verified match to the original acceptance criteria ends only that race. Skip scoring and waiting for its other candidates. Other required slices and integration checks still apply.
+
+Cancel or notify remaining contenders when safe, authorized and supported. Report active attempts. Keep their writes isolated and leave their workspaces untouched until ownership is confirmed. Never let a late return overwrite the winner. Recheck if new evidence undermines it.
 
 ## Rank all or best-of
 
