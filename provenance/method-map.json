@@ -121,7 +121,7 @@
       "obra/superpowers:skills/subagent-driven-development/implementer-prompt.md",
       "open-gsd/gsd-core:agents/gsd-executor.md"
     ],
-    "decision": "复用计划或直接交接，跨 Bot 用项目文件传递任务版本、实际快照、专业方法、项目规范和交付要求，接手者无需另装 Skill。核实版本漂移与组合结果，仅由获授权的负责人将证据和接续位置写回原计划。"
+    "decision": "本地协作规则优先复用当前环境已授权的任务、会话和结果通道，独立判断时隔离上下文。按要求或现有通道不足时用项目文件交接。传递任务版本、实际快照、专业方法、项目规范和交付要求，接手者无需另装 Skill。核实版本漂移与组合结果，仅由获授权的负责人将证据和接续位置写回原计划。"
   },
   {
     "destinations": [

@@ -60,9 +60,11 @@
 - `$collaborate 用 $tech-design 让三个 Agent 独立设计支付重试方案，比较后给出建议`。按同一组约束[比较候选方案](skills/collaborate/references/candidates.md)，说明取舍。
 - `$collaborate 用 $tech-review 让两个 Agent 独立评审当前未提交改动，只报告问题`。逐项[核实并合并发现](skills/collaborate/references/review.md)，保留只有一人发现的真实问题。
 
-**同一宿主的多 Agent** 可以通过 `$collaborate` 明确各自的输入、可改范围和验收条件，使用宿主已有的委派与返回通道。代码任务的[交接说明](skills/collaborate/references/standards.md)包含适用约束、规范位置和验证要求。接手者编码前核实，交付时说明依据与验证结果。汇总人检查组合后的版本。
+**选择协作方式**时，遵循用户对环境、Agent 或模型的指定。优先用当前环境已有且获授权的能力分派任务、隔离工作区、接收结果，跨模型协作也一样。缺少某项能力时再用其他获授权的通道补足。`$collaborate` 不依赖特定调度工具。允许并行本身不代表允许向其他服务商传递项目内容。
 
-**独立 Bot** 使用项目内双方可访问的任务材料。由用户或协调者指定分工，接手者不需要安装同一套 Skill。没有自动抢单、轮询或调度服务。下面以 [CSV 导出示例](skills/collaborate/references/files.md) 为例。
+例如，预览任务已有 Agent 在做，补充空值样例时就沿用原任务和会话。若要第二份独立评审，另用未见过首份结论的上下文。代码任务的[交接说明](skills/collaborate/references/standards.md)包含适用约束、规范位置和验证要求。即使环境已显示任务完成，汇总人仍要核实交付物和组合后的行为。
+
+**文件交接**适用于明确要求交接文件，或现有通道无法联系接手者、留存必要上下文的情况。写入文件不会自动通知接手者。以下是 [CSV 导出示例](skills/collaborate/references/files.md)。
 
 1. 协调者接到 `$collaborate 将 CSV 导出和预览分给两个 Bot，在项目中准备交接材料`。复用已有计划，或在授权范围内写入 `.scratch/export/brief.md`，明确版本、共同样例、写入边界及各自的返回位置。
 2. 分别告诉接手方读取该文件并执行指定任务。API 和 UI 各自返回改动位置及验证结果，只有协调者维护共享决定。
