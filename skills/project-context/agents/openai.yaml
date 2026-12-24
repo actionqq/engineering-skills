@@ -1,5 +1,5 @@
 interface:
   display_name: "Project Context"
-  short_description: "Maintain agent instructions, standards and project knowledge"
+  short_description: "Define, review and validate project standards and instructions"
 policy:
-  allow_implicit_invocation: false
+  allow_implicit_invocation: true

@@ -15,7 +15,7 @@ A line that stops the same rediscovery every session earns its place, derivable 
 - **Policy the code cannot express** — branch rules, frozen and protected paths, generated files, secrets, security and compliance. Stated by a human or read off an enforcing config, never inferred.
 - **Conventions that differ from ecosystem defaults.** An agent follows the norm unless told otherwise, so only the divergences earn a line. Command invocations count: when the obvious command is wrong here — a bare-repo prefix, a required wrapper — the exact working invocation earns a line, and no observed mistake is needed to admit it.
 
-Include hidden cross-component invariants. Pair prohibitions with consequences and permitted alternatives.
+Include hidden cross-component invariants. Pair prohibitions with consequences and permitted alternatives. For example, route writes through the dispatcher because direct store mutation skips the transaction.
 
 ## Write the instructions an ordinary coding session will see
 
@@ -49,6 +49,6 @@ CI may reject edits to `src/generated/` without telling contributors how to rege
 
 Never delete an operational, runtime, or security rule based on a speculative sketch for code you did not inspect or edit. Keep operational, risk, and policy guardrails until real enforcing code exists and passes verification.
 
-Explain removals and preserve handwritten rationale. Retire only obsolete, superseded, fully enforced or explicitly withdrawn rules. A quiet period may mean a rule is working. For repeated errors, use the [retrospective](retro.md).
+Explain where moved instructions went and what a deletion loses. Remove a redundant reminder only after verifying the remaining guidance or enforcement covers its job. For a stale or conflicting instruction, show the evidence and which rule now governs. A quiet period may mean a rule is working. If the obligation itself changes, follow [Standards](standards.md). For repeated errors, use the [retrospective](retro.md).
 
 If a consequential instruction's value remains disputed, consider a controlled comparison when authorized. Vary only that instruction, verify what each session saw and judge outcomes blind against the same criteria. A small sample that misses a rare failure cannot justify removing its safeguard.

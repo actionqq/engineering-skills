@@ -9,7 +9,7 @@
     "tech-review": "auto",
     "research": "auto",
     "prototype": "auto",
-    "project-context": "explicit",
+    "project-context": "auto",
     "skill-dev": "explicit"
   }
 }

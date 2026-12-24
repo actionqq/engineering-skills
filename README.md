@@ -15,7 +15,7 @@
 | [tech-review](skills/tech-review/SKILL.md) | 按需 | 评审设计、代码和测试，核实争议，复审修订与整体结果 | BMAD、Superpowers、Matt Pocock、Addy Osmani、pstack |
 | [research](skills/research/SKILL.md) | 按需 | 核实有争议的工程事实、历史决策、版本差异和性能结论 | Matt Pocock、pstack、Addy Osmani |
 | [prototype](skills/prototype/SKILL.md) | 按需 | 用可操作的界面、状态模拟或技术实验验证方案 | Matt Pocock、pstack、Anthropic |
-| [project-context](skills/project-context/SKILL.md) | 显式 | 建立、核查和更新项目指令与规范索引，维护术语和决策，复盘重复失误 | BMAD、Addy Osmani、Matt Pocock、OpenSpec、pstack |
+| [project-context](skills/project-context/SKILL.md) | 按需 | 制定、审核、验证和维护项目规范，维护项目指令、术语与决策，复盘重复失误 | BMAD、Addy Osmani、Matt Pocock、OpenSpec、pstack |
 | [skill-dev](skills/skill-dev/SKILL.md) | 显式 | 开发、审查、精简和评估 Skill，复核上游方法 | Matt Pocock、Anthropic、pstack、Superpowers |
 
 例如，查清某版本是否支持流式读取用 `research`，实做一个可重放的验证程序用 `prototype`，结合项目约束决定是否换库用 `tech-design`。已有明确结论时即可直接实施。
@@ -32,12 +32,18 @@
 
 [代码评审](skills/tech-review/references/code.md)按评审路径查阅适用的项目规范，涵盖用户指定规则、仓库级要求、目录规则及其引用，测试和复审也适用。分别说明规范符合性和需求实现情况，违规时引用条款和代码位置。找不到规范、无法读取或规范冲突时说明核查边界。
 
-## 让编码任务找到项目规范
+## 制定、审核、验证和维护项目规范
 
-在目标项目中按需使用 [project-context](skills/project-context/references/instructions.md)。例如：
+用 [project-context](skills/project-context/references/standards.md) 判断项目规范能否指导今后的开发。设计某个具体页面用 `tech-design`，检查这个页面是否符合现有规范用 `tech-review`。
 
-- `$project-context 审计前后端编码规范能否从仓库根目录发现，只报告问题`
-- `$project-context 根据现有规范更新项目指令，按修改路径列出编码前必读章节和验证命令`
+- “结合现有覆盖率和 CI 配置制定质量标准，说明哪些指标适合阻断合并，哪些先观察。”
+- “完整审核 DESIGN.md 和前端规范，看看照做会不会影响实际操作，只报告问题。”
+- “按现有规范推演一个新列表，看看权限不同的行能否保持统一的操作分组。”
+- “更新导入规范，明确哪些场景允许部分成功，保留仍需整批回滚的例外。”
+
+例如，CI 能拦住手工修改生成文件的提交，开发者仍需要知道怎样重新生成文件。精简入口提示时，保留必要命令和依据。废止规范时，说明原约束为何失效、由什么替代，以及存量实现如何过渡。
+
+要检查开发时能否找到这些规则，可用 `$project-context 从仓库根目录核查前后端规范的读取路径和验证命令`，参见[项目指令](skills/project-context/references/instructions.md)。
 
 安装本集合不会自动改写项目。项目指令生效后，关键约束随宿主加载，详细规范按路径、文件类型或任务读取。比如写数据库迁移时先查事务边界和执行顺序，修改界面文案时无需读取这份规范。可机械判断的规则优先用类型、测试、Lint 或 CI 验证。
 

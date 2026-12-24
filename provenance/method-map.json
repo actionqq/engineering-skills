@@ -316,18 +316,64 @@
   },
   {
     "destinations": [
-      "skills/project-context/SKILL.md",
-      "skills/project-context/references/retro.md"
+      "skills/project-context/SKILL.md"
     ],
     "sources": [
       "bmad-code-org/BMAD-METHOD:skills/method/bmad-project-context/SKILL.md",
       "mattpocock/skills:skills/engineering/domain-modeling/SKILL.md",
-      "mattpocock/skills:skills/engineering/retro/SKILL.md",
+      "mattpocock/skills:skills/engineering/domain-modeling/ADR-FORMAT.md",
+      "addyosmani/agent-skills:skills/documentation-and-adrs/SKILL.md",
+      "mattpocock/skills:skills/engineering/retro/SKILL.md"
+    ],
+    "decision": "把制定和审核项目规范与按规范实施、评审具体变更分开。保留 Matt 的领域边界和决策理由，按项目惯例保留被替代决策的依据。Matt 与 Addy 对旧 ADR 的去留不同，不统一要求删除或新建文件。复盘入口限定在贡献者重复失误和遗漏约定。"
+  },
+  {
+    "destinations": [
+      "skills/project-context/references/standards.md"
+    ],
+    "sources": [
+      "bmad-code-org/BMAD-METHOD:skills/method/bmad-project-context/SKILL.md",
+      "bmad-code-org/BMAD-METHOD:skills/method/bmad-project-context/references/best-practices.md",
+      "bmad-code-org/BMAD-METHOD:skills/method/bmad-code-review/step-03-triage.md",
       "Fission-AI/OpenSpec:skills/openspec-update-change/SKILL.md",
+      "Fission-AI/OpenSpec:schemas/spec-driven/schema.yaml",
+      "addyosmani/agent-skills:skills/documentation-and-adrs/SKILL.md"
+    ],
+    "decision": "按决策依据与观察到的实践分别核实规则。保留 BMAD 关于错误何时值得写入规范、何时可以简化边界处理的原文，借用代码审查中核实触发条件、过滤低收益建议的做法。用菜单键盘操作区分实现偏差和规范缺口，允许已确认的约束先于首次实现。保留 BMAD 将局部放宽视为删除、Addy 要求措辞调整维持原意的原文。用 BMAD 两阶段导入示例检验事务边界，借鉴 OpenSpec 的触发条件、结果、替代理由和迁移示例。检查受影响的上下游文档，沿用项目位置和格式，不依赖 OpenSpec CLI。"
+  },
+  {
+    "destinations": [
+      "skills/project-context/references/standards.md"
+    ],
+    "sources": [
+      "addyosmani/agent-skills:skills/constraint-driven-development/SKILL.md",
+      "addyosmani/agent-skills:skills/constraint-driven-development/references/floor-guard.md"
+    ],
+    "decision": "保留 Addy 关于阈值和理由的原文，沿用 62% 与 80% 的例子，区分基线、目标和实际执行程度。检查未确认的放宽、临时例外及检查器本身失败的情况。按项目选择可运行的检查，不强加默认指标、安装工具或改动 CI。"
+  },
+  {
+    "destinations": [
+      "skills/project-context/references/standards.md"
+    ],
+    "sources": [
+      "bmad-code-org/BMAD-METHOD:skills/method/bmad-agent-ux-designer/SKILL.md",
+      "bmad-code-org/BMAD-METHOD:skills/method/bmad-agent-ux-designer/references/design-md-spec.md",
+      "bmad-code-org/BMAD-METHOD:skills/method/bmod-method/doc-templates/template-ux-system.md",
+      "bmad-code-org/BMAD-METHOD:skills/method/bmod-method/doc-templates/rubric-ux.md",
+      "addyosmani/agent-skills:skills/frontend-ui-engineering/SKILL.md"
+    ],
+    "decision": "将 BMAD 从重复页面模式提炼设计约定的做法推广到其他规范。取 BMAD 共享设计与页面细节的边界、继承规则及状态覆盖原文，结合 Addy 从参考页面提炼约定的方法。只在界面规范场景检查外观与交互，保留本地按钮顺序和权限分组反例。不引入角色、固定文件名、评分或工作流依赖。"
+  },
+  {
+    "destinations": [
+      "skills/project-context/references/retro.md"
+    ],
+    "sources": [
+      "mattpocock/skills:skills/engineering/retro/SKILL.md",
       "cursor/plugins:pstack/skills/correct/SKILL.md",
       "cursor/plugins:pstack/skills/principle-encode-lessons-in-structure/SKILL.md"
     ],
-    "decision": "维护已核实的约定、术语与决策，区分当前事实与提案。复盘保留 pstack Correct 第 19–22 行及 Encode Lessons in Structure 第 9 行。需要判断时在决策位置保留失败示例和合法例外。沿用 Matt 先核查已有检查的做法，以实际失败和相邻合法情形检查干预效果。"
+    "decision": "保留 pstack Correct 第 19–20 行和第 26 行中的验证原文，以及 Encode Lessons in Structure 第 9 行。仅在项目允许分阶段治理时采用只拦截新增违规的做法。沿用 Matt 先核查现有检查与导航的做法。区分机械预防和正确用法，自动化后仍保留必要的导航、理由和例外。用实际失败与相邻合法情形验证，按授权范围处理。"
   },
   {
     "destinations": [

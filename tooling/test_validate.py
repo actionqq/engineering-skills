@@ -21,7 +21,7 @@ class BundleTests(unittest.TestCase):
 
     def test_source_packages_and_pins(self):
         self.assertEqual({name for name, mode in self.modes.items() if mode == "explicit"},
-                         {"collaborate", "work-plan", "project-context", "skill-dev"})
+                         {"collaborate", "work-plan", "skill-dev"})
         self.assertGreater(validate(self.root, full=True)["sources"], 0)
 
     def test_both_invocation_modes_are_checked(self):
