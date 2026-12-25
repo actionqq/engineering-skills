@@ -16,7 +16,7 @@ Save the original for final verification. Stop reducing when cuts no longer dist
 
 Locate similar working code in same codebase. What's different between working and broken? Compare versions, inputs, dependencies and effective settings.
 
-For a bad value, trace back from the consumer.
+When you need the origin of a bad value, trace back from the consumer.
 
 - Where does bad value originate?
 - What called this with bad value?

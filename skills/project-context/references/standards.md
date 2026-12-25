@@ -22,14 +22,16 @@ For example, imposing 80% project coverage on a codebase at 62% can leave every 
 
 ## Review the rules
 
-For a full review, reread the complete standards in scope against the original goal and accepted revisions. Trace each consequential choice through the applicable definitions, decisions, examples and checks. Verify factual claims against their sources. For revisions, also check [what the change removes](#maintain-the-standard).
+For a full review, reread the complete standards in scope against the original goal and accepted revisions. Trace each consequential choice through the applicable definitions, decisions, examples and checks. Verify facts that could change the verdict against their sources. For revisions, also check [what the change removes](#maintain-the-standard).
+
+When a finding depends on actual behavior, use the smallest check that settles it. Parsing a sample query with the project's installed library can establish whether the syntax is valid. [Validate the outcome](#validate-the-outcome) when requested or when the rules and available evidence leave a consequential question unresolved.
 
 - **Consequences.** Assume perfect compliance. What problem does the rule prevent, and what does following it cost? Resetting to page one on a new search avoids landing beyond the last result. Doing it on every refresh loses the operator's place. Challenge a settled trade-off only with evidence that changes the decision.
 - **Conflict.** Show a case where two applicable rules demand incompatible results after accounting for scope, precedence and exceptions. Surface unresolved policy choices.
 - **Coverage.** Trace the promised outcome through the relevant states, including failure paths. A retry rule that leaves a timed-out write unspecified can lead to duplicate orders. Check what makes a retry safe.
 - **Overreach.** Identify a valid case the rule excludes, a dependency it assumes or a requirement the available tools cannot meet. Would a narrower rule still protect the intended outcome?
 
-**For shared UI standards**, check both appearance and behavior. To prevent copies from drifting, record only deltas and references when inheriting a brand package or UI system. Resolve component references to the actual tokens. Check that every interactive surface covers applicable states (cold load, empty, loading, focus, error, offline, permission-denied). Connect the states to a user flow, including recovery.
+**For shared UI standards**, check both appearance and behavior. To prevent copies from drifting, record only deltas and references when inheriting a brand package or UI system. Resolve component references to the actual tokens. Check that the rules cover applicable states for the interactions in scope (cold load, empty, loading, focus, error, offline, permission-denied). Connect the states to a user flow, including recovery.
 
 If keyboard access is already required and a menu opens only on hover, flag the implementation gap. Repeating the requirement for every widget adds upkeep without fixing the menu.
 
@@ -37,7 +39,7 @@ Ignoring corner cases for simplicity may be intentional. Leave harmless variatio
 
 ## Validate the outcome
 
-Choose a fresh task and state what would count as success from the agreed goal. Derive the result using only resources available to a future contributor. Compare the two. If you relied on conversation history or familiarity with the original for a consequential choice, check whether the guidance is missing, ambiguous or [hard to find](instructions.md).
+Use the scenario in question or choose a fresh task. State what would count as success from the agreed goal. Derive the result using only resources available to a future contributor. Compare the two. If you relied on conversation history or familiarity with the original for a consequential choice, check whether the guidance is missing, ambiguous or [hard to find](instructions.md).
 
 One successful example shows the outcome is possible. Try to violate the intended outcome while following every written rule. For example, a table groups the last two of four actions under More. A row permits only the fourth. Does it stay under More or move inline? If grouping must be stable, specify that grouping precedes permission filtering. Also try a row with no visible menu items.
 

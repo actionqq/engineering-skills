@@ -11,7 +11,7 @@
 | [tech-design](skills/tech-design/SKILL.md) | 按需 | 澄清需求，设计领域模型与接口，优化架构，评估反馈并修订方案 | Matt Pocock、pstack、Superpowers、BMAD、Addy Osmani |
 | [work-plan](skills/work-plan/SKILL.md) | 显式 | 判断是否需要拆分任务，安排依赖与验收，规划迁移，接续或重排已有计划 | Matt Pocock、Superpowers、BMAD、GSD、pstack、Addy Osmani、Planning with Files |
 | [collaborate](skills/collaborate/SKILL.md) | 显式 | 分工与集成、方案比较、独立评审、跨 Bot 交接 | pstack、Planning with Files、Superpowers、GSD、Addy Osmani、Matt Pocock |
-| [diagnose](skills/diagnose/SKILL.md) | 按需 | 定位不明原因、间歇性故障和反复修复失败，验证已授权的修复 | Matt Pocock、Superpowers、pstack |
+| [diagnose](skills/diagnose/SKILL.md) | 按需 | 追踪故障根因、复现间歇性问题、调查回归和修复失败，验证已授权的修复 | Matt Pocock、Superpowers、pstack |
 | [tech-review](skills/tech-review/SKILL.md) | 按需 | 评审设计、代码和测试，核实争议，复审修订与整体结果 | BMAD、Superpowers、Matt Pocock、Addy Osmani、pstack |
 | [research](skills/research/SKILL.md) | 按需 | 核实有争议的工程事实、历史决策、版本差异和性能结论 | Matt Pocock、pstack、Addy Osmani |
 | [prototype](skills/prototype/SKILL.md) | 按需 | 用可操作的界面、状态模拟或技术实验验证方案 | Matt Pocock、pstack、Anthropic |
@@ -19,6 +19,8 @@
 | [skill-dev](skills/skill-dev/SKILL.md) | 显式 | 开发、审查、精简和评估 Skill，复核上游方法 | Matt Pocock、Anthropic、pstack、Superpowers |
 
 例如，查清某版本是否支持流式读取用 `research`，实做一个可重放的验证程序用 `prototype`，结合项目约束决定是否换库用 `tech-design`。已有明确结论时即可直接实施。
+
+询问报错含义、常见原因或已有证据足以解释的现象时，直接回答即可。即使问题反复出现，也要看用户是否需要追查具体故障。
 
 ## 设计与评审如何衔接
 
@@ -35,6 +37,8 @@
 ## 制定、审核、验证和维护项目规范
 
 用 [project-context](skills/project-context/references/standards.md) 判断项目规范能否指导今后的开发。设计某个具体页面用 `tech-design`，检查这个页面是否符合现有规范用 `tech-review`。
+
+完整审核覆盖约定范围内的全部规范。可以用源码、配置和手册核实影响结论的疑点，发现独立问题时单列说明，无需连带审查整份参考材料。
 
 - “结合现有覆盖率和 CI 配置制定质量标准，说明哪些指标适合阻断合并，哪些先观察。”
 - “完整审核 DESIGN.md 和前端规范，看看照做会不会影响实际操作，只报告问题。”

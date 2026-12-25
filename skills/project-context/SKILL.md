@@ -1,6 +1,6 @@
 ---
 name: project-context
-description: "Define, review, validate or maintain project and subsystem standards, including coding conventions and UI guidelines. Assess whether the rules can guide future work. Set up, audit or refresh project instructions and standards discovery, maintain terminology and decisions, or review repeated contributor mistakes and missed conventions. Skip routine implementation and checking a specific design or patch against existing rules."
+description: "Define, review, validate or maintain project standards and agent instructions. Cover coding and UI rules, rule discovery, terminology, decisions and recurring mistakes. Skip routine coding and checking a design or patch against existing rules."
 ---
 
 # Project Context
@@ -8,6 +8,8 @@ description: "Define, review, validate or maintain project and subsystem standar
 Start with a decision a contributor might get wrong. Keep reviews, validation and proposals read-only unless changes are requested. For authorized updates, follow local conventions and edit the source that owns the rule. Exclude private data and transient status.
 
 ## Project standards
+
+Keep the review focused on the requested rules and instructions. For broad reviews, use project conventions and the decisions a document governs to identify standards, regardless of filename. Consult related code, configuration and documents as evidence. Report material issues outside that scope separately without extending the audit to those sources.
 
 - **Will the rules lead to the intended outcome?** Use [Standards](references/standards.md) to define requirements and exceptions, review trade-offs and gaps, validate with real scenarios, or revise and retire rules.
 - **Will contributors find the rules in time?** Use [Project instructions](references/instructions.md) to set up, audit or refresh entry points, reading triggers and required checks. Ordinary coding sessions should find the applicable rules and checks before editing without invoking this Skill.

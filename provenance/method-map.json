@@ -183,7 +183,7 @@
       "cursor/plugins:pstack/skills/poteto-mode/playbooks/bug-fix.md",
       "mattpocock/skills:skills/engineering/diagnosing-bugs/SKILL.md"
     ],
-    "decision": "保留 pstack 判断异常状态是否合法、撤销被证伪假设引入的改动、回到原场景验证的原文，以及 Matt 对可证伪假设的要求。区分只读诊断、只补测试与授权修复，允许在现场不可达时给出有限结论。"
+    "decision": "保留 pstack 判断异常状态是否合法、撤销被证伪假设引入的改动、回到原场景验证的原文，以及 Matt 对可证伪假设的要求。区分解释现象和追查根因，按用户问题决定追踪深度，避免仅因反复出现就启动调查。区分只读诊断、只补测试与授权修复，允许在现场不可达时给出有限结论。"
   },
   {
     "destinations": [
@@ -325,7 +325,7 @@
       "addyosmani/agent-skills:skills/documentation-and-adrs/SKILL.md",
       "mattpocock/skills:skills/engineering/retro/SKILL.md"
     ],
-    "decision": "把制定和审核项目规范与按规范实施、评审具体变更分开。保留 Matt 的领域边界和决策理由，按项目惯例保留被替代决策的依据。Matt 与 Addy 对旧 ADR 的去留不同，不统一要求删除或新建文件。复盘入口限定在贡献者重复失误和遗漏约定。"
+    "decision": "把制定和审核项目规范与按规范实施、评审具体变更分开。区分审核对象与核查证据，按影响结论的疑点选择验证范围。保留 Matt 的领域边界和决策理由，按项目惯例保留被替代决策的依据。Matt 与 Addy 对旧 ADR 的去留不同，不统一要求删除或新建文件。复盘入口限定在贡献者重复失误和遗漏约定。"
   },
   {
     "destinations": [
