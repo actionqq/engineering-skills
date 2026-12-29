@@ -2,9 +2,8 @@
 
 ## Match the question to the maturity of the design
 
-For an early proposal, test the premise and the allocation of responsibilities against the user's outcome. Show a scenario where the proposed boundary changes who can guarantee a required invariant. A small experiment can distinguish two factual claims. Leave choices about product intent with the user.
-
-For an implementation-ready design, walk a representative example from input to observable outcome. If a failure, retry or mixed-version deployment is credible in this system, check how the design handles it. Point to the actual constraint that makes the question relevant.
+- **Early proposal** → test the premise and the allocation of responsibilities against the user's outcome. Show a scenario where the proposed boundary changes who can guarantee a required invariant. A small experiment can distinguish two factual claims. Leave choices about product intent with the user.
+- **Implementation-ready design** → walk a representative example from input to observable outcome. If a failure, retry or mixed-version deployment is credible in this system, check how the design handles it. Point to the actual constraint that makes the question relevant.
 
 ## Builder check
 
@@ -44,6 +43,6 @@ Treat editorial preferences as optional. Report a substantive problem when incon
 
 ## Overall verdict
 
-For architecture reviews, replay an actual change across the affected modules. Compare how many places own the same rule, what callers must know and where a mistake would surface. If a new layer simplifies callers, check what state or coordination it adds elsewhere. Identify any specific burden that outweighs the gain.
+For architecture reviews, replay an actual change across affected modules. If callers get simpler, check who now owns the rule and what state or coordination moved elsewhere. Identify any specific burden that outweighs the gain.
 
 Reconsider an accepted tradeoff when evidence undermines its rationale. Name what changed. Check that the proposed responsibilities, examples and acceptance conditions agree, including the cumulative effect of any revisions. If the remaining choices are local and reversible and the intended result can be built and checked, report readiness to implement. Keep possible enhancements separate.

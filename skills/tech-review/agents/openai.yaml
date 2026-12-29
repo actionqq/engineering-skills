@@ -2,4 +2,4 @@ interface:
   display_name: "Technical Review"
   short_description: "Review software designs, changes and test evidence"
 policy:
-  allow_implicit_invocation: true
+  allow_implicit_invocation: false

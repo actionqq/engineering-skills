@@ -1,13 +1,12 @@
 # Third-party notices
 
-Engineering Skills v0.5. Marked passages retain upstream wording with local formatting. The remaining guidance adapts these methods for standalone use. No endorsement is implied. The Anthropic excerpts in `references/authoring.md` have been selected and integrated into local guidance on writing rules and choosing negative examples.
+Engineering Skills v0.6. Marked passages retain upstream wording with local formatting. The remaining guidance adapts these methods for use in this collection. No endorsement is implied. The Anthropic excerpts in `references/authoring.md` have been selected and integrated into local guidance on writing rules and choosing negative examples.
 
 - [mattpocock/skills / .agents/invocation.md](https://github.com/mattpocock/skills/blob/6634aff3416b6cd9cc6ac825ab68349096ff35eb/.agents/invocation.md)
 - [anthropics/skills / skills/skill-creator/SKILL.md](https://github.com/anthropics/skills/blob/c82f95bc9d46711013adb11f692bcd915f559ce0/skills/skill-creator/SKILL.md) — excerpts from lines 302, 356 in `references/authoring.md`
 - [cursor/plugins / pstack/skills/no-prose/SKILL.md](https://github.com/cursor/plugins/blob/0e62c9820c8b4a4b755e5fd3d7942635298fdd4d/pstack/skills/no-prose/SKILL.md) — excerpts from lines 15 and 22 and the text of item 3 on line 23 in `references/evaluation.md` (emphasis added). Lines 34–38 adapted for optional comparisons of a disputed instruction.
 - [cursor/plugins / pstack/skills/poteto-mode/playbooks/eval.md](https://github.com/cursor/plugins/blob/0e62c9820c8b4a4b755e5fd3d7942635298fdd4d/pstack/skills/poteto-mode/playbooks/eval.md) — excerpts from lines 3, 13, 19 in `references/evaluation.md`
 - [obra/superpowers / skills/writing-skills/SKILL.md](https://github.com/obra/superpowers/blob/522986dabe61efd8bee711a6ffe30df679cf6195/skills/writing-skills/SKILL.md) — excerpts from lines 250, 252, 253, 254, 255, 256, 257, 262 in `references/authoring.md`
-
 ## mattpocock/skills
 
 [License at the reviewed revision](https://github.com/mattpocock/skills/blob/6634aff3416b6cd9cc6ac825ab68349096ff35eb/LICENSE)

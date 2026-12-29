@@ -1,6 +1,6 @@
 # Codebase design
 
-## Find real friction
+## Which change is difficult today?
 
 Start with the user's area of concern. For an open-ended architecture improvement, use recent changes, recurring defects or an awkward feature path to locate the work that would benefit. Check applicable decisions and terminology. A frequently edited file is a place to look, not proof of a problem.
 
@@ -14,7 +14,7 @@ Use these questions to locate a candidate. A seam is a place where behavior can 
 
 Show the specific change that is difficult today, who pays for it, and how the proposal would improve that same change. Keeping the current design is a valid outcome.
 
-## Judge a boundary
+## How much must the caller know?
 
 Count everything the caller has to know, including ordering, setup, configuration, invariants, errors, cleanup and performance constraints. A two-argument method can still require each caller to understand cache invalidation and rollback.
 
@@ -27,11 +27,22 @@ Count everything the caller has to know, including ordering, setup, configuratio
 - **The deletion test.** Imagine deleting the module. If complexity vanishes, it was a pass-through. If complexity reappears across N callers, it was earning its keep.
 - **The interface is the test surface.** Callers and tests cross the same seam. If you want to test *past* the interface, the module is probably the wrong shape.
 
-When considering a new port, identify what varies. A production dependency and a useful test substitute can justify two adapters. Keep test-only seams private when the public contract is already sufficient. A real network or deployment boundary may need a contract even with a single implementation.
+## What varies across the interface?
+
+Before adding a port, identify which dependency needs to vary and who must choose it. A production dependency and a useful test substitute can justify two adapters. Keep test-only seams private when the public contract is already sufficient. A real network or deployment boundary may need a contract even with a single implementation.
 
 For example, a checkout flow that calls reserve, charge and release on failure exposes a recovery policy. A payment module could own that sequence and return a stable outcome for a retried payment. If two callers legitimately require different recovery policies, preserve that choice. Check where the durable decision lives and what happens after an uncertain result.
 
-## Compare consequential choices
+## Which dependency changes the guarantee?
+
+A process boundary changes what the module can guarantee. Use the distinction that affects this change.
+
+- **In-process computation or state.** Exercise it directly through its owner where possible. Keep small internal seams private.
+- **Local substitute.** Use a stand-in for storage if it preserves the behavior under discussion. An in-memory store may exercise mapping while missing transaction isolation.
+- **Remote service you control.** Trace both ends. Agree who records the operation and how a caller learns the outcome after a lost reply. A transport adapter can isolate that decision from HTTP details.
+- **Third-party service.** Establish the provider's actual contract. Own request construction and recovery on your side. A simulated response can exercise your policy but cannot establish the provider's behavior.
+
+## What would reverse the choice?
 
 When there is a real choice, replay the same caller task against the viable designs, including the current one where applicable. Vary the allocation of responsibility to expose the tradeoff. Prefer clear ownership of each state transition and a consistent way to perform the same operation. Keep separate paths when their contracts differ. Include a failure case when it distinguishes the options.
 

@@ -1,17 +1,19 @@
 ---
 name: work-plan
-description: "Decide whether to split agreed work into tasks, sequence verifiable outcomes and migrations, or resume and revise an existing plan."
+description: "Decide whether to split agreed work, sequence verifiable tasks and migrations, or resume and revise a plan."
 ---
 
-# Work Plan
+# Work plan
 
-Follow the requested scope and medium. Planning alone does not authorize implementation, delegation, tickets or commits. For interruptions, progress or scope changes, [resume and replan](references/replan.md) only affected work. A status request needs just evidence and next steps.
+Follow the requested scope and medium. Planning alone grants no authority to implement, delegate, create tickets or commit.
 
-## Decide whether to split
+## Is a breakdown useful?
 
-Reuse any breakdown in the design or existing plan. Split where an explicit dependency, staged delivery, independent assignment or a point to resume later changes how the work proceeds.
+Reuse the design or existing plan. [Check the evidence](../seven-mode/principles/match-evidence.md) when recording or reusing results.
 
-When the user leaves the decision open and one implementer can work straight from the design through acceptance, recommend proceeding from it and briefly explain why. That completes the planning request. When a breakdown is useful or explicitly requested, give it in the response unless the user or project requires a file.
+- **Interruption, progress or changed scope** → [reconcile the current state](references/replan.md). For status only, report what still holds and the next safe step, then stop. Otherwise replan only affected work.
+- **Optional breakdown** → if one implementer can go straight from design through acceptance, explain why and recommend direct implementation. Stop.
+- **Explicit breakdown, staged delivery, assignment or a useful resume point** → [split by verifiable outcomes](../seven-mode/principles/sequence-verifiable-units.md). Respond in chat unless the user or project requires a file.
 
 ## Work backward from acceptance
 
@@ -21,18 +23,19 @@ Trace one example through the current implementation, agreed design and project 
 
 ## Size tasks by outcome
 
-A completed slice is demoable or verifiable on its own. Choose the smallest such slice. A thin working export exposes contract mistakes before every schema is finished.
+A completed slice is demoable or verifiable on its own. A thin working export exposes contract mistakes before every schema is finished.
 
-Fold setup, configuration, scaffolding, and documentation steps into the task whose deliverable needs them. Split only where a reviewer could meaningfully reject one task while approving its neighbor. A regression test and its fix form one unit.
+Fold setup, configuration, scaffolding, and documentation steps into the task whose deliverable needs them. Split only where a reviewer could meaningfully reject one task while approving its neighbor. Use this as a sizing test even on solo work. Keep any required regression coverage with its fix.
 
-This sizing test requires no reviewer. For wide refactors, persisted data, contract changes or mixed deployments, see [Migration](references/migration.md).
+A plan is the set of decisions the implementer cannot make alone. Leave local choices and steps to the builder.
 
-A plan is the set of decisions the implementer cannot make alone. Leave local choices and steps to the builder. If a missing shared decision could lead to incompatible results or costly rework, [clarify that boundary](references/implementation-plan.md) for the affected tasks.
+- Shared decision risks incompatible results or costly rework → [clarify that boundary](references/implementation-plan.md) for the affected tasks.
+- Wide refactor, mixed deployment or old records and messages affected by a format change → [identify affected consumers](../seven-mode/principles/trace-consumers.md) and plan the [migration checks](references/migration.md).
 
 ## Order by evidence
 
-Default to an ordered list. Give each task its outcome, how to observe success and any decision or verified result needed to start. Link the relevant design or project rule by section.
+Default to an ordered list. For each task, give the outcome, how to observe success and any decision or verified result needed to start. Link the relevant design or project rule by section.
 
-Honor project gates and sequence tasks where acceptance depends on it. For example, schedule a baseline measurement before a change that would erase it. For parallel work, flag overlapping writes separately. Assignment and coordination belong to execution.
+Name the result that releases dependent work and what can proceed if that result is missing. For parallel work, flag overlapping writes separately. Assignment and coordination belong to execution.
 
-Check requirement coverage and shared contracts. End with the scenario and expected result proving the combined outcome. Planned checks remain unverified.
+Check requirement coverage and shared contracts. End with the scenario and expected result proving the combined outcome. For optional new tests, [identify the added protection](../seven-mode/principles/test-behavior.md). Planned checks remain unverified.

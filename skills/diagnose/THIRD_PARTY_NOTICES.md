@@ -1,14 +1,22 @@
 # Third-party notices
 
-Engineering Skills v0.5. Marked passages retain upstream wording with local formatting. Local routing, examples and adaptations distinguish diagnosis, required checks and authorized repairs. No endorsement is implied.
+Engineering Skills v0.6. Marked passages retain upstream wording with local formatting. Local routing, examples and adaptations distinguish diagnosis, required checks and authorized repairs. No endorsement is implied.
 
-- [mattpocock/skills / skills/engineering/diagnosing-bugs/SKILL.md](https://github.com/mattpocock/skills/blob/6634aff3416b6cd9cc6ac825ab68349096ff35eb/skills/engineering/diagnosing-bugs/SKILL.md) — line 92 in `SKILL.md`, excerpts from lines 74–76, 80 and 102 in `references/reproduction.md`, line 118 in `references/tdd.md`
+- [mattpocock/skills / skills/engineering/diagnosing-bugs/SKILL.md](https://github.com/mattpocock/skills/blob/6634aff3416b6cd9cc6ac825ab68349096ff35eb/skills/engineering/diagnosing-bugs/SKILL.md) — line 92 in `SKILL.md`, line 30 adapted for isolated replay and excerpts from lines 74–76, 80 and 102 in `references/reproduction.md`, line 118 in `references/tdd.md`
 - [obra/superpowers / skills/systematic-debugging/SKILL.md](https://github.com/obra/superpowers/blob/522986dabe61efd8bee711a6ffe30df679cf6195/skills/systematic-debugging/SKILL.md) — excerpts from lines 115–117, 125 and 134 in `references/reproduction.md` and lines 201–203 in `references/premise.md`
 - [obra/superpowers / skills/systematic-debugging/condition-based-waiting.md](https://github.com/obra/superpowers/blob/522986dabe61efd8bee711a6ffe30df679cf6195/skills/systematic-debugging/condition-based-waiting.md) — excerpt from line 7 in `references/reproduction.md`
-- [cursor/plugins / pstack/skills/principle-fix-root-causes/SKILL.md](https://github.com/cursor/plugins/blob/0e62c9820c8b4a4b755e5fd3d7942635298fdd4d/pstack/skills/principle-fix-root-causes/SKILL.md) — excerpts from lines 9 and 12 in `SKILL.md`
+- [cursor/plugins / pstack/skills/principle-fix-root-causes/SKILL.md](https://github.com/cursor/plugins/blob/0e62c9820c8b4a4b755e5fd3d7942635298fdd4d/pstack/skills/principle-fix-root-causes/SKILL.md) — excerpts from lines 9 and 12 in `../seven-mode/principles/fix-root-causes.md`
 - [cursor/plugins / pstack/skills/poteto-mode/playbooks/bug-fix.md](https://github.com/cursor/plugins/blob/0e62c9820c8b4a4b755e5fd3d7942635298fdd4d/pstack/skills/poteto-mode/playbooks/bug-fix.md) — excerpts from lines 5 and 10 in `SKILL.md`
-- [cursor/plugins / pstack/skills/principle-attack-the-premise/SKILL.md](https://github.com/cursor/plugins/blob/0e62c9820c8b4a4b755e5fd3d7942635298fdd4d/pstack/skills/principle-attack-the-premise/SKILL.md) — body in `references/premise.md` with local scope and architecture guidance
-- [cursor/plugins / pstack/skills/tdd/SKILL.md](https://github.com/cursor/plugins/blob/0e62c9820c8b4a4b755e5fd3d7942635298fdd4d/pstack/skills/tdd/SKILL.md) — excerpts from lines 7, 17–18, 20, 26, 31, 33 and 42 in `references/tdd.md` with local test requirements and repair scope
+- [cursor/plugins / pstack/skills/principle-attack-the-premise/SKILL.md](https://github.com/cursor/plugins/blob/0e62c9820c8b4a4b755e5fd3d7942635298fdd4d/pstack/skills/principle-attack-the-premise/SKILL.md) — adapted in `../seven-mode/principles/challenge-the-premise.md`
+- [cursor/plugins / pstack/skills/tdd/SKILL.md](https://github.com/cursor/plugins/blob/0e62c9820c8b4a4b755e5fd3d7942635298fdd4d/pstack/skills/tdd/SKILL.md) — adapted in references/tdd.md
+- [mattpocock/skills / skills/engineering/codebase-design/SKILL.md](https://github.com/mattpocock/skills/blob/6634aff3416b6cd9cc6ac825ab68349096ff35eb/skills/engineering/codebase-design/SKILL.md) — excerpts in ../tech-design/references/codebase-design.md
+- [mattpocock/skills / skills/engineering/codebase-design/DEEPENING.md](https://github.com/mattpocock/skills/blob/6634aff3416b6cd9cc6ac825ab68349096ff35eb/skills/engineering/codebase-design/DEEPENING.md)
+- [mattpocock/skills / skills/engineering/improve-codebase-architecture/SKILL.md](https://github.com/mattpocock/skills/blob/6634aff3416b6cd9cc6ac825ab68349096ff35eb/skills/engineering/improve-codebase-architecture/SKILL.md) — excerpts in ../tech-design/references/codebase-design.md
+- [cursor/plugins / pstack/skills/architect/SKILL.md](https://github.com/cursor/plugins/blob/0e62c9820c8b4a4b755e5fd3d7942635298fdd4d/pstack/skills/architect/SKILL.md)
+- [cursor/plugins / pstack/skills/principle-test-behavior-not-implementation/SKILL.md](https://github.com/cursor/plugins/blob/0e62c9820c8b4a4b755e5fd3d7942635298fdd4d/pstack/skills/principle-test-behavior-not-implementation/SKILL.md)
+- [cursor/plugins / pstack/skills/principle-prove-it-works/SKILL.md](https://github.com/cursor/plugins/blob/0e62c9820c8b4a4b755e5fd3d7942635298fdd4d/pstack/skills/principle-prove-it-works/SKILL.md)
+- [mattpocock/skills / skills/engineering/tdd/SKILL.md](https://github.com/mattpocock/skills/blob/6634aff3416b6cd9cc6ac825ab68349096ff35eb/skills/engineering/tdd/SKILL.md)
+- [cursor/plugins / pstack/skills/principle-make-operations-idempotent/SKILL.md](https://github.com/cursor/plugins/blob/0e62c9820c8b4a4b755e5fd3d7942635298fdd4d/pstack/skills/principle-make-operations-idempotent/SKILL.md) — adapted in `SKILL.md` and `references/reproduction.md`
 
 ## mattpocock/skills
 

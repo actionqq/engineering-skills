@@ -1,4 +1,4 @@
-# TDD Bug Fix
+# Regression and TDD
 
 Required tests take precedence over cost. Distinguish inability to write a test from inability to run it. Explain the blocker and leave the requirement open even with substitute evidence.
 
@@ -10,9 +10,18 @@ For example, if a late response overwrites a newer selection, exercise both requ
 
 ## Prove the regression
 
-**Write the failing test first.** Add the smallest focused test that would have caught the bug. The test should encode intended behavior, not mirror the current implementation. Run it before fixing. Confirm it fails for the intended reason. If it passes or fails for an unrelated reason, check the setup and whether the bug still exists on this revision. Never manufacture a failure.
+**Requested TDD.** When the behavior is still taking shape, drive one observable change through a failing test and a minimal implementation. Let the result guide the next case. Writing the whole suite up front can lock tests to an imagined interface. A settled decision table can still be checked with parameterized cases.
 
-Stop after the observed result for a test-only request. After an authorized fix, rerun the regression test. Confirm the test now passes. Report both observations. If failing-before evidence could not be demonstrated, state why and describe the closest regression check used instead.
+**Before repair.** For TDD or a regression accompanying a fix, establish that the check fails for the intended reason.
+
+- **Existing failing test** → reuse a [matching failure record](../../seven-mode/principles/match-evidence.md#can-you-reuse-a-previous-result) across sessions. Honor explicit reruns and any fresh run required by the requested TDD process or a project gate.
+- **No matching record for this version of the test** → run the smallest relevant check before the fix. A failure recorded before adding an assertion cannot show that the new assertion catches the bug.
+
+If the check passes or fails for an unrelated reason, check the setup and whether the bug still exists on this revision. Never manufacture a failure.
+
+**Test only** → report the observed result and stop. An already repaired path can legitimately pass on the first run.
+
+**After an authorized fix**, rerun the regression test. Confirm the test now passes. Report both observations. If failing-before evidence could not be demonstrated, state why and describe the closest regression check used instead.
 
 - Do not weaken existing assertions unless the expected behavior has genuinely changed and the reason is clear.
 - If the bug is flaky, make the test deterministic where possible and document the signal being locked down.

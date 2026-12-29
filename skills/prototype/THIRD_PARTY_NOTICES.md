@@ -1,13 +1,12 @@
 # Third-party notices
 
-Engineering Skills v0.5. Marked passages retain upstream wording with local formatting. The remaining guidance adapts these methods for standalone use. No endorsement is implied.
+Engineering Skills v0.6. Marked passages retain upstream wording with local formatting. The remaining guidance adapts these methods for use in this collection. No endorsement is implied.
 
 - [mattpocock/skills / skills/engineering/prototype/SKILL.md](https://github.com/mattpocock/skills/blob/6634aff3416b6cd9cc6ac825ab68349096ff35eb/skills/engineering/prototype/SKILL.md)
 - [mattpocock/skills / skills/engineering/prototype/LOGIC.md](https://github.com/mattpocock/skills/blob/6634aff3416b6cd9cc6ac825ab68349096ff35eb/skills/engineering/prototype/LOGIC.md) — excerpts from lines 46, 48 in `references/behavior.md`
-- [mattpocock/skills / skills/engineering/prototype/UI.md](https://github.com/mattpocock/skills/blob/6634aff3416b6cd9cc6ac825ab68349096ff35eb/skills/engineering/prototype/UI.md) — excerpts from line 54 in `references/interface.md`
-- [cursor/plugins / pstack/skills/poteto-mode/playbooks/prototype.md](https://github.com/cursor/plugins/blob/0e62c9820c8b4a4b755e5fd3d7942635298fdd4d/pstack/skills/poteto-mode/playbooks/prototype.md) — excerpts from line 10 in `references/interface.md`
+- [mattpocock/skills / skills/engineering/prototype/UI.md](https://github.com/mattpocock/skills/blob/6634aff3416b6cd9cc6ac825ab68349096ff35eb/skills/engineering/prototype/UI.md) — adapted in references/interface.md
+- [cursor/plugins / pstack/skills/poteto-mode/playbooks/prototype.md](https://github.com/cursor/plugins/blob/0e62c9820c8b4a4b755e5fd3d7942635298fdd4d/pstack/skills/poteto-mode/playbooks/prototype.md) — adapted in references/interface.md
 - [anthropics/skills / skills/frontend-design/SKILL.md](https://github.com/anthropics/skills/blob/c82f95bc9d46711013adb11f692bcd915f559ce0/skills/frontend-design/SKILL.md)
-
 ## mattpocock/skills
 
 [License at the reviewed revision](https://github.com/mattpocock/skills/blob/6634aff3416b6cd9cc6ac825ab68349096ff35eb/LICENSE)

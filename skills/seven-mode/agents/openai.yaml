@@ -1,0 +1,5 @@
+interface:
+  display_name: "Seven Mode"
+  short_description: "Choose the next engineering step and its evidence"
+policy:
+  allow_implicit_invocation: false

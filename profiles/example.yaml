@@ -1,0 +1,25 @@
+# Optional personal preferences. Supply this file explicitly for role advice.
+# Labels describe choices. They are not provider IDs or dispatch instructions.
+roles:
+  research: {model: Gemini 4 Neon, effort: high}
+  diagnosis: {model: Gemini 4 Neon, effort: high}
+  design: {model: Gemini 4 Neon, effort: xhigh}
+  design-review: {model: GPT-6.3 Astra, effort: high, context: fresh}
+  implementation: {model: GPT-6.3 Astra, effort: medium}
+  repair: {model: GPT-6.3 Astra, effort: medium}
+  verification: {model: GPT-6.3 Astra, effort: high}
+  code-review: {model: GPT-6.3 Astra, effort: high, context: fresh}
+  requirements-review: {model: Gemini 4 Neon, effort: high, context: fresh}
+  architecture-opinion: {model: Claude Opus 5.5, effort: high, context: fresh}
+  isolated-module: {model: Kimi K3.1 Pro, effort: high}
+  batch-edit: {model: GLM-5.4, effort: max}
+  extraction: {model: DeepSeek V4.1 Flash, effort: high}
+
+# Apply only to work already in scope. Later matching effort overrides win.
+overrides:
+  - when: Complex constraints or changes across modules
+    roles: [research, design-review, code-review]
+    effort: xhigh
+  - when: Critical concurrency, transactional consistency or numerical reasoning
+    roles: [design-review, verification, code-review]
+    effort: max

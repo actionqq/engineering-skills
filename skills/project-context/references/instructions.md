@@ -39,15 +39,9 @@ Load the relevant spec section when starting a feature. Don't load the entire sp
 
 Trace a change from the starting directory to the required section and check command. Test a nearby exempt path. Check links, commands, exceptions and duplication. Distinguish file inspection from observed host loading.
 
-Classify each individual claim, not just whole files, into *restates code or types*, *mechanically enforceable*, or *irreducible judgment call*.
-
-- **Restatement.** Trim copies of readily available facts unless discovery cost or risk justifies a shortcut.
-- **Enforceable rule.** Check what types, APIs and tests actually prevent. For tool enforcement, confirm a hook, linter, formatter, or CI check already fails the violation named by the instruction. A tool that only covers the same files or topic does not enforce the instruction. Verify each new check fails on a real violation. Documentation work alone authorizes no code or CI changes.
-- **Judgment call.** Preserve reasons, exceptions and a case that changes the decision. Move details only when each affected host or independent bot can reach them in time.
+Before trimming, [classify each claim and protect operational rules](../../skill-dev/references/evaluation.md#classify-each-claim). For tool enforcement, confirm a hook, linter, formatter, or CI check already fails the violation named by the instruction. Documentation work alone authorizes no code or CI changes.
 
 CI may reject edits to `src/generated/` without telling contributors how to regenerate it. Keep the verified `pnpm codegen` command where they need it before editing.
-
-Never delete an operational, runtime, or security rule based on a speculative sketch for code you did not inspect or edit. Keep operational, risk, and policy guardrails until real enforcing code exists and passes verification.
 
 Explain where moved instructions went and what a deletion loses. Remove a redundant reminder only after verifying the remaining guidance or enforcement covers its job. For a stale or conflicting instruction, show the evidence and which rule now governs. A quiet period may mean a rule is working. If the obligation itself changes, follow [Standards](standards.md). For repeated errors, use the [retrospective](retro.md).
 

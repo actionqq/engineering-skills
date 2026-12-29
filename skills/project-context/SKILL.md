@@ -1,23 +1,30 @@
 ---
 name: project-context
-description: "Define, review, validate or maintain project standards and agent instructions. Cover coding and UI rules, rule discovery, terminology, decisions and recurring mistakes. Skip routine coding and checking a design or patch against existing rules."
+description: "Define, review or maintain project rules, terminology, decisions and agent instructions."
 ---
 
-# Project Context
+# Project context
 
-Start with a decision a contributor might get wrong. Keep reviews, validation and proposals read-only unless changes are requested. For authorized updates, follow local conventions and edit the source that owns the rule. Exclude private data and transient status.
+Use this workflow when the rules themselves are in scope. For routine implementation or review, apply existing rules directly.
 
-## Project standards
+Start with a decision a contributor might get wrong. Keep reviews, validation and proposals read-only unless changes are requested.
 
-Keep the review focused on the requested rules and instructions. For broad reviews, use project conventions and the decisions a document governs to identify standards, regardless of filename. Consult related code, configuration and documents as evidence. Report material issues outside that scope separately without extending the audit to those sources.
+## Which guidance is in scope?
 
-- **Will the rules lead to the intended outcome?** Use [Standards](references/standards.md) to define requirements and exceptions, review trade-offs and gaps, validate with real scenarios, or revise and retire rules.
-- **Will contributors find the rules in time?** Use [Project instructions](references/instructions.md) to set up, audit or refresh entry points, reading triggers and required checks. Ordinary coding sessions should find the applicable rules and checks before editing without invoking this Skill.
+- **Specific rule** → stay with the requested rule and its necessary references.
+- **Broad audit** → identify standards by project conventions and the decisions they govern, regardless of filename.
 
-## Project knowledge
+Use code, configuration and related documents as evidence. Flag material issues outside the scope separately without extending the audit to those sources.
 
-- **Domain language.** Define a term through a concrete example and the nearest concept it excludes. Preserve intentional differences between contexts.
-- **Decision.** Distinguish intent, practice and proposals. Preserve the choice and why it was made. Record constraints, alternatives, consequences and reopening conditions that would change a future decision. Follow the project's decision history conventions and keep superseded reasoning traceable.
-- **Recurring contributor mistake.** Use [Retrospective](references/retro.md) to distinguish missing guidance from a problem with the tools or workflow.
+## What could go wrong?
 
-Report material changes or findings, unresolved conflicts and what remains unverified.
+- **Rule quality** → [review the standard](references/standards.md). Define requirements and exceptions, weigh trade-offs, validate with real scenarios, or revise and retire rules.
+- **Testing requirements** → [identify which failures they expose](../seven-mode/principles/test-behavior.md).
+- **Rule discovery** → [check project instructions](references/instructions.md), reading triggers and required checks. Ordinary coding sessions should find them before editing without invoking this Skill.
+- **Ambiguous term** → give an example and the nearest concept it excludes. Preserve intentional differences between contexts.
+- **Decision history** → distinguish intent, practice and proposals. [Preserve the decision](../seven-mode/principles/preserve-decisions.md) and the consequences that change future work.
+- **Recurring mistake** → [trace the cause](references/retro.md) to guidance, tools or workflow.
+
+For audits, lead with the verdict and group findings by the decision at risk. Cite the governing passage and the case that changes the answer. Omit recaps of unchanged rules unless requested.
+
+For authorized updates, follow local conventions and edit the source that owns the rule. Exclude private data and transient status. Report material changes, unresolved conflicts and verification gaps.

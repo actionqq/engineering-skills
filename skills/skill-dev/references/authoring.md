@@ -4,7 +4,14 @@
 
 Name the request, inputs, consequential choice and observable result. Give the model the missing decision criterion, reason and a case that flips it. For example, a replacement internal API with all callers in the same build can migrate in one change. An independently deployed client changes the removal condition.
 
-Choose a separate entry only if users can request an independent outcome. Give a specialized branch a local reference and link it at the point where its trigger is visible. Keep the main instructions usable without reading every branch. Remove duplicated defaults and replace overlapping rules at their original location.
+- Independent user outcome → consider a separate entry.
+- Repeated judgment → keep the deciding condition at the point of use. Share a principle when that prevents drift.
+- Several related decisions → link the method directly where it changes the answer.
+- Order matters → keep sequencing with the task that owns the outcome.
+
+Use a short trigger and action for routing. Keep the reasoning and counterexample with the decision they change. Number steps when order affects the result. Preserve an upstream passage that already expresses the distinction well.
+
+Weigh the extra lookup against the drift it prevents. A short example may be cheaper beside the decision than behind another index. Keep the main instructions usable without every branch. Remove duplicated defaults and resolve overlapping rules at their source.
 
 ## Match the form to the failure
 
@@ -31,4 +38,4 @@ For implicit discovery, test a natural positive request and a similar negative o
 
 ## Package for the reader
 
-Match the folder, metadata name and public documentation. Keep required materials in the standalone bundle with relative links. Point to project sources for facts that can change. State the fallback for a missing tool. Preserve applicable attribution and avoid hidden side effects. Check that a copied folder still contains everything needed for its task.
+Match the folder, metadata name and public documentation. Keep relative links inside the supported installation unit. A full collection can link directly to a sibling file. Reading its guidance must not depend on the host invoking an explicit-only command. Point to project sources for facts that can change. State the fallback for a missing tool. Preserve applicable attribution and avoid hidden side effects. Check the installed layout away from the source checkout.

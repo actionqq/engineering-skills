@@ -2,9 +2,12 @@
 
 ## Reconstruct the current state
 
-Compare the plan with accepted decisions and actual work, including local edits. Match evidence to its revision, inputs and environment. A checked box alone cannot establish completion. Keep partial work and unverified checks visible.
+Compare the plan with accepted decisions and actual work, including local edits. Check which results still apply to the changed inputs. A checked box alone cannot establish completion. Keep partial work and unverified checks visible.
 
-When maintenance is in scope, update existing entries with results, decisive evidence and the next action or blocker. Preserve identifiers. For read-only requests report proposed changes in the response.
+**Interrupted external operation.** A timed-out import may already be running. Make [checking prior effects and replay safety](../../seven-mode/principles/safe-replay.md) a dependency of resubmission.
+
+- **Read-only request** → return proposed changes in the response.
+- **Plan maintenance authorized** → update existing entries with results, decisive evidence and the next action or blocker. Preserve identifiers.
 
 For shared work, workers report through the agreed channel. Only the authorized owner updates the plan and shared summaries. Individual checks leave integration open. Give one action a different agent can take safely.
 

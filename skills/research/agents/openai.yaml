@@ -2,4 +2,4 @@ interface:
   display_name: "Research"
   short_description: "Resolve disputed facts with sources or experiments"
 policy:
-  allow_implicit_invocation: true
+  allow_implicit_invocation: false

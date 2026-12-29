@@ -1,15 +1,16 @@
 {
   "name": "engineering-skills",
-  "version": "0.5",
+  "version": "0.6",
   "skills": {
-    "tech-design": "auto",
+    "seven-mode": "explicit",
+    "tech-design": "explicit",
     "work-plan": "explicit",
     "collaborate": "explicit",
-    "diagnose": "auto",
-    "tech-review": "auto",
-    "research": "auto",
-    "prototype": "auto",
-    "project-context": "auto",
+    "diagnose": "explicit",
+    "tech-review": "explicit",
+    "research": "explicit",
+    "prototype": "explicit",
+    "project-context": "explicit",
     "skill-dev": "explicit"
   }
 }
