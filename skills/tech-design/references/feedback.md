@@ -4,9 +4,9 @@ Separate the reported problem, the consequence of leaving it alone, and the prop
 
 ## Establish the premise
 
-Match the comment to the design revision, the original outcome and the affected contract. Check changed assumptions against today's sources, including any relevant unpublished work. For stale feedback, show what has already changed. A suggestion to add behavior outside the agreed scope is a proposed requirement. Identify who can authorize it.
+**Revision.** Match the comment to the design revision, the original outcome and the affected contract. Check changed assumptions against today's sources, including any relevant unpublished work. For stale feedback, show what has already changed. A suggestion to add behavior outside the agreed scope is a proposed requirement. Identify who can authorize it.
 
-Reconstruct the reviewer's example. Check actual callers, supported versions, published commitments and the reason for the current design. An empty repository search cannot rule out external clients. If reviewers disagree, compare their assumptions on the same input. Agreement between reviewers can also hide a shared mistaken premise.
+**Reported scenario.** Reconstruct the reviewer's example. Check actual callers, supported versions, published commitments and the reason for the current design. An empty repository search cannot rule out external clients. If reviewers disagree, compare their assumptions on the same input. Agreement between reviewers can also hide a shared mistaken premise.
 
 When a disputed fact can be settled cheaply, predict what each explanation would produce and use a focused example, trace or disposable probe within scope. If the evidence is unavailable, name the missing observation. Continue unaffected decisions.
 
@@ -26,6 +26,6 @@ For example, a reviewer proposes a distributed lock to prevent duplicate charges
 
 ## Integrate the result
 
-When exceptions accumulate, ask how the design would look if this constraint had been known at the start. Test the premise shared by failed revisions before proposing another mechanism. For authorized document revisions, [integrate the accepted decisions](decisions.md). Keep the discussion in the response or existing review thread.
+When exceptions accumulate, ask how the design would look if this constraint had been known at the start. For authorized document revisions, [integrate the accepted decisions](decisions.md). Keep the discussion in the response or existing review thread.
 
-Replay the original outcome against the revised design as a whole. For a handoff, use the existing shared project material to identify the revision, consequential rulings, evidence and any remaining decision. A solo exchange needs no separate record.
+Replay the original outcome against the revised design as a whole. Lead with the decisions. Give brief reasons for each requested ruling and expand only tradeoffs that affect the design. For a handoff, use the existing shared project material to identify the revision, consequential rulings, evidence and any remaining decision. A solo exchange needs no separate record.

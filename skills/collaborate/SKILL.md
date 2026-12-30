@@ -1,49 +1,48 @@
 ---
 name: collaborate
-description: "Coordinate agents or independent bots using available collaboration channels to divide work, compare solutions, review independently, hand off ongoing work or integrate results."
+description: "Coordinate agents or independent bots. Divide work, compare solutions, run independent reviews, hand off tasks or integrate results."
 ---
 
 # Collaborate
 
-Solo work needs no coordination. If assigned a slice, return its evidence through the agreed channel without starting another coordination loop. For a handoff alone, identify the next owner and resume point without taking on supervision.
+- Solo task → work directly.
+- Assigned slice → [return evidence within the assigned scope](references/worker.md). Avoid nested coordination.
+- Handoff only → name the next owner and resume point. Stop after the handoff.
 
-## Combine results
+## How should results combine?
 
-1. State the done predicate and the artifact or report the swarm must return.
-2. Choose the shape. Partition into slices, race N workers on identical briefs, or mix both. For a race or mixed shape, declare `first pass`, `rank all`, or `best-of` before spawning.
+Set the acceptance condition and expected artifact or report for each participant before dispatch.
 
-- **Coverage.** Split independently checkable outcomes. Name the accepted output that unblocks dependent work.
-- **Competing solutions.** [Compare candidates](references/candidates.md) only within the contested slice.
-- **Independent review.** Treat as coverage even with identical briefs. [Combine findings](references/review.md) because one reviewer may find the only real defect.
+- **Coverage** → split independently checkable outcomes. Name the accepted output that unblocks dependent work.
+- **Competing solutions** → [compare candidates](references/candidates.md) only for the contested part. Choose first verified result, ranking or synthesis up front.
+- **Independent review** → [combine verified findings](references/review.md). One reviewer may find the only real defect.
 
-## Choose how to coordinate
+## Which channel and context?
 
-Honor the user's choice of environment, agent or model. If unavailable, report the gap and use only an authorized alternative. Permission to parallelize alone does not authorize sharing project data with another provider.
+For [model and context choices](../model-selection/SKILL.md), honor the user's choice of environment, agent or model. If unavailable, report the gap and use only an authorized alternative. Permission to parallelize alone does not authorize sharing project data with another provider.
 
-Prefer the current session's authorized tools for delegation, workspace isolation and receiving results, even across models. Follow the environment's operating instructions. Reuse suitable tasks, workers and progress records. For example, continue a fix with the original implementer. For a second independent opinion, use a fresh context without the first verdict.
+Use the current session's authorized tools for delegation, isolation and results, even across models. Follow the environment's instructions. Reuse suitable tasks, workers and progress records.
 
-Use another authorized channel only to fill a gap. Use [project files](references/files.md) for a requested file handoff or when existing channels cannot reach the recipient or preserve the required context. Preparing a brief alone neither dispatches work nor grants permission to spawn, publish or merge.
+- Follow-up fix → continue with the original implementer where practical.
+- Second independent opinion → fresh context without the first verdict.
+- File handoff requested, recipient unreachable or necessary context lost → [project files](references/files.md). Use another authorized channel only to fill a gap.
 
-## Assign or hand off
+Preparing a brief alone neither dispatches work nor grants permission to spawn, publish or merge.
 
-Every brief stands alone. Include the goal, scope, exact slice or race arm, how to verify, and what to report. Specify inputs, write boundaries and the return channel. Confirm the recipient can access the intended revision including relevant local edits. Pass changes to affected workers.
+## Can the recipient act on the brief alone?
 
-Carry a requested specialist Skill's decisive criteria into the brief even if the recipient lacks it. For diagnosis, ask which observation distinguishes two causes and which prediction failed. Flag inaccessible required methods.
+**Assignment.** Give the goal, scope, inputs, task, write boundaries and return channel. Confirm access to the intended revision including local edits. Pass changes to affected workers.
 
-For code or tests, name [project standards](references/standards.md), sources and checks. Workers must read and follow applicable rules before editing.
+**Acceptance.** Include the deciding example, how to verify it and what to report. Share relevant raw evidence and its limits. For results others rely on, request output or an accessible run link tied to the tested snapshot.
 
-Give each worker its own writable output when it writes. Check [Shared state](references/shared-state.md) before assigning overlapping writes, including generated outputs, databases and test fixtures. Isolate competing implementations.
-
-When workers verify or measure commits, each brief names the exact SHAs. A measurement brief also names the method (sample count, what one sample is, order). The worker records both in its result.
+- Specialist requested → include its decisive criteria even if absent at the destination. For diagnosis, ask which observation distinguishes two causes and which prediction failed. Flag inaccessible required methods.
+- Code or tests → name [project standards](references/standards.md), sources and checks. Workers must read and follow applicable rules before editing.
+- Concurrent writes → give each worker separate outputs. Check [shared state](references/shared-state.md) before assigning overlapping writes, including generated files, databases and fixtures. Isolate competing implementations.
+- Commit verification or measurement → name exact SHAs. For measurements, include the sample definition, count and order. Return the revision and method with the result.
 
 ## Integrate
 
-A gap does not count as a pass. For coverage, every required slice needs a result. For a race, apply the selection rule declared up front.
-
-If a wait times out, check the original task before retrying to avoid duplicate work. A worker marked idle or done may be blocked or have returned only partial results.
-
-Verify each result you rely on at the agreed revision by checking the real thing directly: run the feature, read the actual value, inspect the diff. Proxies (file mtimes, self-reports, cached output, "it compiles") do not count. When a check fails, suspect the observation method before the system.
-
-Verify the combined path against the goal and shared constraints. Recover stale or missing required evidence where authorized. Failed or missing required checks leave the affected outcome open. Optional checks do not gate acceptance, but investigate any evidence of a violation. Report the decision and gaps, separating individual results from integration.
-
-If a plan exists, only its authorized owner updates it in place with verified results, evidence and the next action or blocker. For read-only work or another owner, return the proposed update through the agreed channel. No new plan or log is required.
+1. **Account for required outcomes.** Apply the agreed selection rule. An idle or finished worker may have returned partial results. After a timeout, [check the original task and its effects](../principle-safe-replay/SKILL.md) before reassigning it.
+2. **Inspect the artifacts.** [Check the evidence](../principle-match-evidence/SKILL.md) behind results you rely on. A worker status or unsupported summary cannot establish success.
+3. **Check integration.** Reuse matching evidence for the combined path. If individual checks leave the interaction in doubt, check it directly within scope. Recover missing or stale required evidence where authorized. Failed or missing required checks leave the affected outcome open. An optional check is worth running only if it could change the verdict. Investigate any violation it reveals.
+4. **Report the decision and gaps.** Separate individual results from integration. Explain a shared decision once. A worker's principle citation cannot substitute for checking the result. Only the authorized owner updates an existing plan with verified results, evidence and the next action or blocker. For read-only work or another owner, return the proposed update. No new plan or log is required.

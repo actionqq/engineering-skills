@@ -1,0 +1,5 @@
+interface:
+  display_name: "Justify Complexity"
+  short_description: "Weigh added machinery against the burden it removes"
+policy:
+  allow_implicit_invocation: false

@@ -1,6 +1,6 @@
 # Keep decisions clear
 
-Write for someone implementing or verifying the design without the review thread. Distinguish revised decisions from constraints that still hold.
+Write for someone implementing or verifying the design without the review thread. Retain the example that distinguishes the accepted decision from a plausible alternative.
 
 ## Amend the decision in place
 

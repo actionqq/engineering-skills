@@ -11,11 +11,11 @@
       "obra/superpowers:skills/brainstorming/SKILL.md",
       "obra/superpowers:skills/brainstorming/builder-check-prompt.md"
     ],
-    "decision": "面向实施的设计有初稿后、判定就绪前，使用 Builder Check 第 14–20 行原文自检。按决策依赖澄清，项目可回答的事实自行查证，实施者能决定的细节留给实施阶段。省去固定结束语、访谈、派发和写文档的要求。"
+    "decision": "面向实施的设计有初稿后、判定就绪前，将 Builder Check 改写为实施者视角的自检。同一语境中有歧义的名称补上所属概念。按决策依赖澄清，项目可回答的事实自行查证，实施者能决定的细节留给实施阶段。省去固定结束语、访谈、派发和写文档的要求。"
   },
   {
     "destinations": [
-      "skills/tech-design/references/codebase-design.md"
+      "skills/codebase-design/SKILL.md"
     ],
     "sources": [
       "mattpocock/skills:skills/engineering/codebase-design/SKILL.md",
@@ -23,11 +23,11 @@
       "mattpocock/skills:skills/engineering/improve-codebase-architecture/SKILL.md",
       "cursor/plugins:pstack/skills/architect/SKILL.md"
     ],
-    "decision": "保留 Matt 的深度、调用收益、变更局部性、删除测试、接口测试及架构痛点原文。只在有实际取舍时比较方案，结合总成本判断。无需指定代理数、HTML 报告或强制抽象。"
+    "decision": "保留 Matt 的深度、调用收益、变更局部性、删除测试、接口测试及架构痛点原文。只在有实际取舍时比较方案，结合总成本判断。无需指定代理数、HTML 报告或强制抽象。按依赖的归属和可替代性判断接口成本、测试位置和必须跨越的边界。"
   },
   {
     "destinations": [
-      "skills/tech-design/references/domain-modeling.md"
+      "skills/principle-model-the-domain/SKILL.md"
     ],
     "sources": [
       "cursor/plugins:pstack/skills/principle-model-the-domain/SKILL.md"
@@ -70,7 +70,7 @@
       "cursor/plugins:pstack/skills/principle-sequence-verifiable-units/SKILL.md",
       "cursor/plugins:pstack/skills/poteto-mode/playbooks/multi-phase-plan.md"
     ],
-    "decision": "先判断拆分能否改善交付、验收或接续，已有设计可直接实施时允许省略计划。保留 Matt 的独立验收判据、GSD 从目标反推的四个问题和 Superpowers 的任务边界与必要决策原文。将 pstack 的验证顺序落实到前置依赖和验收条件，区分依赖和写入冲突，单元内步骤、分派与协调留给执行者。"
+    "decision": "先判断拆分能否改善交付、验收或接续，已有设计可直接实施时允许省略计划。保留 Matt 的独立验收判据、GSD 从目标反推的四个问题和 Superpowers 的任务边界与必要决策原文。将 pstack 的验证顺序落实到前置依赖和验收条件，区分依赖和写入冲突，单元内步骤、分派与协调留给执行者。明确前置条件保护的结果和受阻范围。"
   },
   {
     "destinations": [
@@ -83,7 +83,7 @@
       "open-gsd/gsd-core:gsd-core/references/planner-interface-context.md",
       "cursor/plugins:pstack/skills/poteto-mode/playbooks/multi-phase-plan.md"
     ],
-    "decision": "保留 Superpowers 的跨任务一致性与验收覆盖自检，结合 Matt 对过时细节的提醒和 GSD 的接口适用条件，优先引用已有契约。仅在会造成实现分歧或实质返工时补充必要的共享决定。按验收目标选择运行与性能证据。"
+    "decision": "保留跨任务一致性自检，验收覆盖按风险找证据。沿用已有契约和必需测试，不把每项输入或风险变成新增测试任务。"
   },
   {
     "destinations": [
@@ -92,9 +92,10 @@
     "sources": [
       "bmad-code-org/BMAD-METHOD:skills/method/bmad-agent-po/references/replan.md",
       "OthmanAdi/planning-with-files:skills/planning-with-files/SKILL.md",
-      "open-gsd/gsd-core:docs/explanation/context-engineering.md"
+      "open-gsd/gsd-core:docs/explanation/context-engineering.md",
+      "cursor/plugins:pstack/skills/principle-make-operations-idempotent/SKILL.md"
     ],
-    "decision": "按 BMAD 区分已完成、进行中和未开始的工作。保留已验收历史，修订未开始任务，移除过时任务及依赖，仍需其产出的任务等待替代结果。借鉴 GSD 的上下文恢复及 Planning with Files 的单一计划维护者，按实际产物和证据更新原计划，保留可接续位置，无需另建台账。"
+    "decision": "按 BMAD 区分已完成、进行中和未开始的工作。保留已验收历史，修订未开始任务，移除过时任务及依赖，仍需其产出的任务等待替代结果。借鉴 GSD 的上下文恢复及 Planning with Files 的单一计划维护者，按实际产物和证据更新原计划，保留可接续位置，无需另建台账。外部操作中断后，先安排核对原操作，只有重放有保障时才允许在结果未知时重试。"
   },
   {
     "destinations": [
@@ -105,7 +106,7 @@
       "cursor/plugins:pstack/skills/principle-migrate-callers-then-delete-legacy-apis/SKILL.md",
       "addyosmani/agent-skills:skills/deprecation-and-migration/SKILL.md"
     ],
-    "decision": "保留 pstack 内部迁移正文和 Matt 大范围重构分批迁移的原文。能同步更新时一起改，无法分批验证时以集成结果为准。混合部署按实际消费者和回滚要求确定删除条件。"
+    "decision": "改写 pstack 的内部迁移条件，区分可删除的实现断言与需保留的行为保证。保留 Matt 大范围重构分批迁移的原文。能同步更新时一起改，无法分批验证时以集成结果为准。混合部署按实际消费者和回滚要求确定删除条件。同步发布也单独判断存量记录与积压消息的读取义务。仅规划的边界由 work-plan 入口规定，执行阶段复用同一套迁移判断。"
   },
   {
     "destinations": [
@@ -121,7 +122,7 @@
       "obra/superpowers:skills/subagent-driven-development/implementer-prompt.md",
       "open-gsd/gsd-core:agents/gsd-executor.md"
     ],
-    "decision": "本地协作规则优先复用当前环境已授权的任务、会话和结果通道，独立判断时隔离上下文。按要求或现有通道不足时用项目文件交接。传递任务版本、实际快照、专业方法、项目规范和交付要求，接手者无需另装 Skill。核实版本漂移与组合结果，仅由获授权的负责人将证据和接续位置写回原计划。"
+    "decision": "本地协作规则优先复用当前环境已授权的任务、会话和结果通道，独立判断时隔离上下文。按要求或现有通道不足时用项目文件交接。传递任务版本、实际快照、专业方法、项目规范和交付要求，接手者无需另装 Skill。核实版本漂移与组合结果，仅由获授权的负责人将证据和接续位置写回原计划。协作交付时让接手者能核对结果与实际快照。"
   },
   {
     "destinations": [
@@ -129,9 +130,10 @@
     ],
     "sources": [
       "cursor/plugins:pstack/skills/swarm/SKILL.md",
-      "cursor/plugins:pstack/skills/principle-prove-it-works/SKILL.md"
+      "cursor/plugins:pstack/skills/principle-prove-it-works/SKILL.md",
+      "cursor/plugins:pstack/skills/principle-make-operations-idempotent/SKILL.md"
     ],
-    "decision": "保留 swarm 分工、同题竞争和混合选择、独立任务说明、版本与测量方法、覆盖缺口的原文。直接核验所依赖的结果，按预先声明的规则选取候选。可选检查本身不阻塞验收。"
+    "decision": "保留分工、选择、独立任务说明与版本要求。直接检查产物和原始记录，按证据缺口验证跨任务交互，不固定重跑每个子任务。匹配的集成证据可复用，按要求和实质疑点决定是否补验。超时后先核实原任务及外部影响。"
   },
   {
     "destinations": [
@@ -151,7 +153,7 @@
       "cursor/plugins:pstack/skills/swarm/SKILL.md",
       "cursor/plugins:pstack/skills/interrogate/SKILL.md"
     ],
-    "decision": "保留 swarm 第 31 行逐人报全已证实问题的要求，省去固定状态格式。采用 interrogate 的复现证据、逐项核实与同因合并原则。接受设计反例、可达性推导和项目强制规范，按授权隔离验证。"
+    "decision": "保留 swarm 第 31 行逐人报全已证实问题的要求，省去固定状态格式。采用 interrogate 的复现证据、逐项核实与同因合并原则。接受设计反例、可达性推导和项目强制规范，按授权隔离验证。核实复现命令与结果，只有强制要求或实质疑点才重跑。按分工覆盖完整评审的两个维度，局部任务只核对会改变裁决的规则。"
   },
   {
     "destinations": [
@@ -181,9 +183,10 @@
     "sources": [
       "cursor/plugins:pstack/skills/principle-fix-root-causes/SKILL.md",
       "cursor/plugins:pstack/skills/poteto-mode/playbooks/bug-fix.md",
-      "mattpocock/skills:skills/engineering/diagnosing-bugs/SKILL.md"
+      "mattpocock/skills:skills/engineering/diagnosing-bugs/SKILL.md",
+      "cursor/plugins:pstack/skills/principle-make-operations-idempotent/SKILL.md"
     ],
-    "decision": "保留 pstack 判断异常状态是否合法、撤销被证伪假设引入的改动、回到原场景验证的原文，以及 Matt 对可证伪假设的要求。区分解释现象和追查根因，按用户问题决定追踪深度，避免仅因反复出现就启动调查。区分只读诊断、只补测试与授权修复，允许在现场不可达时给出有限结论。"
+    "decision": "以实际错误和最近正常路径区分假设。按请求区分解释、定位、只补测试与授权修复。保留 Matt 的可证伪判断和 pstack 的撤销错误假设、原场景验证要求。"
   },
   {
     "destinations": [
@@ -192,19 +195,19 @@
     "sources": [
       "mattpocock/skills:skills/engineering/diagnosing-bugs/SKILL.md",
       "obra/superpowers:skills/systematic-debugging/SKILL.md",
-      "obra/superpowers:skills/systematic-debugging/condition-based-waiting.md"
+      "obra/superpowers:skills/systematic-debugging/condition-based-waiting.md",
+      "cursor/plugins:pstack/skills/principle-make-operations-idempotent/SKILL.md"
     ],
-    "decision": "保留 Matt 的复现判据、逐项缩小场景和单变量实验，以及 Superpowers 的正常路径对照、逆向追踪和条件等待原文。按实际边界定位首次偏差，无固定假设数、复现次数或强制插桩。"
+    "decision": "保留 Matt 的复现判据、逐项缩小场景和单变量实验，以及 Superpowers 的正常路径对照、逆向追踪和条件等待原文。按实际边界定位首次偏差，无固定假设数、复现次数或强制插桩。借鉴 Matt 隔离回放和 pstack 幂等原则，在重复外部操作前核实授权、既有结果与重放条件。"
   },
   {
     "destinations": [
       "skills/diagnose/references/premise.md"
     ],
     "sources": [
-      "obra/superpowers:skills/systematic-debugging/SKILL.md",
-      "cursor/plugins:pstack/skills/principle-attack-the-premise/SKILL.md"
+      "obra/superpowers:skills/systematic-debugging/SKILL.md"
     ],
-    "decision": "保留 pstack 共同前提检查正文和 Superpowers 的三个架构问题信号。用共享状态、耦合和修复引入的新故障判断是否需要重新审视边界，失败次数不直接触发架构重构。"
+    "decision": "保留 Superpowers 三个架构问题信号。结合共享状态和责任边界判断是否需要重新设计。"
   },
   {
     "destinations": [
@@ -212,14 +215,14 @@
     ],
     "sources": [
       "mattpocock/skills:skills/engineering/diagnosing-bugs/SKILL.md",
-      "cursor/plugins:pstack/skills/tdd/SKILL.md"
+      "cursor/plugins:pstack/skills/tdd/SKILL.md",
+      "mattpocock/skills:skills/engineering/tdd/SKILL.md"
     ],
-    "decision": "保留 pstack 的先失败后通过、测试质量判断和防止削弱断言的原文，补入 Matt 对测试位置的判断。仅可选测试允许按成本改用替代验证。用户或项目要求的测试无法完成时保留缺口，单独补测不授权修改生产代码。"
+    "decision": "保留 Matt 的复现位置和 pstack 的先失败后修复、断言保护与劣质测试判据。先复用或加强已有证据，只有明确需要时才新增。项目和用户要求优先，区分无法编写和无法运行。仅在要求 TDD 且行为仍在探索时，借鉴 Matt 逐步验证的做法，保留稳定契约的参数化用例。可核实的失败记录能证明原用例暴露了故障。新增或改动的用例在修复前验证，修复后确认通过。"
   },
   {
     "destinations": [
-      "skills/tech-review/SKILL.md",
-      "skills/tech-review/references/blast-radius.md"
+      "skills/tech-review/SKILL.md"
     ],
     "sources": [
       "mattpocock/skills:skills/engineering/code-review/SKILL.md",
@@ -230,7 +233,7 @@
       "obra/superpowers:skills/subagent-driven-development/re-review-prompt.md",
       "mattpocock/skills:skills/engineering/tdd/SKILL.md"
     ],
-    "decision": "采用 pstack 集中报告已核实问题的要求，保留允许无发现的原文。关联场景逐项证明行为可达且违背适用契约或造成具体损害。分别核对需求和项目规则，按调用方追查影响，检查测试能否检出错误。按主张选择证据，设计修订回放争议场景，链接修复核对目标。引用修复报告中的测试结果时保留 Superpowers 核对测试输出与实际改动的原文，按版本、范围和环境复用结果，遵守必需检查，按证据缺口定向验证。"
+    "decision": "集中报告已证实的问题，区分实现缺陷、规范违规、覆盖缺口和建议。独立读取当前对象，无历史记录时保留未知。完整评审按变更范围执行，复跑依据明确要求或结论缺口。原始需求缺失时保留可证实的缺陷和规范结论，暂不判断需求完整性。区分完整、单项、测试和规范评审，保留余额与库存反例。用占位符复核说明何时停止。完整检查后按根因集中报告，按需展开决定结论的证据和反例。"
   },
   {
     "destinations": [
@@ -239,7 +242,7 @@
     "sources": [
       "mattpocock/skills:skills/engineering/code-review/SKILL.md"
     ],
-    "decision": "保留 Matt 需求与规范双维度及反例原文。将全仓搜索适配为按评审路径查阅适用规则，覆盖仓库级要求、目录规则、引用与例外。分别说明结论与证据，规范缺失时标明局限。"
+    "decision": "保留 Matt 需求与规范双维度及反例原文。将全仓搜索适配为按评审路径查阅适用规则，覆盖仓库级要求、目录规则、引用与例外。分别说明结论与证据，规范或原始需求缺失时分别标明局限。完整代码评审覆盖两个维度，单项问题只对约定范围下结论。采用 Matt 从共同祖先识别分支贡献的方法。指定快照对比、工作区评审分别按用户要求取范围。"
   },
   {
     "destinations": [
@@ -271,7 +274,7 @@
       "addyosmani/agent-skills:skills/code-review-and-quality/SKILL.md",
       "obra/superpowers:skills/receiving-code-review/SKILL.md"
     ],
-    "decision": "保留 BMAD 独立核实、判断行为是否违背意图、后果分级及低收益修复过滤原文。采用 pstack 复现后核对意图的判据，允许契约和控制流证据。保留 Matt 检查范围扩张的原文。用导出示例区分分支约束和全局承诺，说明同一决策衍生的代码、文档和测试无法独立证明新增约束的必要性。将 Superpowers 的实际用途和兼容性检查前移到建议修复时。保留按根因合并、区分缺陷与证据缺口，以及 Addy Osmani 的通过标准。"
+    "decision": "保留 BMAD 独立核实、判断行为是否违背意图、后果分级及低收益修复过滤原文。采用 pstack 复现后核对意图的判据，允许契约和控制流证据。保留 Matt 检查范围扩张的原文。新增限制的判断和导出示例归入 respect-the-contract。将 Superpowers 的实际用途和兼容性检查前移到建议修复时。保留按根因合并、区分缺陷与证据缺口，以及 Addy Osmani 的通过标准。"
   },
   {
     "destinations": [
@@ -283,7 +286,7 @@
       "obra/superpowers:skills/subagent-driven-development/references/fix-loop.md",
       "obra/superpowers:skills/subagent-driven-development/task-reviewer-prompt.md"
     ],
-    "decision": "保留 Superpowers 核实实施报告和设计理由、检查修复引入的问题、轻微问题不延长修复循环的原文。前提有争议或修复扩大范围时按修复前的要求复核原意见，独立评估修复及后续兼容性承诺。按请求逐项核实并追查间接影响，局部复核只给局部结论。整体通过前完整评审最终设计或原始基线以来的全部相关改动。终审后集中修复、定向复核，整体依据失效或用户要求时重做完整评审。保留分歧裁决，不绑定轮次、模型或台账。"
+    "decision": "保留 Superpowers 核实实施报告和设计理由、检查修复引入的问题的原文。改写轻微问题不延长修复循环的判断。前提有争议或修复扩大范围时按修复前的要求复核原意见，独立评估修复及后续兼容性承诺。按请求逐项核实并追查间接影响，局部复核只给局部结论。整体通过前完整评审最终设计或原始基线以来的全部相关改动。终审后集中修复、定向复核，整体依据失效或用户要求时重做完整评审。保留分歧裁决，不绑定轮次、模型或台账。"
   },
   {
     "destinations": [
@@ -297,7 +300,7 @@
       "cursor/plugins:pstack/skills/why/SKILL.md",
       "cursor/plugins:pstack/skills/benchmark-checklist/SKILL.md"
     ],
-    "decision": "保留 Matt 的一手来源原则、Addy 对官方资料冲突的处理和 pstack 历史动机追查正文。区分声明、锁定与运行版本。保留 pstack 对计时范围、错误、调优、瓶颈和端到端影响的判断，区分快速估算与选型，按波动和决策需要确定测量次数。"
+    "decision": "保留 Matt 的一手来源原则、Addy 对官方资料冲突的处理和 pstack 历史动机追查方法，只追会改变解释的后续变更。区分声明、锁定与运行版本。保留 pstack 对计时范围、错误、调优、瓶颈和端到端影响的判断，区分快速估算与选型，按波动和决策需要确定测量次数。"
   },
   {
     "destinations": [
@@ -312,7 +315,7 @@
       "cursor/plugins:pstack/skills/poteto-mode/playbooks/prototype.md",
       "anthropics/skills:skills/frontend-design/SKILL.md"
     ],
-    "decision": "保留 Matt 关于界面结构差异、场景选择与重置的原文和 pstack 的切换方式。按问题还原项目环境，比较文案或对比度时保持布局不变。用可重放事件检验状态约束，隔离真实写入，无固定方案数、路由、提交或技术栈要求。"
+    "decision": "沿用 Matt 关于界面结构差异、场景选择与重置的判断。仅在反复对照有用时采用 pstack 的切换方式。按问题还原项目环境，比较文案或对比度时保持布局不变。用可重放事件检验状态约束，隔离真实写入，无固定方案数、路由、提交或技术栈要求。"
   },
   {
     "destinations": [
@@ -373,7 +376,7 @@
       "cursor/plugins:pstack/skills/correct/SKILL.md",
       "cursor/plugins:pstack/skills/principle-encode-lessons-in-structure/SKILL.md"
     ],
-    "decision": "保留 pstack Correct 第 19–20 行和第 26 行中的验证原文，以及 Encode Lessons in Structure 第 9 行。仅在项目允许分阶段治理时采用只拦截新增违规的做法。沿用 Matt 先核查现有检查与导航的做法。区分机械预防和正确用法，自动化后仍保留必要的导航、理由和例外。用实际失败与相邻合法情形验证，按授权范围处理。"
+    "decision": "将 pstack 的 Correct 和 Encode Lessons in Structure 改写为按复发风险选择预防手段。仅在项目允许分阶段治理时采用只拦截新增违规的做法。沿用 Matt 先核查现有检查与导航的做法。区分机械预防和正确用法，自动化后仍保留必要的导航、理由和例外。用实际失败与相邻合法情形验证，按授权范围处理。比较实际预防效果与维护成本，允许只修正示例或默认值。"
   },
   {
     "destinations": [
@@ -389,7 +392,7 @@
       "cursor/plugins:pstack/skills/no-prose/SKILL.md",
       "cursor/plugins:pstack/skills/poteto-mode/playbooks/eval.md"
     ],
-    "decision": "保留 BMAD 的指令价值判断、可观察触发条件、嵌套加载限制、工具替代门槛和实例。采用 Addy 的按需阅读与禁止降低约束原文。保留 pstack no-prose 的逐条分类、真实违规验证和运行约束保护原文。按发现成本和使用时机保留必要指引，移动前确认各端可达。仅在重要指令价值有争议时考虑 Eval 对照方法，不按字数、固定轮次或评分自动删减。"
+    "decision": "保留 BMAD 的指令价值判断、可观察触发条件、嵌套加载限制、工具替代门槛和实例。采用 Addy 的按需阅读与禁止降低约束原文。直接引用 skill-dev 中的 pstack no-prose 分类与运行约束保护原文，保留项目中的生成命令和实际拦截范围示例。按发现成本和使用时机保留必要指引，移动前确认各端可达。仅在重要指令价值有争议时考虑 Eval 对照方法，不按字数、固定轮次或评分自动删减。"
   },
   {
     "destinations": [
@@ -405,6 +408,238 @@
       "cursor/plugins:pstack/skills/poteto-mode/playbooks/eval.md",
       "obra/superpowers:skills/writing-skills/SKILL.md"
     ],
-    "decision": "保留 Superpowers 按失败类型选择指令形式的判断表及条件写法，去除跨包引用。采用 Anthropic 关于解释理由和相邻反例、pstack 关于评估规模、真实提示与顺序偏差的原文。保留 no-prose 逐条分类、真实违规验证和运行约束保护原文。结合模型原生能力、指令可达性和独立安装判断去留。区分触发、方法和结果，按需对照有争议的指令，不设固定轮次、评分或删减目标。"
+    "decision": "保留 Superpowers 按失败类型选择指令形式的判断表及条件写法。采用 Anthropic 关于解释理由和相邻反例、pstack 关于评估规模、真实提示与顺序偏差的原文。与 project-context 共用 no-prose 逐条分类、真实违规验证和运行约束保护原文，保留链接检查与跨任务签名反例。结合模型原生能力、指令可达性和实际安装范围判断去留。区分触发、方法和结果，按需对照有争议的指令，不设固定轮次、评分或删减目标。区分可直接证明的指令冲突、尚未验证的模型行为推断和可选优化。"
+  },
+  {
+    "destinations": [
+      "skills/principle-challenge-the-premise/SKILL.md"
+    ],
+    "sources": [
+      "cursor/plugins:pstack/skills/principle-attack-the-premise/SKILL.md"
+    ],
+    "decision": "保留共同前提与区分性观察，允许独立调查，不新增记录文件。"
+  },
+  {
+    "destinations": [
+      "skills/principle-fix-root-causes/SKILL.md"
+    ],
+    "sources": [
+      "cursor/plugins:pstack/skills/principle-fix-root-causes/SKILL.md"
+    ],
+    "decision": "保留首次错误和异常状态合法性的原文，区分正常空值和丢失上下文。"
+  },
+  {
+    "destinations": [
+      "skills/principle-test-behavior/SKILL.md"
+    ],
+    "sources": [
+      "cursor/plugins:pstack/skills/principle-test-behavior-not-implementation/SKILL.md",
+      "mattpocock/skills:skills/engineering/codebase-design/DEEPENING.md"
+    ],
+    "decision": "采用 pstack 的两次假想改动。补入已有覆盖的边际价值，用过滤条件互相遮蔽的例子说明。参考 Matt 对旧测试的取舍，合并前先查独有的保护范围，避免机械叠加或误删。沿用 pstack 的正反对照，先检查已有证据能否排除一律拒绝或忽略，必要时在同一序列中补足。核对调用方依赖的错误区别，消息本身参与契约时保留对应断言。"
+  },
+  {
+    "destinations": [
+      "skills/principle-match-evidence/SKILL.md"
+    ],
+    "sources": [
+      "cursor/plugins:pstack/skills/principle-prove-it-works/SKILL.md",
+      "cursor/plugins:pstack/skills/poteto-mode/worker.md"
+    ],
+    "decision": "以结论为单位检查实际产物或输出。区分已有记录、独立执行和未知，在要求或结论需要时补验。核对目标是否执行、是否跳过、是否已到终态，区分构建成功与实际验收。需要跨会话复用时，通过现有交接渠道提供适用快照、可核对的运行输出与局限。借鉴 pstack worker 区分基线问题和新回归。用同为 45 条类型错误的反例说明计数相同仍可能引入新错误，按实际门禁分别判断检查状态与改动影响。"
+  },
+  {
+    "destinations": [
+      "skills/principle-respect-the-contract/SKILL.md"
+    ],
+    "sources": [
+      "mattpocock/skills:skills/engineering/code-review/SKILL.md"
+    ],
+    "decision": "从多余行为检查提炼新增限制的独立依据。用 CSV 与 JSON 的反例区分局部约束和全局承诺，说明同一决策衍生的代码、文档和测试无法独立证明新增限制的必要性。"
+  },
+  {
+    "destinations": [
+      "skills/principle-justify-complexity/SKILL.md"
+    ],
+    "sources": [
+      "cursor/plugins:pstack/skills/principle-model-the-domain/SKILL.md"
+    ],
+    "decision": "把减少分支和无效状态的判断推广到抽象、治理和兼容措施，保留局部简单处理。"
+  },
+  {
+    "destinations": [
+      "skills/principle-trace-consumers/SKILL.md"
+    ],
+    "sources": [
+      "cursor/plugins:pstack/skills/blast-radius/SKILL.md"
+    ],
+    "decision": "用可证伪假设追踪真实消费者、序列化与动态路径，按结论限定范围。按需核实实际装配、部署版本与异步事件的生命周期。"
+  },
+  {
+    "destinations": [
+      "skills/principle-sequence-verifiable-units/SKILL.md"
+    ],
+    "sources": [
+      "cursor/plugins:pstack/skills/principle-sequence-verifiable-units/SKILL.md"
+    ],
+    "decision": "按可验收结果和依赖拆分，分离文件所有权与验收顺序。保留已批准的门禁和独立工作，不用替代证据消除阻塞。"
+  },
+  {
+    "destinations": [
+      "skills/principle-preserve-decisions/SKILL.md"
+    ],
+    "sources": [
+      "mattpocock/skills:skills/engineering/domain-modeling/ADR-FORMAT.md"
+    ],
+    "decision": "保留会影响后续判断的理由、约束、反例和变更依据，沿用项目历史约定。"
+  },
+  {
+    "destinations": [
+      "skills/principle-test-behavior/references/test-design.md"
+    ],
+    "sources": [
+      "cursor/plugins:pstack/skills/principle-test-behavior-not-implementation/SKILL.md",
+      "mattpocock/skills:skills/engineering/tdd/SKILL.md"
+    ],
+    "decision": "结合 pstack 的可观察行为和 Matt 的接口测试，以实际错误区分反例、有限枚举、性质、状态序列和交互验证。重连、替身与真实返回值不符、可变输入和数值例子为本地归纳。"
+  },
+  {
+    "destinations": [
+      "skills/seven-mode/SKILL.md"
+    ],
+    "sources": [
+      "cursor/plugins:pstack/skills/poteto-mode/SKILL.md",
+      "mattpocock/skills:.agents/invocation.md",
+      "mattpocock/skills:skills/engineering/tdd/SKILL.md"
+    ],
+    "decision": "借鉴 pstack 的按任务读取和 Matt 的显式入口边界。全量安装，各入口均显式调用。按交付结果选择流程或直接读取判断依据，跨目录阅读不扩大授权。专业入口负责阶段结论，seven-mode 衔接依赖和证据，避免重复评审。接续前先核实继承证据。按要求进行探索性 TDD 时，用一个行为引导下一步。"
+  },
+  {
+    "destinations": [
+      "skills/model-selection/SKILL.md"
+    ],
+    "sources": [
+      "cursor/plugins:pstack/skills/setup-pstack/SKILL.md",
+      "mattpocock/skills:skills/engineering/ask-matt/PHASE-BOUNDARIES.md"
+    ],
+    "decision": "角色与推理强度偏好从方法分离。仅响应用户指定配置，保留独立上下文判断，不写宿主设置。参考 Matt 对阶段切换的取舍，区分延续设计推理、独立评审和定向复核。"
+  },
+  {
+    "destinations": [
+      "skills/collaborate/references/worker.md"
+    ],
+    "sources": [
+      "cursor/plugins:pstack/skills/poteto-mode/worker.md",
+      "mattpocock/skills:skills/productivity/handoff/SKILL.md"
+    ],
+    "decision": "分配与验收说明由 collaborate 负责。接手者核实输入和边界，按约定标准交付证据，保留导出与预览的集成反例。去除递归派发、专用工具与发布要求。"
+  },
+  {
+    "destinations": [
+      "skills/seven-mode/playbooks/feature.md"
+    ],
+    "sources": [
+      "cursor/plugins:pstack/skills/poteto-mode/playbooks/feature.md"
+    ],
+    "decision": "按共享依赖接通用户路径，省去固定任务表、代理、提交和 PR。"
+  },
+  {
+    "destinations": [
+      "skills/seven-mode/playbooks/refactoring.md"
+    ],
+    "sources": [
+      "cursor/plugins:pstack/skills/poteto-mode/playbooks/refactoring.md"
+    ],
+    "decision": "保留行为基线、结构收益和等价验证，先考虑已有保护与一次性回放。"
+  },
+  {
+    "destinations": [
+      "skills/seven-mode/playbooks/bug-fix.md"
+    ],
+    "sources": [
+      "cursor/plugins:pstack/skills/poteto-mode/playbooks/bug-fix.md",
+      "cursor/plugins:pstack/skills/principle-make-operations-idempotent/SKILL.md"
+    ],
+    "decision": "从故障到回归，保留同一场景验证，按缺口选择持久保护。真实操作重放前先核实授权和副作用。"
+  },
+  {
+    "destinations": [
+      "skills/seven-mode/playbooks/migration.md"
+    ],
+    "sources": [
+      "cursor/plugins:pstack/skills/principle-migrate-callers-then-delete-legacy-apis/SKILL.md"
+    ],
+    "decision": "同步替换只适用于共同发布的调用方，独立部署考虑回滚和清理条件。分开核实版本共存和存量数据，只在需要时验证旧形式。"
+  },
+  {
+    "destinations": [
+      "skills/seven-mode/playbooks/review-and-fix.md"
+    ],
+    "sources": [
+      "mattpocock/skills:skills/engineering/code-review/SKILL.md"
+    ],
+    "decision": "按当前版本和用户要求选择起点。已有适用裁决可直接用于授权修复。分别判断修改授权和后续复审范围，保留只修三项后完整评审的反例。核实意见、报告裁决及完整终审由专业入口负责。"
+  },
+  {
+    "destinations": [
+      "skills/seven-mode/playbooks/resume.md"
+    ],
+    "sources": [
+      "mattpocock/skills:skills/productivity/handoff/SKILL.md",
+      "cursor/plugins:pstack/skills/principle-make-operations-idempotent/SKILL.md"
+    ],
+    "decision": "区分状态、接续和证据失效，复用已有材料。借鉴 pstack 先核实已有外部影响的判断，区分未执行和结果未知，恢复前确认重放条件。"
+  },
+  {
+    "destinations": [
+      "skills/principle-safe-replay/SKILL.md"
+    ],
+    "sources": [
+      "cursor/plugins:pstack/skills/principle-make-operations-idempotent/SKILL.md"
+    ],
+    "decision": "将 pstack 的幂等原则用于中断接续、故障复现与任务重派。区分已受理、确定未执行和结果未知，保留原始键、请求内容与去重窗口的例子。"
+  },
+  {
+    "destinations": [
+      "skills/principle-challenge-the-premise/SKILL.md",
+      "skills/principle-fix-root-causes/SKILL.md",
+      "skills/principle-justify-complexity/SKILL.md",
+      "skills/principle-match-evidence/SKILL.md",
+      "skills/principle-model-the-domain/SKILL.md",
+      "skills/principle-preserve-decisions/SKILL.md",
+      "skills/principle-respect-the-contract/SKILL.md",
+      "skills/principle-safe-replay/SKILL.md",
+      "skills/principle-sequence-verifiable-units/SKILL.md",
+      "skills/principle-test-behavior/SKILL.md",
+      "skills/principle-trace-consumers/SKILL.md"
+    ],
+    "sources": [
+      "cursor/plugins:pstack/skills/poteto-mode/SKILL.md"
+    ],
+    "decision": "独立原则可在任务中点名纠偏。保留 pstack 按需通读、仅引用本会话已读且影响决策的原则，并在决定旁说明具体依据。专业入口无需先进入模式。"
+  },
+  {
+    "destinations": [
+      "skills/project-goals/SKILL.md"
+    ],
+    "origin": "local",
+    "sources": [],
+    "decision": "单次任务通过不足以证明项目或子系统达到目标。从本地运行环境与导出验收经验区分成果、约束、观测条件及待确认的取舍。"
+  },
+  {
+    "destinations": [
+      "skills/project-context/references/design-principles.md"
+    ],
+    "origin": "local",
+    "sources": [],
+    "decision": "从既有项目决策提炼有范围的长期取舍。用文件失效和会话失效的不同恢复条件区分项目选择与通用原则。"
+  },
+  {
+    "destinations": [
+      "skills/research/references/empirical-research.md"
+    ],
+    "origin": "local",
+    "sources": [],
+    "decision": "针对采纳建议，对照当前行为和候选方案，明确能改变选择的观察与试验边界。项目依据已足够时不增加实验。"
   }
 ]

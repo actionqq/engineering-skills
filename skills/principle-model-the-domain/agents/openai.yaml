@@ -1,0 +1,5 @@
+interface:
+  display_name: "Model the Domain"
+  short_description: "Expose invalid states and simplify branching logic"
+policy:
+  allow_implicit_invocation: false

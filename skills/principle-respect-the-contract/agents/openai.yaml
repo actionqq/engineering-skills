@@ -1,0 +1,5 @@
+interface:
+  display_name: "Respect the Contract"
+  short_description: "Check the basis for a new restriction or guarantee"
+policy:
+  allow_implicit_invocation: false

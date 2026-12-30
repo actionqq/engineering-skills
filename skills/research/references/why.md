@@ -1,3 +1,5 @@
 # Why
 
-Answer from the record, not the code: read the commits and PR discussions that introduced the target and each later change, and other sources if the trail is thin. Cite what the authors wrote, mark your own inferences as inferences, and say what the record does not answer.
+Start at the decision, introducing change or discussion that explains the behavior. Follow later changes when they alter the relevant premise, scope or outcome. Stop once the question is settled, unless a complete chronology was requested.
+
+For example, a retry limit introduced to protect a vendor quota can survive a provider switch. Separate its recorded purpose from evidence for keeping it today. Cite the record, label inferences and leave undocumented motives open.

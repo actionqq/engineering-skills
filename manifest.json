@@ -1,15 +1,30 @@
 {
   "name": "engineering-skills",
-  "version": "0.5",
+  "version": "0.6",
   "skills": {
-    "tech-design": "auto",
+    "seven-mode": "explicit",
+    "tech-design": "explicit",
     "work-plan": "explicit",
     "collaborate": "explicit",
-    "diagnose": "auto",
-    "tech-review": "auto",
-    "research": "auto",
-    "prototype": "auto",
-    "project-context": "auto",
-    "skill-dev": "explicit"
+    "diagnose": "explicit",
+    "tech-review": "explicit",
+    "research": "explicit",
+    "prototype": "explicit",
+    "project-context": "explicit",
+    "skill-dev": "explicit",
+    "principle-challenge-the-premise": "explicit",
+    "principle-fix-root-causes": "explicit",
+    "principle-justify-complexity": "explicit",
+    "principle-match-evidence": "explicit",
+    "principle-model-the-domain": "explicit",
+    "principle-preserve-decisions": "explicit",
+    "principle-respect-the-contract": "explicit",
+    "principle-safe-replay": "explicit",
+    "principle-sequence-verifiable-units": "explicit",
+    "principle-test-behavior": "explicit",
+    "principle-trace-consumers": "explicit",
+    "codebase-design": "explicit",
+    "model-selection": "explicit",
+    "project-goals": "explicit"
   }
 }

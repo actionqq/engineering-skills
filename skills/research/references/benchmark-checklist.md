@@ -8,13 +8,13 @@ Read the measurement script. Note what it times, counts, and ignores. Confirm th
 
 Count failures and non-success responses, and check that outputs are correct, not just present. Rejections are often fast, and timeouts and retries are slow. Check skipped and outstanding work. A faster run that silently drops work is a failed comparison.
 
-For a quick ballpark the user asked for, one run is enough. Still verify correctness and that the work completed inside the timed region. Label the result as one run and stop here unless it looks suspect. A choice between options is never a ballpark.
+**For a quick ballpark the user asked for,** one run is enough. Still verify correctness and that the work completed inside the timed region. Label the result as one run and stop here unless it looks suspect. A choice between options is never a ballpark.
 
 ## Compare options fairly
 
 Hold inputs, correctness criteria, versions, resource limits and concurrency comparable. Match build mode, batching, pools and cache state to the intended deployment. Report deliberate differences.
 
-For an adoption decision, give each side comparable tuning effort within the same operational constraints. Keep settings required for correctness, such as per-row durability. If an avoidable setting limits only one side, such as running a debug build against a release build, account for it. Tune it and measure again before you pick a winner. If you cannot tune it, do not pick a winner from that run. A comparison of defaults can answer a question about those defaults alone.
+**For an adoption decision,** give each side comparable tuning effort within the same operational constraints. Keep settings required for correctness, such as per-row durability. If an avoidable setting limits only one side, such as running a debug build against a release build, account for it. Tune it and measure again before you pick a winner. If you cannot tune it, do not pick a winner from that run. A comparison of defaults can answer a question about those defaults alone.
 
 Check background load and throttling. Interleave baseline and candidate runs if conditions drift. Use enough independent trials to see variation. Keep the raw observations or a reproducible command when possible.
 

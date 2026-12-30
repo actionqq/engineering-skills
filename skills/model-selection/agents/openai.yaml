@@ -1,0 +1,5 @@
+interface:
+  display_name: "Model Selection"
+  short_description: "Recommend models, effort and session boundaries"
+policy:
+  allow_implicit_invocation: false

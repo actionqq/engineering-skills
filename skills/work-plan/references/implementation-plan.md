@@ -24,6 +24,6 @@ Encoder and preview can proceed in parallel once the fixture and contract are se
 
 Match signatures, types and property names across tasks. A function called `clearLayers()` in Task 3 but `clearFullLayers()` in Task 7 is a bug.
 
-For each input class or failure mode the spec implies, is there a task whose tests exercise it? Attach gaps to the owning task.
+For each material risk, identify the evidence that could expose a mistake and where it becomes available. Reuse checks across tasks. Name required tests explicitly. An actual export opened in preview can settle an integration question without creating a permanent suite.
 
 Can someone start and verify the task with its references? Replace vague checks like "add appropriate validation" with an example and expected result. Use the actual surface for interaction checks and a baseline and threshold for performance requirements.

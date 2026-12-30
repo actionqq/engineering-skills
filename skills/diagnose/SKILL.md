@@ -1,30 +1,40 @@
 ---
 name: diagnose
-description: "Use to trace a fault, reproduce an intermittent failure or investigate regressions and failed fixes. For error meanings, likely causes or answers clear from existing evidence, respond directly even if the symptom recurs."
+description: "Trace a failure to its cause, distinguish competing explanations and verify a repair."
 ---
 
 # Diagnose
 
-Diagnosis alone is read-only. Stop when the evidence answers the user's question. State what it establishes and what remains uncertain. A trace showing an older response overwriting a newer one explains why stale results appeared. To locate the defect, trace where the application accepted that response.
+**Explanation only** → answer from the available evidence and stop when it settles the question. Diagnosis alone is read-only. State what remains uncertain.
 
-## Locate the fault
+An older response overwriting a newer one explains stale results. Locating the defect requires tracing where the application accepted that response.
 
-For root-cause investigations and repairs, compare the exact symptom and affected version with expected behavior and a nearby working case.
+## Where did behavior first diverge?
 
-The root cause is the first place the system did something it should not do, or failed to handle a state it should handle.
+For investigation or repair, compare the exact symptom and affected version with expected behavior and a nearby working case.
 
-Ask whether the state that triggered the symptom is legitimate. If it is, handle it where the code broke. If it should never exist, a check there hides the bug, so find what produced it. Guards, retries, swallowed errors, clamped values, and discarded state are the usual ways to hide a bug.
+- Legitimate state → handle it where it was mishandled.
+- Impossible state → [trace the first wrong decision](../principle-fix-root-causes/SKILL.md) back to its producer.
 
-A lookup can legitimately find no record. A missing tenant ID after mandatory resolution calls for tracing where it was lost. Preserve required validation at trust boundaries.
+Each hypothesis must be **falsifiable**: state the prediction it makes. Choose the cheapest observation that separates plausible causes. Distinguish trace evidence from predictions needing live checks.
 
-Each hypothesis must be **falsifiable**: state the prediction it makes. Choose the cheapest observation that separates plausible causes. Use [Reproduction and tracing](references/reproduction.md) when the distinction matters to the answer and existing evidence cannot settle it. Separate trace evidence from predictions needing live checks.
+- Existing evidence cannot settle a material difference → [reproduce and trace](references/reproduction.md). For external effects, isolate the replay. Before a live retry, [check authorization and prior effects](../principle-safe-replay/SKILL.md).
+- Repeated failures at the same gate → [challenge the shared premise](../principle-challenge-the-premise/SKILL.md).
+- Symptom moves elsewhere → [reconsider the boundary](references/premise.md).
+- No current owner can enforce the rule → [compare designs](../codebase-design/SKILL.md) before proposing broader changes.
 
-When fixes keep failing or move the symptom elsewhere, [attack the premise](references/premise.md).
+## What needs protection?
 
-## Repair and verify within scope
+- Before adding a test → [identify the uncovered failure](../principle-test-behavior/SKILL.md).
+- Mock, event order, interaction or numerical result → [choose a distinguishing observation](../principle-test-behavior/references/test-design.md).
+- Requested TDD, required tests or a regression accompanying a repair → [Regression and TDD](references/tdd.md).
 
-Use [TDD bug fix](references/tdd.md) for requested TDD or regression tests and for authorized repairs with a required or practical test. Test-only requests leave production code unchanged.
+Test-only requests leave production code unchanged.
 
-For authorized repairs, correct the first wrong decision while preserving nearby contracts. When evidence refutes a hypothesis, revert what it motivated. Remove only your own unsupported changes and temporary probes.
+## Repair within scope
 
-After a repair, verify on the same surface. "Inconclusive" or wrong-surface is not a pass. Flag it. Unit tests show branch behavior, not bug absence. Replay the original scenario and nearest valid case. Report the cause, evidence and verification gaps.
+**Authorized repair.** Correct the first wrong decision while preserving nearby contracts. When evidence refutes a hypothesis, revert what it motivated. Remove only your own unsupported changes and temporary probes.
+
+**Verify on the same surface.** "Inconclusive" or wrong-surface is not a pass. Flag it. Unit tests show branch behavior, not bug absence. Replay the original scenario and nearest valid case where safe and authorized.
+
+Failed or partial checks, prior results or handoff → [check and share the evidence](../principle-match-evidence/SKILL.md). Report the cause, evidence and verification gaps.

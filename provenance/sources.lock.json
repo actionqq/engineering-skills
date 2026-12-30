@@ -5,8 +5,8 @@
     "scope": "full-text"
   },
   "mattpocock/skills:skills/engineering/domain-modeling/SKILL.md": {
-    "commit": "6634aff3416b6cd9cc6ac825ab68349096ff35eb",
-    "sha256": "d0ad21ef16c6d77ef309b24916c4a0fa38f54fed61b9ec07d31e6f26ac967092",
+    "commit": "688f28b1fffc493a91d0d92f4a41ec1a8a853194",
+    "sha256": "52fa37ac49e192742ebb8b58fae5cc32d06f6a634b02ea6ea546afbd704778a3",
     "scope": "selected-lines"
   },
   "bmad-code-org/BMAD-METHOD:skills/method/bmad-project-context/SKILL.md": {
@@ -418,5 +418,45 @@
     "commit": "6d9652ef3c1d10676d2bd61284e66c86cd3c6b41",
     "sha256": "db4d4d84a272114bea5dde730119e7ad5f204c23a7610bd31042fa2202e9f2b8",
     "scope": "selected-lines"
+  },
+  "cursor/plugins:pstack/skills/poteto-mode/SKILL.md": {
+    "commit": "0e62c9820c8b4a4b755e5fd3d7942635298fdd4d",
+    "sha256": "7aa026dc1fad7db0ea1ff39171e6b768ee99d03a7f46d0b9cd38973511251d81",
+    "scope": "selected-lines"
+  },
+  "cursor/plugins:pstack/skills/setup-pstack/SKILL.md": {
+    "commit": "0e62c9820c8b4a4b755e5fd3d7942635298fdd4d",
+    "sha256": "9347e6a17d41c92fd9d57e689c63d81defbd63df18dbcd5e9858ab03de5994ea",
+    "scope": "selected-lines"
+  },
+  "cursor/plugins:pstack/skills/principle-test-behavior-not-implementation/SKILL.md": {
+    "commit": "0e62c9820c8b4a4b755e5fd3d7942635298fdd4d",
+    "sha256": "42afc1a2c7176363b6410cfde06a9fd3e96f5022ba86bdb8de4838ad65c2442d",
+    "scope": "full-text"
+  },
+  "cursor/plugins:pstack/skills/poteto-mode/playbooks/feature.md": {
+    "commit": "0e62c9820c8b4a4b755e5fd3d7942635298fdd4d",
+    "sha256": "beb7b527049eab12052deac8a32e6ee7f6cf26e7ebffb3c3f5d6cead1ec7df7e",
+    "scope": "full-text"
+  },
+  "cursor/plugins:pstack/skills/poteto-mode/playbooks/refactoring.md": {
+    "commit": "0e62c9820c8b4a4b755e5fd3d7942635298fdd4d",
+    "sha256": "f11ff3c3ff0ea09d3ce2db0a3c11be3a3c11c279c04b83324723d0e0f984755b",
+    "scope": "full-text"
+  },
+  "cursor/plugins:pstack/skills/poteto-mode/worker.md": {
+    "commit": "0e62c9820c8b4a4b755e5fd3d7942635298fdd4d",
+    "sha256": "d051060527ab1649fb1e69d1e7d416950264f9955c3de3635c0d63569f1b90d8",
+    "scope": "full-text"
+  },
+  "mattpocock/skills:skills/engineering/ask-matt/PHASE-BOUNDARIES.md": {
+    "commit": "688f28b1fffc493a91d0d92f4a41ec1a8a853194",
+    "sha256": "a8aa20158609ef39e2b308b6ba0660c91066838d07a867202e63a7744a88a3ed",
+    "scope": "full-text"
+  },
+  "cursor/plugins:pstack/skills/principle-make-operations-idempotent/SKILL.md": {
+    "commit": "0e62c9820c8b4a4b755e5fd3d7942635298fdd4d",
+    "sha256": "76ad0a99b6ff2a05a159accfeee48412d62f62774eb8d05bbff26a1f3aa3eab5",
+    "scope": "full-text"
   }
 }

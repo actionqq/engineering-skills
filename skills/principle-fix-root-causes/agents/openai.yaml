@@ -1,0 +1,5 @@
+interface:
+  display_name: "Fix Root Causes"
+  short_description: "Locate the first wrong decision behind a symptom"
+policy:
+  allow_implicit_invocation: false

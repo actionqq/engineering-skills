@@ -18,13 +18,17 @@ Verify claims about current behavior against configuration, tests or representat
 
 **For measurable limits**, distinguish the target, the observed baseline and what blocks delivery today. State the number and the reason together. A threshold without a rationale gets deleted by the next person who hits it.
 
+### What does the measure reward?
+
+When a testing rule rewards new files, case counts or extracting helpers, try to satisfy it while missing the actual failure. A test of an extracted parser may miss a race at the call site. Allow equivalent evidence where the project permits it. Keep mandatory gates visible when proposing a rule change.
+
 For example, imposing 80% project coverage on a codebase at 62% can leave every build red until the team ignores failures. To prevent regression, propose holding the measured baseline. To improve new work, consider a target for changed lines. Preserve any binding target and flag the gap. Name the check, its scope, when it runs and whether it reports, warns or blocks. A check that needs a running application belongs after startup.
 
 ## Review the rules
 
-For a full review, reread the complete standards in scope against the original goal and accepted revisions. Trace each consequential choice through the applicable definitions, decisions, examples and checks. Verify facts that could change the verdict against their sources. For revisions, also check [what the change removes](#maintain-the-standard).
+**Full review.** Reread the complete standards in scope against the original goal and accepted revisions. Trace each consequential choice through the applicable definitions, decisions, examples and checks. Verify facts that could change the verdict against their sources. For revisions, also check [what the change removes](#maintain-the-standard).
 
-When a finding depends on actual behavior, use the smallest check that settles it. Parsing a sample query with the project's installed library can establish whether the syntax is valid. [Validate the outcome](#validate-the-outcome) when requested or when the rules and available evidence leave a consequential question unresolved.
+**Behavior in dispute.** Use the smallest check that settles it. Parsing a sample query with the project's installed library can establish whether the syntax is valid. [Validate the outcome](#validate-the-outcome) when requested or when the rules and available evidence leave a consequential question unresolved.
 
 - **Consequences.** Assume perfect compliance. What problem does the rule prevent, and what does following it cost? Resetting to page one on a new search avoids landing beyond the last result. Doing it on every refresh loses the operator's place. Challenge a settled trade-off only with evidence that changes the decision.
 - **Conflict.** Show a case where two applicable rules demand incompatible results after accounting for scope, precedence and exceptions. Surface unresolved policy choices.

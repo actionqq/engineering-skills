@@ -1,19 +1,16 @@
 # Migration
 
-Identify the last consumer of the old representation. Search direct calls, generated clients, stored data, queued messages and independently deployed readers where applicable. A private function with all callers in one build and an event name in yesterday's queue have different removal conditions.
+Identify the last reader of the old representation. A private function with all callers in one build and an event name in yesterday's queue have different removal conditions.
+
+## What survives the release?
+
+Decide separately which versions can interact and which older data can still reach a reader. Even with one coordinated release, a new reader may encounter historical reports without a JSON field. If those reports remain supported, the check needs one such record alongside a new report. If conversion is required instead, establish how to verify it before retiring the old reader.
 
 ## Coordinated change
 
-When all callers move together, change them with the interface and remove the obsolete path in that unit. Check for surviving consumers and run the affected behavior on the new contract.
+When all callers can move in one build and no compatibility obligation remains, one unit can update the interface and its callers, check the new behavior and remove the obsolete path. Verify that no consumer still needs the old form.
 
-### Migrate Callers Then Delete Legacy APIs
-
-- Update tests to assert the new contract, and delete tests that only protect pre-refactor implementation details
-
-**When this applies:**
-- No external users depend on backward compatibility
-- The project can absorb coordinated breaking changes
-- The new API is part of a simplification or refactor initiative
+Account for the guarantees in existing tests. Move behavioral checks to the new interface. Retire tests tied only to removed internals. For example, replacing a parser can make a helper-call assertion obsolete while a case distinguishing an empty string from a missing field still protects the contract.
 
 ## Wide refactors
 

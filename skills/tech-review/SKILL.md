@@ -1,23 +1,41 @@
 ---
 name: tech-review
-description: "Use for a requested review of software architecture, design, code changes or tests, for re-review after fixes, or to adjudicate disputed engineering review findings."
+description: "Review software designs, architecture, code and tests. Assess disputed findings or recheck fixes."
 ---
 
-# Technical Review
+# Technical review
 
-Review read-only unless changes are requested. Check the original request, accepted decisions, revision and comparison base. Include relevant staged, unstaged and new files for work in progress.
+Keep the review read-only unless changes are requested. Follow mandatory project instructions. Pin the target and any comparison base. Judge readiness against the original goal, accepted decisions and applicable requirements.
 
-Cover the requested scope. Before calling a behavior a defect, show how it can occur. Identify the requirement or agreed intent it violates, or the concrete harm it causes. Check related cases independently. If cancellation restores a balance twice on retry, check whether a retry also restores inventory twice. Each claim needs its own evidence.
+## Which verdict did the user request?
 
-**Every code review, including tests and re-reviews, must follow [Code and project standards](references/code.md).** Read and apply the rules governing the reviewed paths. Assess requirements separately.
+- **Full code review** → [choose the comparison](references/code.md#choose-the-comparison) and cover the entire change. Assess [requirements and project standards](references/code.md) separately.
+- **Focused question** → follow only rules, callers and evidence that can change the answer. Stop once settled.
+- **Standards only** → [check applicable provisions and exceptions](references/code.md). Trace behavior where it affects applicability.
+- **Correctness** → compare reachable behavior with the original request and accepted decisions. New restriction → [check its authority](../principle-respect-the-contract/SKILL.md). Changed assumption → [trace affected consumers](../principle-trace-consumers/SKILL.md).
+- **Tests** → apply relevant testing rules. [Which failure can escape?](../principle-test-behavior/SKILL.md) If a mock, expected value or interaction decides the verdict, [check its basis](../principle-test-behavior/references/test-design.md). Separate coverage gaps from product defects.
+- **Design or architecture** → [check feasibility and rationale](references/design.md). New abstraction, disputed or duplicated responsibility, or growing caller burden → [compare boundaries](../codebase-design/SKILL.md).
+- **Re-review or final approval** → [verify the revision at the requested scope](references/re-review.md). Closing individual findings alone cannot establish overall readiness.
 
-- **Design or architecture** → [Review a design](references/design.md) for consequential gaps, lost rationale and repetition.
-- **Code** → Follow the [blast radius](references/blast-radius.md) when changed assumptions reach other consumers.
-- **Tests** → Would the assertion still pass if production made the mistake? Do mocks erase the interaction at risk?
-- **Re-review or final approval** → [Scoped re-review and final full review](references/re-review.md). Closing individual findings alone cannot establish overall readiness.
+**Where to stop.** For a translation placeholder, compare the call with the requested locales. Check interpolation settings only if they can change the answer. For a cancellation retry that restores a balance twice, check independently whether inventory also gets restored twice when both effects are in scope.
 
-Match evidence to the claim. For a design correction, replay the disputed example against the revised text. For a repaired link, follow it to the intended section. Honor required checks.
+## What establishes the verdict?
 
-When relying on reported tests for a fix, confirm the fix report names the covering tests and shows their output, and verify the claims against the diff. Reuse results only when the tested revision (including local edits), scope and relevant environment match the claim. If material doubt remains, run a focused check within scope or report the gap.
+Show how the defect can occur and identify the violated requirement or concrete harm. Missing original intent → report supported findings and leave requirement completeness open.
 
-Use [Finding triage](references/triage.md) before grading or recommending fixes. Report all verified findings together, leading with blockers by impact. Give location, scenario or rule, evidence, consequence and minimal correction. Separate suggestions. No findings is a valid result. State readiness and coverage gaps even on clean reviews. Never claim independent review of your own work.
+- **Prior run** → inspect [matching evidence](../principle-match-evidence/SKILL.md). Otherwise, execution is unknown.
+- **Failing check** → [compare with the baseline](../principle-match-evidence/SKILL.md#did-this-change-introduce-the-failure) when the verdict depends on what changed.
+- **Reachable defect** → a control-flow trace may suffice.
+- **Runtime-dependent timing** → use a focused authorized probe or leave the question open.
+
+Honor mandatory checks and explicit reruns. A fresh review forms its own verdict. Reuse matching execution evidence without automatically rerunning the suite. Distinguish reused results from your own runs. Share the deciding output at handoff.
+
+## Report the decision
+
+Lead with the verdict for the requested scope. Keep a relevant principle beside the finding or verification choice it affected. Even in a full review, skip the walkthrough, resolved history and repeated summaries unless requested.
+
+- **Findings** → [triage](references/triage.md) before grading or recommending fixes. Report all confirmed issues together, blockers first. Give each cause once with location, decisive evidence, impact and minimal correction. Expand a scenario or tradeoff only when it explains the verdict. Distinguish unconfirmed risks and optional suggestions.
+- **Recheck** → give a brief disposition and evidence for each requested item, including partial, disproved and unverified claims.
+- **No findings** → say so directly.
+
+For a full review or when requested, state readiness and any material verification gaps. Once the agreed criteria are met, say so and stop. Optional improvements do not start another repair round. Identify review of your own work as self-review.

@@ -1,12 +1,11 @@
 # Third-party notices
 
-Engineering Skills v0.5. Marked passages retain upstream wording with local formatting. The remaining guidance adapts these methods for standalone use. No endorsement is implied.
+Engineering Skills v0.6. Marked passages retain upstream wording with local formatting. The remaining guidance adapts these methods for use in this collection. No endorsement is implied.
 
 - [mattpocock/skills / skills/engineering/research/SKILL.md](https://github.com/mattpocock/skills/blob/6634aff3416b6cd9cc6ac825ab68349096ff35eb/skills/engineering/research/SKILL.md) — excerpts from line 10 in `SKILL.md`
 - [addyosmani/agent-skills / skills/source-driven-development/SKILL.md](https://github.com/addyosmani/agent-skills/blob/6d9652ef3c1d10676d2bd61284e66c86cd3c6b41/skills/source-driven-development/SKILL.md) — excerpts from line 95 in `SKILL.md`
-- [cursor/plugins / pstack/skills/why/SKILL.md](https://github.com/cursor/plugins/blob/0e62c9820c8b4a4b755e5fd3d7942635298fdd4d/pstack/skills/why/SKILL.md) — body in `references/why.md`
+- [cursor/plugins / pstack/skills/why/SKILL.md](https://github.com/cursor/plugins/blob/0e62c9820c8b4a4b755e5fd3d7942635298fdd4d/pstack/skills/why/SKILL.md) — adapted in `references/why.md`
 - [cursor/plugins / pstack/skills/benchmark-checklist/SKILL.md](https://github.com/cursor/plugins/blob/0e62c9820c8b4a4b755e5fd3d7942635298fdd4d/pstack/skills/benchmark-checklist/SKILL.md) — excerpts from lines 11, 16, 21, 22, 23, 24, 26, 27, 31 in `references/benchmark-checklist.md`
-
 ## mattpocock/skills
 
 [License at the reviewed revision](https://github.com/mattpocock/skills/blob/6634aff3416b6cd9cc6ac825ab68349096ff35eb/LICENSE)
