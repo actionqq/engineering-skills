@@ -14,19 +14,19 @@ An older response overwriting a newer one explains stale results. Locating the d
 For investigation or repair, compare the exact symptom and affected version with expected behavior and a nearby working case.
 
 - Legitimate state → handle it where it was mishandled.
-- Impossible state → [trace the first wrong decision](../seven-mode/principles/fix-root-causes.md) back to its producer.
+- Impossible state → [trace the first wrong decision](../principle-fix-root-causes/SKILL.md) back to its producer.
 
 Each hypothesis must be **falsifiable**: state the prediction it makes. Choose the cheapest observation that separates plausible causes. Distinguish trace evidence from predictions needing live checks.
 
-- Existing evidence cannot settle a material difference → [reproduce and trace](references/reproduction.md). For external effects, isolate the replay. Before a live retry, [check authorization and prior effects](../seven-mode/principles/safe-replay.md).
-- Repeated failures at the same gate → [challenge the shared premise](../seven-mode/principles/challenge-the-premise.md).
+- Existing evidence cannot settle a material difference → [reproduce and trace](references/reproduction.md). For external effects, isolate the replay. Before a live retry, [check authorization and prior effects](../principle-safe-replay/SKILL.md).
+- Repeated failures at the same gate → [challenge the shared premise](../principle-challenge-the-premise/SKILL.md).
 - Symptom moves elsewhere → [reconsider the boundary](references/premise.md).
-- No current owner can enforce the rule → [compare designs](../tech-design/references/codebase-design.md) before proposing broader changes.
+- No current owner can enforce the rule → [compare designs](../codebase-design/SKILL.md) before proposing broader changes.
 
 ## What needs protection?
 
-- Before adding a test → [identify the uncovered failure](../seven-mode/principles/test-behavior.md).
-- Mock, event order, interaction or numerical result → [choose a distinguishing observation](../seven-mode/references/test-design.md).
+- Before adding a test → [identify the uncovered failure](../principle-test-behavior/SKILL.md).
+- Mock, event order, interaction or numerical result → [choose a distinguishing observation](../principle-test-behavior/references/test-design.md).
 - Requested TDD, required tests or a regression accompanying a repair → [Regression and TDD](references/tdd.md).
 
 Test-only requests leave production code unchanged.
@@ -37,4 +37,4 @@ Test-only requests leave production code unchanged.
 
 **Verify on the same surface.** "Inconclusive" or wrong-surface is not a pass. Flag it. Unit tests show branch behavior, not bug absence. Replay the original scenario and nearest valid case where safe and authorized.
 
-Failed or partial checks, prior results or handoff → [check and share the evidence](../seven-mode/principles/match-evidence.md). Report the cause, evidence and verification gaps.
+Failed or partial checks, prior results or handoff → [check and share the evidence](../principle-match-evidence/SKILL.md). Report the cause, evidence and verification gaps.

@@ -1,5 +1,5 @@
 interface:
   display_name: "Project Context"
-  short_description: "Define, review and validate project standards and instructions"
+  short_description: "Maintain project principles, standards and instructions"
 policy:
   allow_implicit_invocation: false

@@ -1,0 +1,5 @@
+interface:
+  display_name: "Trace Consumers"
+  short_description: "Follow an assumption through real callers and data"
+policy:
+  allow_implicit_invocation: false

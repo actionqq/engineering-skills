@@ -1,0 +1,5 @@
+interface:
+  display_name: "Sequence Verifiable Units"
+  short_description: "Separate acceptance dependencies from independent work"
+policy:
+  allow_implicit_invocation: false

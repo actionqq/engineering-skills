@@ -4,7 +4,7 @@
 
 Compare the plan with accepted decisions and actual work, including local edits. Check which results still apply to the changed inputs. A checked box alone cannot establish completion. Keep partial work and unverified checks visible.
 
-**Interrupted external operation.** A timed-out import may already be running. Make [checking prior effects and replay safety](../../seven-mode/principles/safe-replay.md) a dependency of resubmission.
+**Interrupted external operation.** A timed-out import may already be running. Make [checking prior effects and replay safety](../../principle-safe-replay/SKILL.md) a dependency of resubmission.
 
 - **Read-only request** → return proposed changes in the response.
 - **Plan maintenance authorized** → update existing entries with results, decisive evidence and the next action or blocker. Preserve identifiers.

@@ -4,7 +4,7 @@
 
 Before looping on a write or external call, use existing traces or replay a redacted request in isolation. Keep the boundary under investigation real where possible. A simulator can expose a client sending a second job, but cannot establish how the provider handles it.
 
-Before repeating a live operation, [check prior effects and replay safety](../../seven-mode/principles/safe-replay.md). A timeout alone cannot tell you whether the provider accepted the job.
+Before repeating a live operation, [check prior effects and replay safety](../../principle-safe-replay/SKILL.md). A timeout alone cannot tell you whether the provider accepted the job.
 
 ## Check the failure signal
 

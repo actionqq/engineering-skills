@@ -1,6 +1,6 @@
 ---
 name: project-context
-description: "Define, review or maintain project rules, terminology, decisions and agent instructions."
+description: "Define, review or maintain project principles, rules, terminology, decisions and agent instructions."
 ---
 
 # Project context
@@ -18,11 +18,12 @@ Use code, configuration and related documents as evidence. Flag material issues 
 
 ## What could go wrong?
 
+- **Recurring tradeoff** → [recover the project's design principle](references/design-principles.md). Distinguish accepted decisions from proposals. If the question is how to judge project or subsystem success, [define the outcome](../project-goals/SKILL.md).
 - **Rule quality** → [review the standard](references/standards.md). Define requirements and exceptions, weigh trade-offs, validate with real scenarios, or revise and retire rules.
-- **Testing requirements** → [identify which failures they expose](../seven-mode/principles/test-behavior.md).
+- **Testing requirements** → [identify which failures they expose](../principle-test-behavior/SKILL.md).
 - **Rule discovery** → [check project instructions](references/instructions.md), reading triggers and required checks. Ordinary coding sessions should find them before editing without invoking this Skill.
 - **Ambiguous term** → give an example and the nearest concept it excludes. Preserve intentional differences between contexts.
-- **Decision history** → distinguish intent, practice and proposals. [Preserve the decision](../seven-mode/principles/preserve-decisions.md) and the consequences that change future work.
+- **Decision history** → distinguish intent, practice and proposals. [Preserve the decision](../principle-preserve-decisions/SKILL.md) and the consequences that change future work.
 - **Recurring mistake** → [trace the cause](references/retro.md) to guidance, tools or workflow.
 
 For audits, lead with the verdict and group findings by the decision at risk. Cite the governing passage and the case that changes the answer. Omit recaps of unchanged rules unless requested.

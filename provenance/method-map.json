@@ -15,7 +15,7 @@
   },
   {
     "destinations": [
-      "skills/tech-design/references/codebase-design.md"
+      "skills/codebase-design/SKILL.md"
     ],
     "sources": [
       "mattpocock/skills:skills/engineering/codebase-design/SKILL.md",
@@ -27,7 +27,7 @@
   },
   {
     "destinations": [
-      "skills/seven-mode/principles/model-the-domain.md"
+      "skills/principle-model-the-domain/SKILL.md"
     ],
     "sources": [
       "cursor/plugins:pstack/skills/principle-model-the-domain/SKILL.md"
@@ -412,7 +412,7 @@
   },
   {
     "destinations": [
-      "skills/seven-mode/principles/challenge-the-premise.md"
+      "skills/principle-challenge-the-premise/SKILL.md"
     ],
     "sources": [
       "cursor/plugins:pstack/skills/principle-attack-the-premise/SKILL.md"
@@ -421,7 +421,7 @@
   },
   {
     "destinations": [
-      "skills/seven-mode/principles/fix-root-causes.md"
+      "skills/principle-fix-root-causes/SKILL.md"
     ],
     "sources": [
       "cursor/plugins:pstack/skills/principle-fix-root-causes/SKILL.md"
@@ -430,7 +430,7 @@
   },
   {
     "destinations": [
-      "skills/seven-mode/principles/test-behavior.md"
+      "skills/principle-test-behavior/SKILL.md"
     ],
     "sources": [
       "cursor/plugins:pstack/skills/principle-test-behavior-not-implementation/SKILL.md",
@@ -440,7 +440,7 @@
   },
   {
     "destinations": [
-      "skills/seven-mode/principles/match-evidence.md"
+      "skills/principle-match-evidence/SKILL.md"
     ],
     "sources": [
       "cursor/plugins:pstack/skills/principle-prove-it-works/SKILL.md",
@@ -450,7 +450,7 @@
   },
   {
     "destinations": [
-      "skills/seven-mode/principles/respect-the-contract.md"
+      "skills/principle-respect-the-contract/SKILL.md"
     ],
     "sources": [
       "mattpocock/skills:skills/engineering/code-review/SKILL.md"
@@ -459,7 +459,7 @@
   },
   {
     "destinations": [
-      "skills/seven-mode/principles/justify-complexity.md"
+      "skills/principle-justify-complexity/SKILL.md"
     ],
     "sources": [
       "cursor/plugins:pstack/skills/principle-model-the-domain/SKILL.md"
@@ -468,7 +468,7 @@
   },
   {
     "destinations": [
-      "skills/seven-mode/principles/trace-consumers.md"
+      "skills/principle-trace-consumers/SKILL.md"
     ],
     "sources": [
       "cursor/plugins:pstack/skills/blast-radius/SKILL.md"
@@ -477,7 +477,7 @@
   },
   {
     "destinations": [
-      "skills/seven-mode/principles/sequence-verifiable-units.md"
+      "skills/principle-sequence-verifiable-units/SKILL.md"
     ],
     "sources": [
       "cursor/plugins:pstack/skills/principle-sequence-verifiable-units/SKILL.md"
@@ -486,7 +486,7 @@
   },
   {
     "destinations": [
-      "skills/seven-mode/principles/preserve-decisions.md"
+      "skills/principle-preserve-decisions/SKILL.md"
     ],
     "sources": [
       "mattpocock/skills:skills/engineering/domain-modeling/ADR-FORMAT.md"
@@ -495,7 +495,7 @@
   },
   {
     "destinations": [
-      "skills/seven-mode/references/test-design.md"
+      "skills/principle-test-behavior/references/test-design.md"
     ],
     "sources": [
       "cursor/plugins:pstack/skills/principle-test-behavior-not-implementation/SKILL.md",
@@ -512,11 +512,11 @@
       "mattpocock/skills:.agents/invocation.md",
       "mattpocock/skills:skills/engineering/tdd/SKILL.md"
     ],
-    "decision": "借鉴 pstack 的按任务读取和 Matt 的显式入口边界。全量安装，十个入口均显式调用。按交付结果选择流程或直接读取判断依据，跨目录阅读不扩大授权。专业入口负责阶段结论，seven-mode 衔接依赖和证据，避免重复评审。接续前先核实继承证据。按要求进行探索性 TDD 时，用一个行为引导下一步。"
+    "decision": "借鉴 pstack 的按任务读取和 Matt 的显式入口边界。全量安装，各入口均显式调用。按交付结果选择流程或直接读取判断依据，跨目录阅读不扩大授权。专业入口负责阶段结论，seven-mode 衔接依赖和证据，避免重复评审。接续前先核实继承证据。按要求进行探索性 TDD 时，用一个行为引导下一步。"
   },
   {
     "destinations": [
-      "skills/seven-mode/references/model-selection.md"
+      "skills/model-selection/SKILL.md"
     ],
     "sources": [
       "cursor/plugins:pstack/skills/setup-pstack/SKILL.md",
@@ -526,7 +526,7 @@
   },
   {
     "destinations": [
-      "skills/seven-mode/references/worker.md"
+      "skills/collaborate/references/worker.md"
     ],
     "sources": [
       "cursor/plugins:pstack/skills/poteto-mode/worker.md",
@@ -592,11 +592,54 @@
   },
   {
     "destinations": [
-      "skills/seven-mode/principles/safe-replay.md"
+      "skills/principle-safe-replay/SKILL.md"
     ],
     "sources": [
       "cursor/plugins:pstack/skills/principle-make-operations-idempotent/SKILL.md"
     ],
     "decision": "将 pstack 的幂等原则用于中断接续、故障复现与任务重派。区分已受理、确定未执行和结果未知，保留原始键、请求内容与去重窗口的例子。"
+  },
+  {
+    "destinations": [
+      "skills/principle-challenge-the-premise/SKILL.md",
+      "skills/principle-fix-root-causes/SKILL.md",
+      "skills/principle-justify-complexity/SKILL.md",
+      "skills/principle-match-evidence/SKILL.md",
+      "skills/principle-model-the-domain/SKILL.md",
+      "skills/principle-preserve-decisions/SKILL.md",
+      "skills/principle-respect-the-contract/SKILL.md",
+      "skills/principle-safe-replay/SKILL.md",
+      "skills/principle-sequence-verifiable-units/SKILL.md",
+      "skills/principle-test-behavior/SKILL.md",
+      "skills/principle-trace-consumers/SKILL.md"
+    ],
+    "sources": [
+      "cursor/plugins:pstack/skills/poteto-mode/SKILL.md"
+    ],
+    "decision": "独立原则可在任务中点名纠偏。保留 pstack 按需通读、仅引用本会话已读且影响决策的原则，并在决定旁说明具体依据。专业入口无需先进入模式。"
+  },
+  {
+    "destinations": [
+      "skills/project-goals/SKILL.md"
+    ],
+    "origin": "local",
+    "sources": [],
+    "decision": "单次任务通过不足以证明项目或子系统达到目标。从本地运行环境与导出验收经验区分成果、约束、观测条件及待确认的取舍。"
+  },
+  {
+    "destinations": [
+      "skills/project-context/references/design-principles.md"
+    ],
+    "origin": "local",
+    "sources": [],
+    "decision": "从既有项目决策提炼有范围的长期取舍。用文件失效和会话失效的不同恢复条件区分项目选择与通用原则。"
+  },
+  {
+    "destinations": [
+      "skills/research/references/empirical-research.md"
+    ],
+    "origin": "local",
+    "sources": [],
+    "decision": "针对采纳建议，对照当前行为和候选方案，明确能改变选择的观察与试验边界。项目依据已足够时不增加实验。"
   }
 ]

@@ -1,0 +1,5 @@
+interface:
+  display_name: "Safe Replay"
+  short_description: "Check prior effects before retrying an operation"
+policy:
+  allow_implicit_invocation: false

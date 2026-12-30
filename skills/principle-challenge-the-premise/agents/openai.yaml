@@ -1,0 +1,5 @@
+interface:
+  display_name: "Challenge the Premise"
+  short_description: "Test a shared assumption behind repeated failures"
+policy:
+  allow_implicit_invocation: false

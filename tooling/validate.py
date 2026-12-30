@@ -44,6 +44,19 @@ def heading_ids(text):
     return anchors
 
 
+def direct_links(skills, path, body):
+    """Resolve local links in one Markdown body without following them."""
+    for link in re.findall(r"\[[^]]*\]\(([^)]+)\)", body):
+        url = urlsplit(link)
+        if url.scheme or url.netloc:
+            continue
+        relative = Path(unquote(url.path))
+        target = (path.parent / relative).resolve() if url.path else path
+        require(not relative.is_absolute() and target.is_relative_to(skills) and target.is_file(),
+                f"{path}: missing or outside collection: {link}")
+        yield link, target, unquote(url.fragment)
+
+
 def resources(skills, entries):
     """Follow relative Markdown links from all entries, including sibling references."""
     headings = {}
@@ -55,18 +68,11 @@ def resources(skills, entries):
             continue
         body = markdown_text(path)
         headings[path] = heading_ids(body)
-        for link in re.findall(r"\[[^]]*\]\(([^)]+)\)", body):
-            url = urlsplit(link)
-            if url.scheme or url.netloc:
-                continue
-            relative = Path(unquote(url.path))
-            target = (path.parent / relative).resolve() if url.path else path
-            require(not relative.is_absolute() and target.is_relative_to(skills) and target.is_file(),
-                    f"{path}: missing or outside collection: {link}")
+        for link, target, fragment in direct_links(skills, path, body):
             if target.suffix == ".md":
                 pending.append(target)
-                if url.fragment:
-                    sections.append((path, link, target, unquote(url.fragment)))
+                if fragment:
+                    sections.append((path, link, target, fragment))
     for path, link, target, fragment in sections:
         require(fragment in headings[target], f"{path}: missing Markdown heading: {link}")
     return set(headings)

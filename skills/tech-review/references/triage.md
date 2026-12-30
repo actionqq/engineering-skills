@@ -12,7 +12,7 @@ Do not decide about finding B because it's similar to finding A you've already l
 
 **Is the alleged behavior actually unwanted?** For a reproduction, compare the output with the agreed outcome, applicable contract or concrete consequence for a caller. Keep a finding when the output shows the failure and the failure breaks the intent.
 
-Look for behaviour in the diff that wasn't asked for (scope creep). For a new or disputed restriction, [trace its authority](../../seven-mode/principles/respect-the-contract.md).
+Look for behaviour in the diff that wasn't asked for (scope creep). For a new or disputed restriction, [trace its authority](../../principle-respect-the-contract/SKILL.md).
 
 ## Which evidence settles the question?
 

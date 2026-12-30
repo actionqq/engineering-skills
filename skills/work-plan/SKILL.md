@@ -9,11 +9,11 @@ Follow the requested scope and medium. Planning alone grants no authority to imp
 
 ## Is a breakdown useful?
 
-Reuse the design or existing plan. [Check the evidence](../seven-mode/principles/match-evidence.md) when recording or reusing results.
+Reuse the design or existing plan. [Check the evidence](../principle-match-evidence/SKILL.md) when recording or reusing results.
 
 - **Interruption, progress or changed scope** → [reconcile the current state](references/replan.md). For status only, report what still holds and the next safe step, then stop. Otherwise replan only affected work.
 - **Optional breakdown** → if one implementer can go straight from design through acceptance, explain why and recommend direct implementation. Stop.
-- **Explicit breakdown, staged delivery, assignment or a useful resume point** → [split by verifiable outcomes](../seven-mode/principles/sequence-verifiable-units.md). Respond in chat unless the user or project requires a file.
+- **Explicit breakdown, staged delivery, assignment or a useful resume point** → [split by verifiable outcomes](../principle-sequence-verifiable-units/SKILL.md). Respond in chat unless the user or project requires a file.
 
 ## Work backward from acceptance
 
@@ -30,7 +30,7 @@ Fold setup, configuration, scaffolding, and documentation steps into the task wh
 A plan is the set of decisions the implementer cannot make alone. Leave local choices and steps to the builder.
 
 - Shared decision risks incompatible results or costly rework → [clarify that boundary](references/implementation-plan.md) for the affected tasks.
-- Wide refactor, mixed deployment or old records and messages affected by a format change → [identify affected consumers](../seven-mode/principles/trace-consumers.md) and plan the [migration checks](references/migration.md).
+- Wide refactor, mixed deployment or old records and messages affected by a format change → [identify affected consumers](../principle-trace-consumers/SKILL.md) and plan the [migration checks](references/migration.md).
 
 ## Order by evidence
 
@@ -38,4 +38,4 @@ Default to an ordered list. For each task, give the outcome, how to observe succ
 
 Name the result that releases dependent work and what can proceed if that result is missing. For parallel work, flag overlapping writes separately. Assignment and coordination belong to execution.
 
-Check requirement coverage and shared contracts. End with the scenario and expected result proving the combined outcome. For optional new tests, [identify the added protection](../seven-mode/principles/test-behavior.md). Planned checks remain unverified.
+Check requirement coverage and shared contracts. End with the scenario and expected result proving the combined outcome. For optional new tests, [identify the added protection](../principle-test-behavior/SKILL.md). Planned checks remain unverified.

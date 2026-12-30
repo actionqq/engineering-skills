@@ -14,7 +14,7 @@ For example, if a late response overwrites a newer selection, exercise both requ
 
 **Before repair.** For TDD or a regression accompanying a fix, establish that the check fails for the intended reason.
 
-- **Existing failing test** → reuse a [matching failure record](../../seven-mode/principles/match-evidence.md#can-you-reuse-a-previous-result) across sessions. Honor explicit reruns and any fresh run required by the requested TDD process or a project gate.
+- **Existing failing test** → reuse a [matching failure record](../../principle-match-evidence/SKILL.md#can-you-reuse-a-previous-result) across sessions. Honor explicit reruns and any fresh run required by the requested TDD process or a project gate.
 - **No matching record for this version of the test** → run the smallest relevant check before the fix. A failure recorded before adding an assertion cannot show that the new assertion catches the bug.
 
 If the check passes or fails for an unrelated reason, check the setup and whether the bug still exists on this revision. Never manufacture a failure.

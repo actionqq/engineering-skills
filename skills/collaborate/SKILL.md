@@ -6,7 +6,7 @@ description: "Coordinate agents or independent bots. Divide work, compare soluti
 # Collaborate
 
 - Solo task → work directly.
-- Assigned slice → [return evidence within the assigned scope](../seven-mode/references/worker.md). Avoid nested coordination.
+- Assigned slice → [return evidence within the assigned scope](references/worker.md). Avoid nested coordination.
 - Handoff only → name the next owner and resume point. Stop after the handoff.
 
 ## How should results combine?
@@ -19,7 +19,7 @@ Set the acceptance condition and expected artifact or report for each participan
 
 ## Which channel and context?
 
-For [model and context choices](../seven-mode/references/model-selection.md), honor the user's choice of environment, agent or model. If unavailable, report the gap and use only an authorized alternative. Permission to parallelize alone does not authorize sharing project data with another provider.
+For [model and context choices](../model-selection/SKILL.md), honor the user's choice of environment, agent or model. If unavailable, report the gap and use only an authorized alternative. Permission to parallelize alone does not authorize sharing project data with another provider.
 
 Use the current session's authorized tools for delegation, isolation and results, even across models. Follow the environment's instructions. Reuse suitable tasks, workers and progress records.
 
@@ -42,7 +42,7 @@ Preparing a brief alone neither dispatches work nor grants permission to spawn, 
 
 ## Integrate
 
-1. **Account for required outcomes.** Apply the agreed selection rule. An idle or finished worker may have returned partial results. After a timeout, [check the original task and its effects](../seven-mode/principles/safe-replay.md) before reassigning it.
-2. **Inspect the artifacts.** [Check the evidence](../seven-mode/principles/match-evidence.md) behind results you rely on. A worker status or unsupported summary cannot establish success.
+1. **Account for required outcomes.** Apply the agreed selection rule. An idle or finished worker may have returned partial results. After a timeout, [check the original task and its effects](../principle-safe-replay/SKILL.md) before reassigning it.
+2. **Inspect the artifacts.** [Check the evidence](../principle-match-evidence/SKILL.md) behind results you rely on. A worker status or unsupported summary cannot establish success.
 3. **Check integration.** Reuse matching evidence for the combined path. If individual checks leave the interaction in doubt, check it directly within scope. Recover missing or stale required evidence where authorized. Failed or missing required checks leave the affected outcome open. An optional check is worth running only if it could change the verdict. Investigate any violation it reveals.
-4. **Report the decision and gaps.** Separate individual results from integration. Only the authorized owner updates an existing plan with verified results, evidence and the next action or blocker. For read-only work or another owner, return the proposed update. No new plan or log is required.
+4. **Report the decision and gaps.** Separate individual results from integration. Explain a shared decision once. A worker's principle citation cannot substitute for checking the result. Only the authorized owner updates an existing plan with verified results, evidence and the next action or blocker. For read-only work or another owner, return the proposed update. No new plan or log is required.

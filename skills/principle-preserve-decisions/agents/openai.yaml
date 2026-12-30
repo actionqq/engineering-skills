@@ -1,0 +1,5 @@
+interface:
+  display_name: "Preserve Decisions"
+  short_description: "Keep decisive reasons and exceptions through revisions"
+policy:
+  allow_implicit_invocation: false

@@ -1,0 +1,5 @@
+interface:
+  display_name: "Project Goals"
+  short_description: "Define success for a project or subsystem"
+policy:
+  allow_implicit_invocation: false

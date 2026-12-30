@@ -5,7 +5,7 @@
 Name the request, inputs, consequential choice and observable result. Give the model the missing decision criterion, reason and a case that flips it. For example, a replacement internal API with all callers in the same build can migrate in one change. An independently deployed client changes the removal condition.
 
 - Independent user outcome → consider a separate entry.
-- Repeated judgment → keep the deciding condition at the point of use. Share a principle when that prevents drift.
+- Repeated judgment → keep the deciding condition at the point of use. Share a principle when that prevents drift. Give it an explicit entry if a user can name it mid-task to reconsider one consequential choice without starting a broader workflow.
 - Several related decisions → link the method directly where it changes the answer.
 - Order matters → keep sequencing with the task that owns the outcome.
 

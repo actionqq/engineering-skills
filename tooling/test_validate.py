@@ -6,7 +6,7 @@ import unittest
 from pathlib import Path
 
 from export_claude import export
-from validate import ROOT, validate, validate_collection
+from validate import ROOT, direct_links, markdown_text, resources, validate, validate_collection
 
 
 class CollectionTests(unittest.TestCase):
@@ -20,10 +20,30 @@ class CollectionTests(unittest.TestCase):
         self.modes = json.loads((self.root / "manifest.json").read_text())["skills"]
 
     def test_public_entries_and_pins(self):
-        expected = {"seven-mode", "collaborate", "work-plan", "skill-dev", "tech-review",
-                    "tech-design", "diagnose", "research", "prototype", "project-context"}
+        expected = {
+            "seven-mode", "collaborate", "work-plan", "skill-dev", "tech-review",
+            "tech-design", "diagnose", "research", "prototype", "project-context",
+            "project-goals", "codebase-design", "model-selection",
+            "principle-challenge-the-premise", "principle-fix-root-causes",
+            "principle-justify-complexity", "principle-match-evidence",
+            "principle-model-the-domain", "principle-preserve-decisions",
+            "principle-respect-the-contract", "principle-safe-replay",
+            "principle-sequence-verifiable-units", "principle-test-behavior",
+            "principle-trace-consumers",
+        }
         self.assertEqual(self.modes, dict.fromkeys(expected, "explicit"))
         self.assertGreater(validate(self.root, full=True)["sources"], 0)
+
+    def test_mode_can_reach_peers_without_becoming_their_dependency(self):
+        skills = (self.root / "skills").resolve()
+        mode = skills / "seven-mode"
+        entry = mode / "SKILL.md"
+        peers = {skills / name / "SKILL.md" for name in self.modes if name != mode.name}
+        principles = {p for p in peers if p.parent.name.startswith("principle-")}
+        direct = {target for _, target, _ in direct_links(skills, entry, markdown_text(entry))}
+        self.assertFalse(principles - direct)
+        self.assertFalse(peers - resources(skills, [entry]))
+        self.assertFalse([p for p in resources(skills, peers) if p.is_relative_to(mode)])
 
     def test_missing_peer_blocks_export(self):
         shutil.rmtree(self.root / "skills/tech-design")
@@ -33,9 +53,9 @@ class CollectionTests(unittest.TestCase):
         self.assertFalse(target.exists())
 
     def test_shared_attribution_is_required_at_source(self):
-        notices = self.root / "skills/seven-mode/THIRD_PARTY_NOTICES.md"
+        notices = self.root / "skills/principle-match-evidence/THIRD_PARTY_NOTICES.md"
         notices.write_text(notices.read_text().replace("principle-prove-it-works", "other"))
-        with self.assertRaisesRegex(ValueError, "seven-mode/.*missing attribution"):
+        with self.assertRaisesRegex(ValueError, "principle-match-evidence/.*missing attribution"):
             validate(self.root, full=True)
 
     def test_implicit_invocation_is_rejected(self):
@@ -70,8 +90,8 @@ class CollectionTests(unittest.TestCase):
 
     def test_sibling_link_survives_export_and_detects_a_broken_target(self):
         entry = self.root / "skills/tech-review/SKILL.md"
-        ref = self.root / "skills/seven-mode/references/test-design.md"
-        self.assertIn("../seven-mode/references/test-design.md", entry.read_text())
+        ref = self.root / "skills/principle-test-behavior/references/test-design.md"
+        self.assertIn("../principle-test-behavior/references/test-design.md", entry.read_text())
         ref.write_text(ref.read_text() + "\n[Review](../../tech-review/SKILL.md)\n")
         target = self.root / "output"
         export(self.root, target)

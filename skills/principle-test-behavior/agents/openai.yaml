@@ -1,0 +1,5 @@
+interface:
+  display_name: "Test Behavior"
+  short_description: "Find the failure that existing assertions could miss"
+policy:
+  allow_implicit_invocation: false

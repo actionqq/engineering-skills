@@ -1,0 +1,5 @@
+interface:
+  display_name: "Match Evidence"
+  short_description: "Decide what prior checks prove and what needs rerunning"
+policy:
+  allow_implicit_invocation: false

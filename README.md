@@ -1,6 +1,6 @@
 # Engineering Skills v0.6
 
-整套安装，10 个 Skill 全部显式调用。日常编码、局部重构、补测、简单计划和常规文档可以直接交给模型，沿用项目规则。指令使用英文，交付语言跟随用户。
+整套安装，24 个 Skill 全部显式调用。12 个专业入口交付具体结果，11 个原则入口可以随时点名纠偏，`seven-mode` 负责跨阶段衔接。日常编码、局部重构、补测、简单计划和常规文档可以直接交给模型，沿用项目规则。指令使用英文，交付语言跟随用户。
 
 例如，同一个“保存后显示旧值”的问题，任务目标决定入口。
 
@@ -14,13 +14,16 @@
 
 | 入口 | 适用任务 | 主要参考 |
 | --- | --- | --- |
-| [seven-mode](skills/seven-mode/SKILL.md) | 串联已有设计、实施、验证和接续，按要求建议模型分配 | pstack、Matt Pocock |
+| [seven-mode](skills/seven-mode/SKILL.md) | 串联已有设计、实施、验证和接续 | pstack、Matt Pocock |
+| [project-goals](skills/project-goals/SKILL.md) | 确定项目或子系统怎样算成功，评估当前结果和目标冲突 | 本地实践 |
+| [codebase-design](skills/codebase-design/SKILL.md) | 用同一个调用方任务比较模块职责、接口和迁移成本 | Matt Pocock、pstack |
+| [model-selection](skills/model-selection/SKILL.md) | 建议角色、模型、推理强度和会话安排，止于建议 | pstack、Matt Pocock |
 | [tech-design](skills/tech-design/SKILL.md) | 澄清需求，设计领域模型与接口，优化架构，评估反馈并修订方案 | Matt Pocock、pstack、Superpowers、BMAD、Addy Osmani |
 | [work-plan](skills/work-plan/SKILL.md) | 判断是否需要拆分任务，安排依赖与验收，规划迁移，接续或重排已有计划 | Matt Pocock、Superpowers、BMAD、GSD、pstack、Addy Osmani、Planning with Files |
 | [collaborate](skills/collaborate/SKILL.md) | 分工与集成、方案比较、独立评审、跨 Bot 交接 | pstack、Planning with Files、Superpowers、GSD、Addy Osmani、Matt Pocock |
 | [diagnose](skills/diagnose/SKILL.md) | 追踪故障根因、复现间歇性问题、调查回归和修复失败，验证已授权的修复 | Matt Pocock、Superpowers、pstack |
 | [tech-review](skills/tech-review/SKILL.md) | 评审设计、代码和测试，核实争议，复审修订与整体结果 | BMAD、Superpowers、Matt Pocock、Addy Osmani、pstack |
-| [research](skills/research/SKILL.md) | 核实有争议的工程事实、历史决策、版本差异和性能结论 | Matt Pocock、pstack、Addy Osmani |
+| [research](skills/research/SKILL.md) | 核实工程事实、历史决策、版本差异和性能结论，依据项目目标和证据判断新提议是否值得采纳 | Matt Pocock、pstack、Addy Osmani |
 | [prototype](skills/prototype/SKILL.md) | 用可操作的界面、状态模拟或技术实验验证方案 | Matt Pocock、pstack、Anthropic |
 | [project-context](skills/project-context/SKILL.md) | 制定、审核、验证和维护项目规范，维护项目指令、术语与决策，复盘重复失误 | BMAD、Addy Osmani、Matt Pocock、OpenSpec、pstack |
 | [skill-dev](skills/skill-dev/SKILL.md) | 开发、审查、精简和评估 Skill，复核上游方法 | Matt Pocock、Anthropic、pstack、Superpowers |
@@ -29,33 +32,65 @@
 
 询问报错含义、常见原因或已有证据足以解释的现象时，直接回答即可。即使问题反复出现，也要看用户是否需要追查具体故障。
 
+## 只想纠正一个判断
+
+可以在普通会话里直接点名下列原则，也可以在执行中途用它重新检查当前选择。只询问判断时止于答复，沿用原有的修改权限和范围。
+
+| 原则入口 | 适合追问的问题 |
+| --- | --- |
+| [principle-justify-complexity](skills/principle-justify-complexity/SKILL.md) | 新加的适配层消除了谁的什么负担？ |
+| [principle-match-evidence](skills/principle-match-evidence/SKILL.md) | 这次能复用哪份运行结果？什么仍待验证？ |
+| [principle-test-behavior](skills/principle-test-behavior/SKILL.md) | 哪种错误实现还能通过现有测试？ |
+| [principle-challenge-the-premise](skills/principle-challenge-the-premise/SKILL.md) | 几次修复都失败了，共同假设是否成立？ |
+| [principle-fix-root-causes](skills/principle-fix-root-causes/SKILL.md) | 应该处理合法空值，还是追查谁丢失了必需数据？ |
+| [principle-model-the-domain](skills/principle-model-the-domain/SKILL.md) | 哪种表示能消除矛盾状态？ |
+| [principle-preserve-decisions](skills/principle-preserve-decisions/SKILL.md) | 精简后丢了哪条例外或决定性依据？ |
+| [principle-respect-the-contract](skills/principle-respect-the-contract/SKILL.md) | 新限制有什么依据，谁会失去原有能力？ |
+| [principle-safe-replay](skills/principle-safe-replay/SKILL.md) | 上次提交超时后，是否允许且能够安全重试？ |
+| [principle-sequence-verifiable-units](skills/principle-sequence-verifiable-units/SKILL.md) | 哪项结果能解除依赖，哪些工作可以独立继续？ |
+| [principle-trace-consumers](skills/principle-trace-consumers/SKILL.md) | 哪些调用方、存量记录或延迟消息仍依赖旧行为？ |
+
+例如 `$principle-test-behavior 看看是否需要补一条过滤测试，只给判断`。只有在本会话读过完整原则且它影响了选择时，才在决定旁写一次名称和依据。示例答复如下。
+
+> **Test Behavior** — 现有数据里其他用户的记录恰好都已归档，去掉用户过滤也会通过。建议在原用例加入其他用户的未归档记录。
+
+没有对应取舍就省略，用户指定的输出格式优先。明确点名的原则不适用时，说明缺少哪个条件。
+
 ## 什么时候用 `seven-mode`
 
-只想评审就直接点名 `$tech-review`。它可以读取 `seven-mode` 下的证据判断或测试设计，读完继续评审，不启动其他流程。
+只想评审就直接点名 `$tech-review`。它按需读取同级原则或具体参考资料，读完继续评审。专业入口不依赖 `seven-mode`。
 
 需要衔接几个阶段或接续工作时，用 `$seven-mode` 说明目标和边界。它从第一个未解决的问题开始，按需直接读取同级目录里的专业指引，无需再点名每个入口。已有定稿可以直接实施。已有适用于当前改动的完整评审时，按裁决和授权安排修复。要求重新完整评审时，重新形成结论。
 
 - `$seven-mode 按定稿设计实现导出和预览，沿用已有样例，做到本机验收为止`。先确认双方对空值的解释，再用真实导出结果检查预览。已有设计和样例可以直接用。
 - `$seven-mode 继续上次的迁移，先告诉我哪些步骤仍然有效，暂不执行`。核对当前产物、消费者和上次证据，止于接续判断。上次提交超时时，先查远端是否已受理或能否安全重试，计划未打勾不能证明请求未生效。
-- `$seven-mode 按我提供的 profiles/example.yaml 建议设计、实现和独立评审的模型与会话，只给建议`。提供[偏好文件](profiles/example.yaml)或其可访问路径。可以在本仓库复制为 Git 忽略的 `profiles/local.yaml` 后自行调整。偏好文件放在安装目录之外，使用时另行提供。
+- `$model-selection 按我提供的 profiles/example.yaml 建议设计、实现和独立评审的模型与会话，只给建议`。也可以在 `seven-mode` 中提出同一请求。提供[偏好文件](profiles/example.yaml)或其可访问路径。可以在本仓库复制为 Git 忽略的 `profiles/local.yaml` 后自行调整。偏好文件放在安装目录之外，使用时另行提供。
 
 模型和推理强度是可选偏好。当前请求优先，未指定偏好时可沿用当前模型。需要独立判断时另开未看到先前结论的上下文，保留原始需求、定稿决定、目标快照和原始证据。示例不代表模型排名，不会自动加载、切换模型、派发或修改宿主设置。
+
+## 项目要达到什么结果
+
+- `$project-goals 镜像构建成功能否代表用户环境可用？` 对照目标主机的实际工作负载和既有环境的恢复要求。区分已承诺的结果、候选指标和缺失的观测。
+- `$project-context 从已确认的设计提炼失败恢复原则`。保留[适用条件和反例](skills/project-context/references/design-principles.md)，在项目里维护由谁决定重新发起操作。
+- `$research 统一自动重试能否改善分析成功率？` [对照现状和候选方案](skills/research/references/empirical-research.md)，按用户提交统计完成结果和重复副作用。已受理的超时与确定未执行的失败需要分开判断。
+
+三个入口都能单独使用。已有结论足以实施就沿用，只有决定所需的事实仍不明确时才考虑授权范围内的实验。
 
 ## 什么时候补测试，什么时候重跑
 
 ### 现有测试漏掉了什么错误？
 
-[判断测试价值](skills/seven-mode/principles/test-behavior.md)时，先问哪种错误能逃过现有检查。需要选择回归位置、可靠预期或交互场景时，再读[测试设计](skills/seven-mode/references/test-design.md)。例如关键词已把所有非目标类型过滤掉，删掉类型过滤也能通过。让一条非目标记录命中同一关键词，通常就能加强原用例。一次迁移的旧数据回放也可以只作为当次验收证据。用户要求的测试、项目门禁和指定的 TDD 流程照常执行。
+[判断测试价值](skills/principle-test-behavior/SKILL.md)时，先问哪种错误能逃过现有检查。需要选择回归位置、可靠预期或交互场景时，再读[测试设计](skills/principle-test-behavior/references/test-design.md)。例如关键词已把所有非目标类型过滤掉，删掉类型过滤也能通过。让一条非目标记录命中同一关键词，通常就能加强原用例。一次迁移的旧数据回放也可以只作为当次验收证据。用户要求的测试、项目门禁和指定的 TDD 流程照常执行。
 
 对“未填完整时不提交”这类断言，先看已有测试能否发现所有提交都被拦截的错误。正常提交已经有保护，就无需再配一条用例。
 
 ### 新会话可以沿用上次的结果吗？
 
-[验证](skills/seven-mode/principles/match-evidence.md)判断一条证据能支持什么结论。[评审](skills/tech-review/SKILL.md)独立核查当前改动是否满足需求、遵守规范、引入回归。完整评审覆盖约定的全部变更。执行多少检查取决于明确门禁和剩余疑点。
+[验证](skills/principle-match-evidence/SKILL.md)判断一条证据能支持什么结论。[评审](skills/tech-review/SKILL.md)独立核查当前改动是否满足需求、遵守规范、引入回归。完整评审覆盖约定的全部变更。执行多少检查取决于明确门禁和剩余疑点。
 
 - 有记录时，核对相关代码、配置和数据是否仍然匹配。即使版本相同，也要确认目标用例真的执行过。构建成功但选中零条用例，不能证明回归已通过。
 - 接手修复时，能核实同一用例因目标故障失败，就可以复用[修复前的失败证据](skills/diagnose/references/tdd.md#prove-the-regression)。新增或修改的回归用例需要在修复前验证。修复后仍要确认用例通过。
-- 判断是否引入回归时，[逐项比较基线](skills/seven-mode/principles/match-evidence.md#did-this-change-introduce-the-failure)。类型检查前后都报 45 条错误，可能有一条旧错误消失，同时新增一条。即使确认没有新增，要求全部通过的门禁仍未满足。
+- 判断是否引入回归时，[逐项比较基线](skills/principle-match-evidence/SKILL.md#did-this-change-introduce-the-failure)。类型检查前后都报 45 条错误，可能有一条旧错误消失，同时新增一条。即使确认没有新增，要求全部通过的门禁仍未满足。
 - 没有可核对的记录时，上次结果未知。调用链足以证明的缺陷可直接报告。依赖运行时顺序的疑点按需定向复现，无法运行时保留缺口。
 - 缺少原始需求时，仍可指出能证明的回归，需求是否全部满足则保留待核。
 
@@ -65,7 +100,7 @@
 
 用 `$tech-design 评估这批意见并修订设计` 时，先核实问题、后果和建议方案。多个评审者同意加锁，也要查明是否真的存在重复写入，以及现有机制能否解决。已接受的取舍有新证据或约束变化时再重开。
 
-架构优化或架构评审时，用[同一个调用方任务](skills/tech-design/references/codebase-design.md)比较边界调整前后的负担。局部改名无需展开架构分析。
+架构优化或架构评审时，用[同一个调用方任务](skills/codebase-design/SKILL.md)比较边界调整前后的负担。局部改名无需展开架构分析。
 
 多轮修订时，[在原处更新决策](skills/tech-design/references/decisions.md)，合并重复表述，保留关键理由、约束和依据。[设计评审](skills/tech-review/references/design.md)同时检查遗漏与冗余，避免删掉会改变实施或验收判断的限定条件。
 
@@ -133,12 +168,14 @@
 
 ## 取用
 
-将同一版本的 10 个目录并排放在宿主的 Skills 目录中，保留相对路径和第三方声明。升级时先核对同名来源和本地修改，尤其是 `research` 和 `prototype`，只替换本集合的目录，保留其他 Skill。用过 v0.6 早期版本的用户需移出旧的 `engineering-mode` 目录，避免新旧入口共存。
+将同一版本的 24 个目录并排放在宿主的 Skills 目录中，保留相对路径和第三方声明。升级时先核对同名来源和本地修改，尤其是 `research`、`prototype` 和 `codebase-design`，只替换本集合的目录，保留其他 Skill。用过 v0.6 早期版本的用户需移出旧的 `engineering-mode` 目录，避免新旧入口共存。
+
+从 10 个入口的 v0.6 升级时，按 [manifest.json](manifest.json) 同步更新整套目录。只追加新入口会留下指向旧位置的引用。
 
 从更早版本升级时，核实后移出旧的 `implement`、`tech-writing`、`repo-hardening` 和 `frontend-prototype` 入口。重复问题复盘可用 `project-context`，界面原型可用 `prototype`。
 
-- **Codex** 使用 [skills](skills) 下全部 10 个目录，例如 `$work-plan 拆解迁移步骤，只给计划`。各目录的 [agents/openai.yaml](https://developers.openai.com/codex/skills/) 设置 `allow_implicit_invocation: false`。
-- **Claude Code** 用以下命令导出到一个新目录，再取用其中全部 10 个目录。导出时为每个入口注入 [disable-model-invocation](https://code.claude.com/docs/en/skills#control-who-invokes-a-skill)，例如用 `/work-plan` 调用。直接复制 Codex 源目录到 Claude Code 会缺少这项控制。
+- **Codex** 使用 [skills](skills) 下全部 24 个目录，例如 `$work-plan 拆解迁移步骤，只给计划`。各目录的 [agents/openai.yaml](https://developers.openai.com/codex/skills/) 设置 `allow_implicit_invocation: false`。
+- **Claude Code** 用以下命令导出到一个新目录，再取用其中全部 24 个目录。导出时为每个入口注入 [disable-model-invocation](https://code.claude.com/docs/en/skills#control-who-invokes-a-skill)，例如用 `/work-plan` 调用。直接复制 Codex 源目录到 Claude Code 会缺少这项控制。
 
 ```bash
 uv run --python 3.12 --with-requirements tooling/requirements.txt python -B tooling/export_claude.py ../engineering-skills-claude
@@ -152,7 +189,7 @@ uv run --python 3.12 --with-requirements tooling/requirements.txt python -B tool
 
 审查时逐条核对模型和工具已覆盖的行为，保留影响判断的理由、例外和反例。跨 Skill 合并重复内容前，确认每个使用方都能在做决定前读到必要指引。能举出两条指令在同一场景下要求相反动作，可以直接指出冲突。猜测模型会误读某条指令则需要试用验证，没有明确收益时可以建议保留现状。
 
-[结构与维护](docs/architecture.md)说明 10 个入口、11 条原则、6 份任务流程和专业参考资料的归属。参考 pstack 的按需阅读和角色偏好、Matt Pocock 的调用边界和模块设计方法。公共判断只维护一份，各入口在需要时用相对链接读取。
+[结构与维护](docs/architecture.md)说明 24 个入口的分工，以及 6 份任务流程和专业参考资料的归属。参考 pstack 的按需阅读和角色偏好、Matt Pocock 的调用边界和模块设计方法。公共判断只维护一份，各入口在需要时用相对链接读取。
 
 [方法映射](provenance/method-map.json) 说明取舍，[来源锁定](provenance/sources.lock.json) 以仓库和文件路径记录版本、原文件 SHA-256 与阅读范围。每个包的 `THIRD_PARTY_NOTICES.md` 保留固定链接与许可。
 

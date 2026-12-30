@@ -44,6 +44,8 @@ Distinguish three questions.
 
 When testing shared guidance, compare identical wording inline and linked if the question is discoverability. Hold model selection constant until measuring it separately. Check that each supported entry still reaches the deciding example.
 
+For a named principle, compare actual actions with the choice reported. Change the deciding fact and check whether the response changes. For example, a matching test record can justify reuse, while the same record from before an assertion was added cannot establish that the new assertion failed. A citation alone proves neither reading nor compliance.
+
 Use direct checks when they settle the question. For subjective comparisons, hide the source of each answer and apply the same criteria. When a close choice depends on a judge's preference, check for bias. For pairwise judging, swap A/B order across two passes (count order flips as ties) to cancel position bias, and check whether winners are simply longer (verbosity bias).
 
 Repeat close comparisons when variability matters. If results conflict, narrow the trigger or remove one suspected rule and retest. Report sample size, limits and unresolved differences. Do not infer universal benefit or harm from one task or from static validation.
