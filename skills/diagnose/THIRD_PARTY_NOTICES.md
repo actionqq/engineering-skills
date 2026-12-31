@@ -17,6 +17,9 @@ Engineering Skills v0.6. Marked passages retain upstream wording with local form
 - [cursor/plugins / pstack/skills/principle-prove-it-works/SKILL.md](https://github.com/cursor/plugins/blob/0e62c9820c8b4a4b755e5fd3d7942635298fdd4d/pstack/skills/principle-prove-it-works/SKILL.md)
 - [mattpocock/skills / skills/engineering/tdd/SKILL.md](https://github.com/mattpocock/skills/blob/6634aff3416b6cd9cc6ac825ab68349096ff35eb/skills/engineering/tdd/SKILL.md)
 - [cursor/plugins / pstack/skills/principle-make-operations-idempotent/SKILL.md](https://github.com/cursor/plugins/blob/0e62c9820c8b4a4b755e5fd3d7942635298fdd4d/pstack/skills/principle-make-operations-idempotent/SKILL.md) — adapted in `SKILL.md` and `references/reproduction.md`
+- [cursor/plugins / pstack/skills/poteto-mode/playbooks/runtime-forensics.md](https://github.com/cursor/plugins/blob/af458a9b16b38f5777f6961c27cd628910380dfa/pstack/skills/poteto-mode/playbooks/runtime-forensics.md) — adapted in `references/reproduction.md`
+- [cursor/plugins / pstack/skills/poteto-mode/playbooks/trace-forensics.md](https://github.com/cursor/plugins/blob/af458a9b16b38f5777f6961c27cd628910380dfa/pstack/skills/poteto-mode/playbooks/trace-forensics.md) — adapted in `references/reproduction.md`
+- [cursor/plugins / pstack/skills/poteto-mode/playbooks/perf-issue.md](https://github.com/cursor/plugins/blob/af458a9b16b38f5777f6961c27cd628910380dfa/pstack/skills/poteto-mode/playbooks/perf-issue.md) — adapted in `references/reproduction.md`
 
 ## mattpocock/skills
 
@@ -76,7 +79,7 @@ SOFTWARE.
 
 ## cursor/plugins
 
-[License at the reviewed revision](https://github.com/cursor/plugins/blob/0e62c9820c8b4a4b755e5fd3d7942635298fdd4d/pstack/LICENSE)
+[License at 0e62c98](https://github.com/cursor/plugins/blob/0e62c9820c8b4a4b755e5fd3d7942635298fdd4d/pstack/LICENSE) · [License at af458a9](https://github.com/cursor/plugins/blob/af458a9b16b38f5777f6961c27cd628910380dfa/pstack/LICENSE)
 
 ```text
 MIT License

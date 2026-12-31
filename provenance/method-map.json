@@ -617,5 +617,26 @@
       "cursor/plugins:pstack/skills/poteto-mode/SKILL.md"
     ],
     "decision": "独立原则可在任务中点名纠偏。保留 pstack 按需通读、仅引用本会话已读且影响决策的原则，并在决定旁说明具体依据。专业入口无需先进入模式。"
+  },
+  {
+    "destinations": [
+      "skills/codebase-design/SKILL.md"
+    ],
+    "sources": [
+      "cursor/plugins:pstack/skills/principle-minimize-reader-load/SKILL.md"
+    ],
+    "decision": "分别比较追踪一个值要经过的调用层次和需要记住的可变状态。保留由已接纳快照派生显示值的例子。单一调用方不足以证明事务或协议边界可以内联。"
+  },
+  {
+    "destinations": [
+      "skills/diagnose/SKILL.md",
+      "skills/diagnose/references/reproduction.md"
+    ],
+    "sources": [
+      "cursor/plugins:pstack/skills/poteto-mode/playbooks/runtime-forensics.md",
+      "cursor/plugins:pstack/skills/poteto-mode/playbooks/trace-forensics.md",
+      "cursor/plugins:pstack/skills/poteto-mode/playbooks/perf-issue.md"
+    ],
+    "decision": "按症状选择运行时证据，优先分析已有采样，区分热点、等待和实际致因。仅在获准优化时按成本选择改法，复用基准测试指引。省去固定工具、强制派发、在线改码和提交步骤。"
   }
 ]

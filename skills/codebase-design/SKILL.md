@@ -1,6 +1,6 @@
 ---
 name: codebase-design
-description: "Evaluate architecture and ownership by comparing the same change across candidate designs."
+description: "Compare module boundaries and ownership on the same change. Identify what makes behavior hard to trace."
 ---
 
 # Codebase design
@@ -33,6 +33,15 @@ Count everything the caller has to know, including ordering, setup, configuratio
 
 - **The deletion test.** Imagine deleting the module. If complexity vanishes, it was a pass-through. If complexity reappears across N callers, it was earning its keep.
 - **The interface is the test surface.** Callers and tests cross the same seam. If you want to test *past* the interface, the module is probably the wrong shape.
+
+## What must the reader keep in mind?
+
+When behavior is hard to trace, pick one visible value. Ask where it comes from and what can change it. A shorter call chain can still leave just as much state to track.
+
+- **Layers to follow.** Which calls only forward the value? A wrapper with one caller can still own a transaction or translate a protocol. Check what the caller would have to know if it disappeared.
+- **State to remember.** Trace the writers and the order in which their updates matter. Prefer deriving a value from its owner when that removes a second copy that must stay in sync.
+
+For example, polling and manual refresh might each update both a task snapshot and a status badge. Deriving the badge from the snapshot eliminates the need to keep two values in sync. If an older response can still replace a newer snapshot, decide which response to accept where the snapshot is updated.
 
 ## What varies across the interface?
 

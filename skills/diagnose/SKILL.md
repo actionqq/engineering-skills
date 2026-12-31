@@ -1,6 +1,6 @@
 ---
 name: diagnose
-description: "Trace a failure to its cause, distinguish competing explanations and verify a repair."
+description: "Trace failures and performance regressions to their causes, interpret runtime profiles and verify repairs."
 ---
 
 # Diagnose
@@ -18,6 +18,7 @@ For investigation or repair, compare the exact symptom and affected version with
 
 Each hypothesis must be **falsifiable**: state the prediction it makes. Choose the cheapest observation that separates plausible causes. Distinguish trace evidence from predictions needing live checks.
 
+- Slowdown, resource growth or a supplied profile → [trace the runtime symptom](references/reproduction.md#runtime-and-performance). Start with any existing capture.
 - Existing evidence cannot settle a material difference → [reproduce and trace](references/reproduction.md). For external effects, isolate the replay. Before a live retry, [check authorization and prior effects](../principle-safe-replay/SKILL.md).
 - Repeated failures at the same gate → [challenge the shared premise](../principle-challenge-the-premise/SKILL.md).
 - Symptom moves elsewhere → [reconsider the boundary](references/premise.md).

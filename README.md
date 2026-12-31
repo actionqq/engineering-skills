@@ -27,12 +27,12 @@
 | 入口 | 适用任务 | 主要参考 |
 | --- | --- | --- |
 | [seven-mode](skills/seven-mode/SKILL.md) | 串联已有设计、实施、验证和接续 | pstack、Matt Pocock |
-| [codebase-design](skills/codebase-design/SKILL.md) | 用同一个调用方任务比较模块职责、接口和迁移成本 | Matt Pocock、pstack |
+| [codebase-design](skills/codebase-design/SKILL.md) | 用同一个调用方任务比较模块职责、接口和迁移成本，分析调用层次和可变状态带来的阅读负担 | Matt Pocock、pstack |
 | [model-selection](skills/model-selection/SKILL.md) | 建议角色、模型、推理强度和会话安排，止于建议 | pstack、Matt Pocock |
 | [tech-design](skills/tech-design/SKILL.md) | 澄清需求，设计领域模型与接口，优化架构，评估反馈并修订方案 | Matt Pocock、pstack、Superpowers、BMAD、Addy Osmani |
 | [work-plan](skills/work-plan/SKILL.md) | 判断是否需要拆分任务，安排依赖与验收，规划迁移，接续或重排已有计划 | Matt Pocock、Superpowers、BMAD、GSD、pstack、Addy Osmani、Planning with Files |
 | [collaborate](skills/collaborate/SKILL.md) | 分工与集成、方案比较、独立评审、跨 Bot 交接 | pstack、Planning with Files、Superpowers、GSD、Addy Osmani、Matt Pocock |
-| [diagnose](skills/diagnose/SKILL.md) | 追踪故障根因、复现间歇性问题、调查回归和修复失败，验证已授权的修复 | Matt Pocock、Superpowers、pstack |
+| [diagnose](skills/diagnose/SKILL.md) | 追踪故障根因、复现间歇性问题、分析性能采样、调查回归和修复失败，验证已授权的修复 | Matt Pocock、Superpowers、pstack |
 | [tech-review](skills/tech-review/SKILL.md) | 评审设计、代码和测试，核实争议，复审修订与整体结果 | BMAD、Superpowers、Matt Pocock、Addy Osmani、pstack |
 | [research](skills/research/SKILL.md) | 核实有争议的工程事实、历史决策、版本差异和性能结论 | Matt Pocock、pstack、Addy Osmani |
 | [prototype](skills/prototype/SKILL.md) | 用可操作的界面、状态模拟或技术实验验证方案 | Matt Pocock、pstack、Anthropic |

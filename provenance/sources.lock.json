@@ -458,5 +458,25 @@
     "commit": "0e62c9820c8b4a4b755e5fd3d7942635298fdd4d",
     "sha256": "76ad0a99b6ff2a05a159accfeee48412d62f62774eb8d05bbff26a1f3aa3eab5",
     "scope": "full-text"
+  },
+  "cursor/plugins:pstack/skills/principle-minimize-reader-load/SKILL.md": {
+    "commit": "af458a9b16b38f5777f6961c27cd628910380dfa",
+    "sha256": "22d27deffb0a3726858d0d4b02d71acd4a3eb4d44e218bc89b66e49dc9823937",
+    "scope": "full-text"
+  },
+  "cursor/plugins:pstack/skills/poteto-mode/playbooks/runtime-forensics.md": {
+    "commit": "af458a9b16b38f5777f6961c27cd628910380dfa",
+    "sha256": "79634d9bbc1a6fef3fa5c852c1c723d525f7fab45568e9637121e4afc058405f",
+    "scope": "full-text"
+  },
+  "cursor/plugins:pstack/skills/poteto-mode/playbooks/trace-forensics.md": {
+    "commit": "af458a9b16b38f5777f6961c27cd628910380dfa",
+    "sha256": "a2d5e20b544835755407b9bdd945e2b595d2e5f826b44c438cbadf92e7efd797",
+    "scope": "full-text"
+  },
+  "cursor/plugins:pstack/skills/poteto-mode/playbooks/perf-issue.md": {
+    "commit": "af458a9b16b38f5777f6961c27cd628910380dfa",
+    "sha256": "0eb3130e34798cdc0971eb1b3582856cb81023ccab0abeb64301458660be15a1",
+    "scope": "full-text"
   }
 }
