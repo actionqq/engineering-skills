@@ -14,8 +14,7 @@ Follow the latest authorized goal, project rules and agreed decisions. Reuse the
 
 Read only the files needed for the next decision. Resolve relative links from the file containing them. For one judgment, read the relevant principle or reference. For a stage that needs a specialist, follow the linked entry for that stage only. Reading a file grants no extra authority and requires no second invocation.
 
-- Unclear project or subsystem success → [project goals](../project-goals/SKILL.md). A recurring project tradeoff → [recover its basis](../project-context/references/design-principles.md).
-- Disputed fact or benefit of a proposal → [research](../research/SKILL.md). A runnable experiment would settle it → [prototype](../prototype/SKILL.md).
+- Disputed fact → [research](../research/SKILL.md). A runnable experiment would settle it → [prototype](../prototype/SKILL.md).
 - Unexplained failure → [diagnose](../diagnose/SKILL.md). A question already answered by the error or trace needs only the explanation.
 - Unsettled contract or architecture → [tech-design](../tech-design/SKILL.md). Requested breakdown or revision of the plan → [work-plan](../work-plan/SKILL.md).
 - Software design, code or test verdict → [tech-review](../tech-review/SKILL.md). Independent opinion → [choose a fresh context](../model-selection/SKILL.md).

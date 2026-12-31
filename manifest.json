@@ -24,7 +24,6 @@
     "principle-test-behavior": "explicit",
     "principle-trace-consumers": "explicit",
     "codebase-design": "explicit",
-    "model-selection": "explicit",
-    "project-goals": "explicit"
+    "model-selection": "explicit"
   }
 }

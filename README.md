@@ -1,6 +1,6 @@
 # Engineering Skills v0.6
 
-整套安装，24 个 Skill 全部显式调用。12 个专业入口交付具体结果，11 个原则入口可以随时点名纠偏，`seven-mode` 负责跨阶段衔接。日常编码、局部重构、补测、简单计划和常规文档可以直接交给模型，沿用项目规则。指令使用英文，交付语言跟随用户。
+整套安装，23 个 Skill 全部显式调用。11 个专业入口交付具体结果，11 个原则入口可以随时点名纠偏，`seven-mode` 负责跨阶段衔接。日常编码、局部重构、补测、简单计划和常规文档可以直接交给模型，沿用项目规则。指令使用英文，交付语言跟随用户。
 
 ## 日常开发怎么选
 
@@ -27,7 +27,6 @@
 | 入口 | 适用任务 | 主要参考 |
 | --- | --- | --- |
 | [seven-mode](skills/seven-mode/SKILL.md) | 串联已有设计、实施、验证和接续 | pstack、Matt Pocock |
-| [project-goals](skills/project-goals/SKILL.md) | 确定项目或子系统怎样算成功，评估当前结果和目标冲突 | 本地实践 |
 | [codebase-design](skills/codebase-design/SKILL.md) | 用同一个调用方任务比较模块职责、接口和迁移成本 | Matt Pocock、pstack |
 | [model-selection](skills/model-selection/SKILL.md) | 建议角色、模型、推理强度和会话安排，止于建议 | pstack、Matt Pocock |
 | [tech-design](skills/tech-design/SKILL.md) | 澄清需求，设计领域模型与接口，优化架构，评估反馈并修订方案 | Matt Pocock、pstack、Superpowers、BMAD、Addy Osmani |
@@ -35,7 +34,7 @@
 | [collaborate](skills/collaborate/SKILL.md) | 分工与集成、方案比较、独立评审、跨 Bot 交接 | pstack、Planning with Files、Superpowers、GSD、Addy Osmani、Matt Pocock |
 | [diagnose](skills/diagnose/SKILL.md) | 追踪故障根因、复现间歇性问题、调查回归和修复失败，验证已授权的修复 | Matt Pocock、Superpowers、pstack |
 | [tech-review](skills/tech-review/SKILL.md) | 评审设计、代码和测试，核实争议，复审修订与整体结果 | BMAD、Superpowers、Matt Pocock、Addy Osmani、pstack |
-| [research](skills/research/SKILL.md) | 核实工程事实、历史决策、版本差异和性能结论，依据项目目标和证据判断新提议是否值得采纳 | Matt Pocock、pstack、Addy Osmani |
+| [research](skills/research/SKILL.md) | 核实有争议的工程事实、历史决策、版本差异和性能结论 | Matt Pocock、pstack、Addy Osmani |
 | [prototype](skills/prototype/SKILL.md) | 用可操作的界面、状态模拟或技术实验验证方案 | Matt Pocock、pstack、Anthropic |
 | [project-context](skills/project-context/SKILL.md) | 制定、审核、验证和维护项目规范，维护项目指令、术语与决策，复盘重复失误 | BMAD、Addy Osmani、Matt Pocock、OpenSpec、pstack |
 | [skill-dev](skills/skill-dev/SKILL.md) | 开发、审查、精简和评估 Skill，复核上游方法 | Matt Pocock、Anthropic、pstack、Superpowers |
@@ -87,14 +86,6 @@
 - `$model-selection 按我提供的 profiles/example.yaml 建议设计、实现和独立评审的模型与会话，只给建议`。也可以在 `seven-mode` 中提出同一请求。提供[偏好文件](profiles/example.yaml)或其可访问路径。可以在本仓库复制为 Git 忽略的 `profiles/local.yaml` 后自行调整。偏好文件放在安装目录之外，使用时另行提供。
 
 模型和推理强度是可选偏好。当前请求优先，未指定偏好时可沿用当前模型。需要独立判断时另开未看到先前结论的上下文，保留原始需求、定稿决定、目标快照和原始证据。示例不代表模型排名，不会自动加载、切换模型、派发或修改宿主设置。
-
-## 项目要达到什么结果
-
-- `$project-goals 镜像构建成功能否代表用户环境可用？` 对照目标主机的实际工作负载和既有环境的恢复要求。区分已承诺的结果、候选指标和缺失的观测。
-- `$project-context 从已确认的设计提炼失败恢复原则`。保留[适用条件和反例](skills/project-context/references/design-principles.md)，在项目里维护由谁决定重新发起操作。
-- `$research 统一自动重试能否改善分析成功率？` [对照现状和候选方案](skills/research/references/empirical-research.md)，按用户提交统计完成结果和重复副作用。已受理的超时与确定未执行的失败需要分开判断。
-
-三个入口都能单独使用。已有结论足以实施就沿用，只有决定所需的事实仍不明确时才考虑授权范围内的实验。
 
 ## 什么时候补测试，什么时候重跑
 
@@ -188,14 +179,14 @@
 
 ## 取用
 
-将同一版本的 24 个目录并排放在宿主的 Skills 目录中，保留相对路径和第三方声明。升级时先核对同名来源和本地修改，尤其是 `research`、`prototype` 和 `codebase-design`，只替换本集合的目录，保留其他 Skill。用过 v0.6 早期版本的用户需移出旧的 `engineering-mode` 目录，避免新旧入口共存。
+将同一版本的 23 个目录并排放在宿主的 Skills 目录中，保留相对路径和第三方声明。升级时先核对同名来源和本地修改，尤其是 `research`、`prototype` 和 `codebase-design`，只替换本集合的目录，保留其他 Skill。用过 v0.6 早期版本的用户需移出旧的 `engineering-mode` 目录，避免新旧入口共存。
 
-从 10 个入口的 v0.6 升级时，按 [manifest.json](manifest.json) 同步更新整套目录。只追加新入口会留下指向旧位置的引用。
+从旧版 v0.6 升级时，按 [manifest.json](manifest.json) 同步更新整套目录。若安装过本集合的 `project-goals`，核对来源和本地修改后移出该目录。只追加新入口会留下指向旧位置的引用。
 
 从更早版本升级时，核实后移出旧的 `implement`、`tech-writing`、`repo-hardening` 和 `frontend-prototype` 入口。重复问题复盘可用 `project-context`，界面原型可用 `prototype`。
 
-- **Codex** 使用 [skills](skills) 下全部 24 个目录，例如 `$work-plan 拆解迁移步骤，只给计划`。各目录的 [agents/openai.yaml](https://developers.openai.com/codex/skills/) 设置 `allow_implicit_invocation: false`。
-- **Claude Code** 用以下命令导出到一个新目录，再取用其中全部 24 个目录。导出时为每个入口注入 [disable-model-invocation](https://code.claude.com/docs/en/skills#control-who-invokes-a-skill)，例如用 `/work-plan` 调用。直接复制 Codex 源目录到 Claude Code 会缺少这项控制。
+- **Codex** 使用 [skills](skills) 下全部 23 个目录，例如 `$work-plan 拆解迁移步骤，只给计划`。各目录的 [agents/openai.yaml](https://developers.openai.com/codex/skills/) 设置 `allow_implicit_invocation: false`。
+- **Claude Code** 用以下命令导出到一个新目录，再取用其中全部 23 个目录。导出时为每个入口注入 [disable-model-invocation](https://code.claude.com/docs/en/skills#control-who-invokes-a-skill)，例如用 `/work-plan` 调用。直接复制 Codex 源目录到 Claude Code 会缺少这项控制。
 
 ```bash
 uv run --python 3.12 --with-requirements tooling/requirements.txt python -B tooling/export_claude.py ../engineering-skills-claude
@@ -209,7 +200,7 @@ uv run --python 3.12 --with-requirements tooling/requirements.txt python -B tool
 
 审查时逐条核对模型和工具已覆盖的行为，保留影响判断的理由、例外和反例。跨 Skill 合并重复内容前，确认每个使用方都能在做决定前读到必要指引。能举出两条指令在同一场景下要求相反动作，可以直接指出冲突。猜测模型会误读某条指令则需要试用验证，没有明确收益时可以建议保留现状。
 
-[结构与维护](docs/architecture.md)说明 24 个入口的分工，以及 6 份任务流程和专业参考资料的归属。参考 pstack 的按需阅读和角色偏好、Matt Pocock 的调用边界和模块设计方法。公共判断只维护一份，各入口在需要时用相对链接读取。
+[结构与维护](docs/architecture.md)说明 23 个入口的分工，以及 6 份任务流程和专业参考资料的归属。参考 pstack 的按需阅读和角色偏好、Matt Pocock 的调用边界和模块设计方法。公共判断只维护一份，各入口在需要时用相对链接读取。
 
 [方法映射](provenance/method-map.json) 说明取舍，[来源锁定](provenance/sources.lock.json) 以仓库和文件路径记录版本、原文件 SHA-256 与阅读范围。每个包的 `THIRD_PARTY_NOTICES.md` 保留固定链接与许可。
 

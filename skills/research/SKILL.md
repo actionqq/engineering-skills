@@ -1,6 +1,6 @@
 ---
 name: research
-description: "Resolve disputed facts and version differences, trace historical choices or evaluate a proposal against project goals and evidence."
+description: "Resolve disputed engineering claims, version differences and historical design choices using sources or experiments."
 ---
 
 # Research
@@ -8,8 +8,6 @@ description: "Resolve disputed facts and version differences, trace historical c
 Frame the uncertainty as a question whose answer could change a decision. Identify the relevant release, environment or time period. Before collecting more material, identify the evidence that would distinguish plausible explanations.
 
 ## Which source can settle the question?
-
-**Adoption or a new idea** → [compare the proposal with current behavior](references/empirical-research.md). For a factual question alone, settle that fact and stop.
 
 Investigate the question against **primary sources** (official docs, source code, specs, first-party APIs), not a secondary write-up of them. Follow every claim back to the source that owns it.
 
@@ -21,7 +19,7 @@ Investigate the question against **primary sources** (official docs, source code
 
 ## What if sources disagree?
 
-Align dates, versions, configuration and definitions. For earlier runs, check what actually ran and which environment the result describes. A build log can confirm which package was installed in the final image. Repeating that build cannot show whether the workload starts on the target host.
+Align dates, versions, configuration and definitions. For earlier runs, check what actually ran and which environment the result describes.
 
 When official sources conflict with each other (e.g. a migration guide contradicts the API reference), surface the discrepancy to the user and verify which pattern actually works against the detected version. If existing records leave that open, use the smallest feasible, authorized check. A local success can coexist with a documented limitation on another platform. If the evidence cannot settle it, give the competing interpretations and what would resolve them.
 

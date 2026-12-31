@@ -9,7 +9,6 @@ Start with the outcome, affected users or callers and settled constraints. For e
 
 ## What remains undecided?
 
-- Unsettled success criteria for a subsystem → [define the outcome](../project-goals/SKILL.md). A disputed benefit would change the design → [compare it with current behavior](../research/references/empirical-research.md). Reuse settled goals and decisions.
 - Competing interpretations or terms → [find the example where they diverge](references/requirements.md).
 - Repeated state checks or invalid combinations → [model the domain](../principle-model-the-domain/SKILL.md).
 - Interface detail or restriction that could exclude a valid caller → [check the contract](../principle-respect-the-contract/SKILL.md). For a library capability, check the version the project uses. Stop if that settles the choice.

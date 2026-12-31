@@ -23,7 +23,7 @@ class CollectionTests(unittest.TestCase):
         expected = {
             "seven-mode", "collaborate", "work-plan", "skill-dev", "tech-review",
             "tech-design", "diagnose", "research", "prototype", "project-context",
-            "project-goals", "codebase-design", "model-selection",
+            "codebase-design", "model-selection",
             "principle-challenge-the-premise", "principle-fix-root-causes",
             "principle-justify-complexity", "principle-match-evidence",
             "principle-model-the-domain", "principle-preserve-decisions",

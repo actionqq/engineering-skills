@@ -617,29 +617,5 @@
       "cursor/plugins:pstack/skills/poteto-mode/SKILL.md"
     ],
     "decision": "独立原则可在任务中点名纠偏。保留 pstack 按需通读、仅引用本会话已读且影响决策的原则，并在决定旁说明具体依据。专业入口无需先进入模式。"
-  },
-  {
-    "destinations": [
-      "skills/project-goals/SKILL.md"
-    ],
-    "origin": "local",
-    "sources": [],
-    "decision": "单次任务通过不足以证明项目或子系统达到目标。从本地运行环境与导出验收经验区分成果、约束、观测条件及待确认的取舍。"
-  },
-  {
-    "destinations": [
-      "skills/project-context/references/design-principles.md"
-    ],
-    "origin": "local",
-    "sources": [],
-    "decision": "从既有项目决策提炼有范围的长期取舍。用文件失效和会话失效的不同恢复条件区分项目选择与通用原则。"
-  },
-  {
-    "destinations": [
-      "skills/research/references/empirical-research.md"
-    ],
-    "origin": "local",
-    "sources": [],
-    "decision": "针对采纳建议，对照当前行为和候选方案，明确能改变选择的观察与试验边界。项目依据已足够时不增加实验。"
   }
 ]
